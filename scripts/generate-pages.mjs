@@ -575,7 +575,7 @@ pages['index.html'] = () =>
           </div>
           <div class="reveal" data-delay="2" data-gap>
             <svg class="gap-diagram" data-state="separate" viewBox="0 0 960 240" role="img" aria-label="Three teams: customers, product and content. When separate, the links between them are broken. When connected, context flows from one to the next.">
-              <defs><linearGradient id="gw1" x1="260" y1="0" x2="350" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e07bff"/><stop offset="1" stop-color="#9d7bff"/></linearGradient><linearGradient id="gw2" x1="610" y1="0" x2="700" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9d7bff"/><stop offset="1" stop-color="#6aa6ff"/></linearGradient></defs>
+              <defs><linearGradient id="gw1" x1="260" y1="0" x2="350" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#b689be"/><stop offset="1" stop-color="#9560a7"/></linearGradient><linearGradient id="gw2" x1="610" y1="0" x2="700" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9560a7"/><stop offset="1" stop-color="#7750a1"/></linearGradient></defs>
               <rect class="node-card" x="0" y="45" width="260" height="150" rx="22"/><text class="node-title" x="28" y="112">Customers ask</text><text class="node-sub" x="28" y="142">Ideas, votes, replies</text>
               <rect class="node-card" x="350" y="45" width="260" height="150" rx="22"/><text class="node-title" x="378" y="112">Product decides</text><text class="node-sub" x="378" y="142">Options, scope</text>
               <rect class="node-card" x="700" y="45" width="260" height="150" rx="22"/><text class="node-title" x="728" y="112">Content explains</text><text class="node-sub" x="728" y="142">Posts, release notes</text>
@@ -762,9 +762,9 @@ const groupsBlock = `
         <div class="container groups">
           <div class="reveal">
             <svg viewBox="0 0 460 360" role="img" aria-label="Three overlapping but different groups: requesters, followers and eligible recipients.">
-              <circle cx="160" cy="140" r="110" fill="#e07bff" fill-opacity=".28" stroke="#e07bff" stroke-width="2"/>
-              <circle cx="300" cy="140" r="110" fill="#9d7bff" fill-opacity=".28" stroke="#9d7bff" stroke-width="2"/>
-              <circle cx="230" cy="236" r="100" fill="#6aa6ff" fill-opacity=".28" stroke="#6aa6ff" stroke-width="2"/>
+              <circle cx="160" cy="140" r="110" fill="#b689be" fill-opacity=".28" stroke="#b689be" stroke-width="2"/>
+              <circle cx="300" cy="140" r="110" fill="#9560a7" fill-opacity=".28" stroke="#9560a7" stroke-width="2"/>
+              <circle cx="230" cy="236" r="100" fill="#7750a1" fill-opacity=".28" stroke="#7750a1" stroke-width="2"/>
               <text x="110" y="120" fill="#fff" font-size="15" font-weight="650" font-family="Inter Variable, sans-serif">Requesters</text>
               <text x="318" y="120" fill="#fff" font-size="15" font-weight="650" font-family="Inter Variable, sans-serif">Followers</text>
               <text x="230" y="270" fill="#fff" font-size="15" font-weight="650" font-family="Inter Variable, sans-serif" text-anchor="middle">Eligible</text>
