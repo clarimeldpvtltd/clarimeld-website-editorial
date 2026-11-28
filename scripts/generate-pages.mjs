@@ -42,6 +42,14 @@ const NAV = [
 ];
 
 const SITE = 'https://clarimeld.com';
+const OG_IMAGE = `${SITE}/brand/og-image-1200x630.png`;
+const OG_IMAGE_ALT = 'Clarimeld — AI product lifecycle';
+const SITE_TAGLINE = 'AI product lifecycle';
+const BRAND_MARK_IMG =
+  '<img src="/brand/clarimeld-mark.svg" srcset="/brand/clarimeld-mark-512.png 1x, /brand/clarimeld-mark-1024.png 2x" alt="" width="32" height="32" decoding="async" />';
+const BRAND_MARK_IMG_FOOTER =
+  '<img src="/brand/clarimeld-mark.svg" srcset="/brand/clarimeld-mark-512.png 1x, /brand/clarimeld-mark-1024.png 2x" alt="" width="32" height="32" decoding="async" />';
+
 const head = ({ title, description, path }) => `<!doctype html>
 <html lang="en" data-motion="auto">
   <head>
@@ -56,10 +64,18 @@ const head = ({ title, description, path }) => `<!doctype html>
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${description}" />
     <meta property="og:url" content="${SITE}${path}" />
-    <meta property="og:image" content="${SITE}/brand/clarimeld-logo-1024.png" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="${OG_IMAGE}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${OG_IMAGE_ALT}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="${OG_IMAGE}" />
+    <meta name="twitter:image:alt" content="${OG_IMAGE_ALT}" />
     <meta name="theme-color" content="#f8f7fc" />
-    <link rel="icon" type="image/png" href="/brand/clarimeld-logo-512.png" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <script src="/js-flag.js"></script>
     <link rel="stylesheet" href="/src/styles/main.css" />
   </head>
@@ -70,7 +86,7 @@ const head = ({ title, description, path }) => `<!doctype html>
 const header = (page) => `    <header class="site-header">
       <div class="container header-inner">
         <a class="brand-lockup" href="/" aria-label="Clarimeld home">
-          <img src="/brand/clarimeld-logo-512.png" srcset="/brand/clarimeld-logo-512.png 1x, /brand/clarimeld-logo-1024.png 2x" alt="" width="32" height="32" decoding="async" />
+          ${BRAND_MARK_IMG}
           <span>Clarimeld</span>
         </a>
         <nav class="primary-nav" aria-label="Primary">
@@ -92,8 +108,8 @@ const footer = () => `    <footer class="site-footer">
       <div class="container">
         <div class="footer-grid">
           <div class="footer-brand">
-            <a class="brand-lockup" href="/"><img src="/brand/clarimeld-logo-512.png" alt="" width="32" height="32" decoding="async" /><span>Clarimeld</span></a>
-            <p>The product lifecycle, connected.</p>
+            <a class="brand-lockup" href="/">${BRAND_MARK_IMG_FOOTER}<span>Clarimeld</span></a>
+            <p class="brand-tagline">${SITE_TAGLINE}</p>
           </div>
           <nav class="footer-nav" aria-label="Footer">
             <a href="/pm-os.html">PM OS</a>
@@ -522,7 +538,7 @@ const pages = {};
 /* ---------- Home ---------- */
 pages['index.html'] = () =>
   head({
-    title: 'Clarimeld: The product lifecycle, connected.',
+    title: `Clarimeld: ${SITE_TAGLINE.charAt(0).toUpperCase()}${SITE_TAGLINE.slice(1)}.`,
     description: 'PM OS, Writer OS and Public OS: three products that each work alone, and link through Clarimeld Suite when you want.',
     path: '/',
   }) +
@@ -532,7 +548,7 @@ pages['index.html'] = () =>
       <section class="hero" aria-labelledby="hero-heading">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <h1 class="display" id="hero-heading">The product lifecycle, <span class="gradient-text">connected.</span></h1>
+            <h1 class="display" id="hero-heading">AI <span class="gradient-text">product lifecycle</span></h1>
             <p class="lead">PM OS, Writer OS and Public OS. Three products that each work alone, and link through Suite when you want.</p>
             <div class="hero-actions">
               <a class="btn btn-gradient" href="#contact">Contact us</a>

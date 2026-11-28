@@ -21,10 +21,10 @@
 .j-step[data-product='writer'][aria-selected='true'] .j-num { background: #2f7bff; }
 
 .j-stage { position: relative; min-height: 520px; border-radius: 28px; background: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03)); border: 1px solid var(--line-on-ink); padding: clamp(20px, 3vw, 36px); display: grid; align-content: start; gap: 24px; overflow: hidden; }
-.j-stage::before { content: ''; position: absolute; width: 360px; height: 360px; right: -120px; top: -120px; border-radius: 50%; background: radial-gradient(circle, var(--glow, rgba(193, 75, 255, 0.4)), transparent 70%); pointer-events: none; transition: background .4s; }
+.j-stage::before { content: ''; position: absolute; width: 360px; height: 360px; right: -120px; top: -120px; border-radius: 50%; background: radial-gradient(circle, var(--glow, rgba(182, 137, 190, 0.4)), transparent 70%); pointer-events: none; transition: background .4s; }
 .j-stage[data-product='pm'] { --glow: rgba(124, 85, 255, 0.45); }
 .j-stage[data-product='writer'] { --glow: rgba(47, 123, 255, 0.45); }
-.j-stage[data-product='public'] { --glow: rgba(193, 75, 255, 0.45); }
+.j-stage[data-product='public'] { --glow: rgba(182, 137, 190, 0.45); }
 .j-panel { display: grid; gap: 24px; position: relative; }
 .js .j-panel[hidden] { display: none; }
 .j-panel-head { display: grid; gap: 8px; max-width: 34em; }
