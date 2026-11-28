@@ -2,7 +2,7 @@
 .why { overflow: hidden; }
 .why::before {
   content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(50% 60% at 15% 0%, rgba(109, 69, 242, 0.35), transparent 70%), radial-gradient(40% 50% at 95% 100%, rgba(47, 123, 255, 0.28), transparent 70%);
+  background: radial-gradient(50% 60% at 15% 0%, rgba(149, 96, 167, 0.35), transparent 70%), radial-gradient(40% 50% at 95% 100%, rgba(119, 80, 161, 0.28), transparent 70%);
 }
 .why > .container { position: relative; display: grid; gap: 48px; }
 .mode-switch { display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); border: 1px solid var(--line-on-ink); width: fit-content; }
@@ -139,10 +139,10 @@
 /* ---------- Page hero (product pages) ---------- */
 .page-hero { position: relative; overflow: hidden; padding-block: clamp(32px, 6vw, 80px) clamp(40px, 6vw, 88px); isolation: isolate; }
 .page-hero::before { content: ''; position: absolute; inset: -30% -10% auto auto; width: 60%; height: 140%; z-index: -1; filter: blur(14px); opacity: 0.9; }
-.page-hero--pm::before { background: radial-gradient(45% 45% at 60% 40%, rgba(109, 69, 242, 0.28), transparent 70%), radial-gradient(35% 35% at 90% 70%, rgba(193, 75, 255, 0.2), transparent 70%); }
+.page-hero--pm::before { background: radial-gradient(45% 45% at 60% 40%, rgba(149, 96, 167, 0.28), transparent 70%), radial-gradient(35% 35% at 90% 70%, rgba(182, 137, 190, 0.2), transparent 70%); }
 .page-hero--writer::before { background: radial-gradient(45% 45% at 60% 40%, rgba(31, 99, 230, 0.26), transparent 70%), radial-gradient(35% 35% at 90% 70%, rgba(59, 139, 255, 0.22), transparent 70%); }
 .page-hero--public::before { background: radial-gradient(45% 45% at 60% 40%, rgba(166, 44, 203, 0.24), transparent 70%), radial-gradient(35% 35% at 90% 70%, rgba(255, 120, 200, 0.2), transparent 70%); }
-.page-hero--suite::before { background: radial-gradient(45% 45% at 60% 40%, rgba(193, 75, 255, 0.24), transparent 70%), radial-gradient(40% 40% at 90% 70%, rgba(59, 139, 255, 0.24), transparent 70%); }
+.page-hero--suite::before { background: radial-gradient(45% 45% at 60% 40%, rgba(182, 137, 190, 0.24), transparent 70%), radial-gradient(40% 40% at 90% 70%, rgba(119, 80, 161, 0.22), transparent 70%); }
 .page-hero-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(24px, 5vw, 72px); align-items: center; }
 .page-hero-copy { display: grid; gap: 22px; justify-items: start; }
 .crumb { font: 600 0.8125rem var(--font-mono); letter-spacing: 0.04em; color: var(--text-muted); text-decoration: none; }
@@ -150,7 +150,7 @@
 .page-hero-visual { position: relative; }
 @media (max-width: 900px) { .page-hero-grid { grid-template-columns: 1fr; gap: 28px; } }
 
-.bg-orchid { background: #e07bff; } .bg-violet { background: #9d7bff; } .bg-sky { background: #6aa6ff; }
+.bg-orchid { background: #b689be; } .bg-violet { background: #9560a7; } .bg-sky { background: #7750a1; }
 
 /* Let grid children shrink instead of forcing horizontal overflow */
 .feature > *, .page-hero-grid > *, .hero-grid > *, .access-grid > *, .groups > *, .topology > *, .journey > *, .band > * { min-width: 0; }

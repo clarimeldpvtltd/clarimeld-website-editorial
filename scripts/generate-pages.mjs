@@ -42,6 +42,14 @@ const NAV = [
 ];
 
 const SITE = 'https://clarimeld.com';
+const OG_IMAGE = `${SITE}/brand/og-image-1200x630.png`;
+const OG_IMAGE_ALT = 'Clarimeld — AI product lifecycle';
+const SITE_TAGLINE = 'AI product lifecycle';
+const BRAND_MARK_IMG =
+  '<img src="/brand/clarimeld-mark.svg" srcset="/brand/clarimeld-mark-512.png 1x, /brand/clarimeld-mark-1024.png 2x" alt="" width="32" height="32" decoding="async" />';
+const BRAND_MARK_IMG_FOOTER =
+  '<img src="/brand/clarimeld-mark.svg" srcset="/brand/clarimeld-mark-512.png 1x, /brand/clarimeld-mark-1024.png 2x" alt="" width="32" height="32" decoding="async" />';
+
 const head = ({ title, description, path }) => `<!doctype html>
 <html lang="en" data-motion="auto">
   <head>
@@ -56,10 +64,18 @@ const head = ({ title, description, path }) => `<!doctype html>
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${description}" />
     <meta property="og:url" content="${SITE}${path}" />
-    <meta property="og:image" content="${SITE}/brand/clarimeld-logo-1024.png" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="${OG_IMAGE}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${OG_IMAGE_ALT}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="${OG_IMAGE}" />
+    <meta name="twitter:image:alt" content="${OG_IMAGE_ALT}" />
     <meta name="theme-color" content="#f8f7fc" />
-    <link rel="icon" type="image/png" href="/brand/clarimeld-logo-512.png" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <script src="/js-flag.js"></script>
     <link rel="stylesheet" href="/src/styles/main.css" />
   </head>
@@ -70,7 +86,7 @@ const head = ({ title, description, path }) => `<!doctype html>
 const header = (page) => `    <header class="site-header">
       <div class="container header-inner">
         <a class="brand-lockup" href="/" aria-label="Clarimeld home">
-          <img src="/brand/clarimeld-logo-512.png" srcset="/brand/clarimeld-logo-512.png 1x, /brand/clarimeld-logo-1024.png 2x" alt="" width="32" height="32" decoding="async" />
+          ${BRAND_MARK_IMG}
           <span>Clarimeld</span>
         </a>
         <nav class="primary-nav" aria-label="Primary">
@@ -92,8 +108,8 @@ const footer = () => `    <footer class="site-footer">
       <div class="container">
         <div class="footer-grid">
           <div class="footer-brand">
-            <a class="brand-lockup" href="/"><img src="/brand/clarimeld-logo-512.png" alt="" width="32" height="32" decoding="async" /><span>Clarimeld</span></a>
-            <p>The product lifecycle, connected.</p>
+            <a class="brand-lockup" href="/">${BRAND_MARK_IMG_FOOTER}<span>Clarimeld</span></a>
+            <p class="brand-tagline">${SITE_TAGLINE}</p>
           </div>
           <nav class="footer-nav" aria-label="Footer">
             <a href="/pm-os.html">PM OS</a>
@@ -522,7 +538,7 @@ const pages = {};
 /* ---------- Home ---------- */
 pages['index.html'] = () =>
   head({
-    title: 'Clarimeld: The product lifecycle, connected.',
+    title: `Clarimeld: ${SITE_TAGLINE.charAt(0).toUpperCase()}${SITE_TAGLINE.slice(1)}.`,
     description: 'PM OS, Writer OS and Public OS: three products that each work alone, and link through Clarimeld Suite when you want.',
     path: '/',
   }) +
@@ -532,7 +548,7 @@ pages['index.html'] = () =>
       <section class="hero" aria-labelledby="hero-heading">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <h1 class="display" id="hero-heading">The product lifecycle, <span class="gradient-text">connected.</span></h1>
+            <h1 class="display" id="hero-heading">AI <span class="gradient-text">product lifecycle</span></h1>
             <p class="lead">PM OS, Writer OS and Public OS. Three products that each work alone, and link through Suite when you want.</p>
             <div class="hero-actions">
               <a class="btn btn-gradient" href="#contact">Contact us</a>
@@ -559,7 +575,7 @@ pages['index.html'] = () =>
           </div>
           <div class="reveal" data-delay="2" data-gap>
             <svg class="gap-diagram" data-state="separate" viewBox="0 0 960 240" role="img" aria-label="Three teams: customers, product and content. When separate, the links between them are broken. When connected, context flows from one to the next.">
-              <defs><linearGradient id="gw1" x1="260" y1="0" x2="350" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e07bff"/><stop offset="1" stop-color="#9d7bff"/></linearGradient><linearGradient id="gw2" x1="610" y1="0" x2="700" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9d7bff"/><stop offset="1" stop-color="#6aa6ff"/></linearGradient></defs>
+              <defs><linearGradient id="gw1" x1="260" y1="0" x2="350" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#b689be"/><stop offset="1" stop-color="#9560a7"/></linearGradient><linearGradient id="gw2" x1="610" y1="0" x2="700" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9560a7"/><stop offset="1" stop-color="#7750a1"/></linearGradient></defs>
               <rect class="node-card" x="0" y="45" width="260" height="150" rx="22"/><text class="node-title" x="28" y="112">Customers ask</text><text class="node-sub" x="28" y="142">Ideas, votes, replies</text>
               <rect class="node-card" x="350" y="45" width="260" height="150" rx="22"/><text class="node-title" x="378" y="112">Product decides</text><text class="node-sub" x="378" y="142">Options, scope</text>
               <rect class="node-card" x="700" y="45" width="260" height="150" rx="22"/><text class="node-title" x="728" y="112">Content explains</text><text class="node-sub" x="728" y="142">Posts, release notes</text>
@@ -746,9 +762,9 @@ const groupsBlock = `
         <div class="container groups">
           <div class="reveal">
             <svg viewBox="0 0 460 360" role="img" aria-label="Three overlapping but different groups: requesters, followers and eligible recipients.">
-              <circle cx="160" cy="140" r="110" fill="#e07bff" fill-opacity=".28" stroke="#e07bff" stroke-width="2"/>
-              <circle cx="300" cy="140" r="110" fill="#9d7bff" fill-opacity=".28" stroke="#9d7bff" stroke-width="2"/>
-              <circle cx="230" cy="236" r="100" fill="#6aa6ff" fill-opacity=".28" stroke="#6aa6ff" stroke-width="2"/>
+              <circle cx="160" cy="140" r="110" fill="#b689be" fill-opacity=".28" stroke="#b689be" stroke-width="2"/>
+              <circle cx="300" cy="140" r="110" fill="#9560a7" fill-opacity=".28" stroke="#9560a7" stroke-width="2"/>
+              <circle cx="230" cy="236" r="100" fill="#7750a1" fill-opacity=".28" stroke="#7750a1" stroke-width="2"/>
               <text x="110" y="120" fill="#fff" font-size="15" font-weight="650" font-family="Inter Variable, sans-serif">Requesters</text>
               <text x="318" y="120" fill="#fff" font-size="15" font-weight="650" font-family="Inter Variable, sans-serif">Followers</text>
               <text x="230" y="270" fill="#fff" font-size="15" font-weight="650" font-family="Inter Variable, sans-serif" text-anchor="middle">Eligible</text>
