@@ -1,0 +1,581 @@
+{
+  "browser": "Chrome/158.0.8127.88",
+  "emulation": {
+    "width": 390,
+    "height": 844,
+    "dpr": 2,
+    "touch": 1,
+    "reducedMotion": true,
+    "scrollWidth": 390
+  },
+  "nav": [
+    {
+      "label": "Contact us",
+      "width": 109.0625,
+      "height": 44
+    },
+    {
+      "label": "Menu",
+      "width": 44,
+      "height": 44
+    },
+    {
+      "label": "Home",
+      "width": 350,
+      "height": 56.1875
+    },
+    {
+      "label": "PM OS",
+      "width": 350,
+      "height": 56.1875
+    },
+    {
+      "label": "What's next (Vision)",
+      "width": 350,
+      "height": 56.1875
+    },
+    {
+      "label": "About",
+      "width": 350,
+      "height": 56.1875
+    },
+    {
+      "label": "Contact",
+      "width": 350,
+      "height": 55.1875
+    }
+  ],
+  "form": [
+    {
+      "name": "name",
+      "width": 304,
+      "height": 49.1875
+    },
+    {
+      "name": "email",
+      "width": 304,
+      "height": 49.1875
+    },
+    {
+      "name": "company",
+      "width": 304,
+      "height": 49.1875
+    },
+    {
+      "name": "interest",
+      "width": 304,
+      "height": 44
+    },
+    {
+      "name": "message",
+      "width": 304,
+      "height": 130
+    },
+    {
+      "name": "consent",
+      "width": 44,
+      "height": 44
+    },
+    {
+      "name": "Send message",
+      "width": 304,
+      "height": 48
+    }
+  ],
+  "error": "Please tick the box so we can reply to you.",
+  "pageWidths": {
+    "/": 390,
+    "/pm-os.html": 390,
+    "/writer-os.html": 390,
+    "/public-os.html": 390,
+    "/whats-next.html": 390,
+    "/suite.html": 390,
+    "/404.html": 390,
+    "/privacy.html": 390,
+    "/terms.html": 390
+  },
+  "footers": {
+    "/": [
+      {
+        "label": "Clarimeld",
+        "width": 350,
+        "height": 44
+      },
+      {
+        "label": "PM OS",
+        "width": 49.09375,
+        "height": 44
+      },
+      {
+        "label": "What's next (Vision)",
+        "width": 144.734375,
+        "height": 44
+      },
+      {
+        "label": "About",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Contact",
+        "width": 56.4375,
+        "height": 44
+      },
+      {
+        "label": "info@clarimeld.com",
+        "width": 142.75,
+        "height": 44
+      },
+      {
+        "label": "Privacy",
+        "width": 53.203125,
+        "height": 44
+      },
+      {
+        "label": "Terms",
+        "width": 44.796875,
+        "height": 44
+      },
+      {
+        "label": "Pause motion",
+        "width": 119.875,
+        "height": 44
+      }
+    ],
+    "/pm-os.html": [
+      {
+        "label": "Clarimeld",
+        "width": 350,
+        "height": 44
+      },
+      {
+        "label": "PM OS",
+        "width": 49.09375,
+        "height": 44
+      },
+      {
+        "label": "What's next (Vision)",
+        "width": 144.734375,
+        "height": 44
+      },
+      {
+        "label": "About",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Contact",
+        "width": 56.4375,
+        "height": 44
+      },
+      {
+        "label": "info@clarimeld.com",
+        "width": 142.75,
+        "height": 44
+      },
+      {
+        "label": "Privacy",
+        "width": 53.203125,
+        "height": 44
+      },
+      {
+        "label": "Terms",
+        "width": 44.796875,
+        "height": 44
+      },
+      {
+        "label": "Pause motion",
+        "width": 119.875,
+        "height": 44
+      }
+    ],
+    "/writer-os.html": [
+      {
+        "label": "Clarimeld",
+        "width": 350,
+        "height": 44
+      },
+      {
+        "label": "PM OS",
+        "width": 49.09375,
+        "height": 44
+      },
+      {
+        "label": "What's next (Vision)",
+        "width": 144.734375,
+        "height": 44
+      },
+      {
+        "label": "About",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Contact",
+        "width": 56.4375,
+        "height": 44
+      },
+      {
+        "label": "info@clarimeld.com",
+        "width": 142.75,
+        "height": 44
+      },
+      {
+        "label": "Privacy",
+        "width": 53.203125,
+        "height": 44
+      },
+      {
+        "label": "Terms",
+        "width": 44.796875,
+        "height": 44
+      },
+      {
+        "label": "Pause motion",
+        "width": 119.875,
+        "height": 44
+      }
+    ],
+    "/public-os.html": [
+      {
+        "label": "Clarimeld",
+        "width": 350,
+        "height": 44
+      },
+      {
+        "label": "PM OS",
+        "width": 49.09375,
+        "height": 44
+      },
+      {
+        "label": "What's next (Vision)",
+        "width": 144.734375,
+        "height": 44
+      },
+      {
+        "label": "About",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Contact",
+        "width": 56.4375,
+        "height": 44
+      },
+      {
+        "label": "info@clarimeld.com",
+        "width": 142.75,
+        "height": 44
+      },
+      {
+        "label": "Privacy",
+        "width": 53.203125,
+        "height": 44
+      },
+      {
+        "label": "Terms",
+        "width": 44.796875,
+        "height": 44
+      },
+      {
+        "label": "Pause motion",
+        "width": 119.875,
+        "height": 44
+      }
+    ],
+    "/whats-next.html": [
+      {
+        "label": "Clarimeld",
+        "width": 350,
+        "height": 44
+      },
+      {
+        "label": "PM OS",
+        "width": 49.09375,
+        "height": 44
+      },
+      {
+        "label": "What's next (Vision)",
+        "width": 144.734375,
+        "height": 44
+      },
+      {
+        "label": "About",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Contact",
+        "width": 56.4375,
+        "height": 44
+      },
+      {
+        "label": "info@clarimeld.com",
+        "width": 142.75,
+        "height": 44
+      },
+      {
+        "label": "Privacy",
+        "width": 53.203125,
+        "height": 44
+      },
+      {
+        "label": "Terms",
+        "width": 44.796875,
+        "height": 44
+      },
+      {
+        "label": "Pause motion",
+        "width": 119.875,
+        "height": 44
+      }
+    ],
+    "/suite.html": [
+      {
+        "label": "Clarimeld",
+        "width": 350,
+        "height": 44
+      },
+      {
+        "label": "PM OS",
+        "width": 49.09375,
+        "height": 44
+      },
+      {
+        "label": "What's next (Vision)",
+        "width": 144.734375,
+        "height": 44
+      },
+      {
+        "label": "About",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Contact",
+        "width": 56.4375,
+        "height": 44
+      },
+      {
+        "label": "info@clarimeld.com",
+        "width": 142.75,
+        "height": 44
+      },
+      {
+        "label": "Privacy",
+        "width": 53.203125,
+        "height": 44
+      },
+      {
+        "label": "Terms",
+        "width": 44.796875,
+        "height": 44
+      },
+      {
+        "label": "Pause motion",
+        "width": 119.875,
+        "height": 44
+      }
+    ],
+    "/404.html": [
+      {
+        "label": "info@clarimeld.com",
+        "width": 140.90625,
+        "height": 44
+      },
+      {
+        "label": "Privacy",
+        "width": 49.34375,
+        "height": 44
+      },
+      {
+        "label": "Terms",
+        "width": 44,
+        "height": 44
+      }
+    ],
+    "/privacy.html": [
+      {
+        "label": "Clarimeld",
+        "width": 350,
+        "height": 44
+      },
+      {
+        "label": "PM OS",
+        "width": 49.09375,
+        "height": 44
+      },
+      {
+        "label": "What's next (Vision)",
+        "width": 144.734375,
+        "height": 44
+      },
+      {
+        "label": "About",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Contact",
+        "width": 56.4375,
+        "height": 44
+      },
+      {
+        "label": "info@clarimeld.com",
+        "width": 142.75,
+        "height": 44
+      },
+      {
+        "label": "Privacy",
+        "width": 53.203125,
+        "height": 44
+      },
+      {
+        "label": "Terms",
+        "width": 44.796875,
+        "height": 44
+      },
+      {
+        "label": "Pause motion",
+        "width": 119.875,
+        "height": 44
+      }
+    ],
+    "/terms.html": [
+      {
+        "label": "Clarimeld",
+        "width": 350,
+        "height": 44
+      },
+      {
+        "label": "PM OS",
+        "width": 49.09375,
+        "height": 44
+      },
+      {
+        "label": "What's next (Vision)",
+        "width": 144.734375,
+        "height": 44
+      },
+      {
+        "label": "About",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Contact",
+        "width": 56.4375,
+        "height": 44
+      },
+      {
+        "label": "info@clarimeld.com",
+        "width": 142.75,
+        "height": 44
+      },
+      {
+        "label": "Privacy",
+        "width": 53.203125,
+        "height": 44
+      },
+      {
+        "label": "Terms",
+        "width": 44.796875,
+        "height": 44
+      },
+      {
+        "label": "Pause motion",
+        "width": 119.875,
+        "height": 44
+      }
+    ]
+  },
+  "journey": {
+    "/whats-next.html": {
+      "count": 11,
+      "width": 350,
+      "scrollWidth": 350,
+      "allFit": true
+    },
+    "/suite.html": {
+      "count": 11,
+      "width": 350,
+      "scrollWidth": 350,
+      "allFit": true
+    }
+  },
+  "privacyTables": [
+    {
+      "scrollLeft": 0,
+      "cells": [
+        {
+          "left": 44,
+          "right": 346,
+          "width": 302,
+          "height": 75.375,
+          "display": "block"
+        },
+        {
+          "left": 44,
+          "right": 346,
+          "width": 302,
+          "height": 75.375,
+          "display": "block"
+        },
+        {
+          "left": 44,
+          "right": 346,
+          "width": 302,
+          "height": 75.375,
+          "display": "block"
+        },
+        {
+          "left": 44,
+          "right": 346,
+          "width": 302,
+          "height": 102.5625,
+          "display": "block"
+        },
+        {
+          "left": 44,
+          "right": 346,
+          "width": 302,
+          "height": 102.5625,
+          "display": "block"
+        }
+      ]
+    },
+    {
+      "scrollLeft": 0,
+      "cells": [
+        {
+          "left": 44,
+          "right": 346,
+          "width": 302,
+          "height": 102.5625,
+          "display": "block"
+        },
+        {
+          "left": 44,
+          "right": 346,
+          "width": 302,
+          "height": 156.9375,
+          "display": "block"
+        }
+      ]
+    }
+  ],
+  "privacyDesktop": [
+    {
+      "table": "table",
+      "row": "table-row",
+      "cell": "table-cell",
+      "header": "static"
+    },
+    {
+      "table": "table",
+      "row": "table-row",
+      "cell": "table-cell",
+      "header": "static"
+    }
+  ]
+}

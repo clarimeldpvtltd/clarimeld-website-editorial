@@ -14,5 +14,27 @@
 .contact-form { display: grid; gap: 14px; width: 100%; }
 .contact-form label { display: grid; gap: 5px; font-weight: 600; }
 .contact-form input, .contact-form select, .contact-form textarea { width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+.contact-form input, .contact-form select { min-height: 44px; }
 .contact-form textarea { min-height: 130px; resize: vertical; }
 .contact-trap { display: none; }
+
+.contact-form label.consent { display: block; position: relative; min-height: 44px; padding-left: 54px; }
+.contact-form .consent input { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: 0; accent-color: var(--violet); }
+
+.terms-copy { display: grid; gap: 16px; margin-top: 24px; }
+.terms-copy h2 { margin-top: 12px; }
+.terms-copy ul { list-style: disc; padding-left: 1.5em; }
+.privacy-table-wrap { max-width: 100%; overflow-x: auto; }
+.privacy-table-wrap table { width: 100%; border-collapse: collapse; }
+.privacy-table-wrap th, .privacy-table-wrap td { padding: 10px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+@media (max-width: 640px) {
+  .privacy-table-wrap { overflow: visible; }
+  .privacy-table-wrap table { table-layout: fixed; }
+  .privacy-table-wrap thead { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .privacy-table-wrap tbody, .privacy-table-wrap tr, .privacy-table-wrap td { display: block; }
+  .privacy-table-wrap tbody tr { margin-bottom: 12px; border: 1px solid var(--line); border-radius: 12px; }
+  .privacy-table-wrap td { border: 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+  .privacy-table-wrap td:last-child { border-bottom: 0; }
+  .privacy-table-wrap td::before { content: attr(data-label); display: block; font-weight: 700; }
+}
+.privacy-grievance { display: grid; gap: 10px; padding: 18px; border: 1px solid var(--line); border-radius: 12px; }

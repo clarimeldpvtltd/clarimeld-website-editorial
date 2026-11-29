@@ -4,6 +4,12 @@ How the static marketing site goes from GitHub to the live server, and how to pu
 
 The site is static HTML/CSS/JS only. Nothing here deploys the Clarimeld platform.
 
+### Clean routes at an authorized deployment
+
+Review and apply the proposed root rewrite rules from `deploy/root.htaccess.proposed` to the deploy-only root `.htaccess`, preserving the existing headers, API lockdown and ErrorDocument. The internal rewrites use `[L]` with `THE_REQUEST` guards for external redirects. Run `npm run check:routes` before handoff and verify redirects and 404 on the deployed host. `/terms` internally serves the built `terms.html`; verify both clean and .html routes after an authorized deployment.
+
+If the deploy slips past 30 Nov 2026, update scripts/terms-body.html line 4 and the privacy 'Last updated' line to the actual deploy date before building.
+
 ## Repository and branches
 
 - Repo: [clarimeldpvtltd/clarimeld-website-editorial](https://github.com/clarimeldpvtltd/clarimeld-website-editorial) (GitHub user `clarimeldpvtltd`, not the `Clarimeld-Private-Limited` org). Public. GitHub Pages is off (`has_pages: false`). There is no `CNAME` file and no publish workflow.

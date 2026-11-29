@@ -107,11 +107,12 @@ const errors = [];
 if (process.env.SITE_URL) {
   const targets = [
     ...Array.from({ length: 4 }, () => [new URL('/', process.env.SITE_URL), 200, false]),
-    ...[['/privacy.html', 200], ['/web-sec1-missing-page-827491', 404], ['/api/contact.php', 405]].map(([path, status]) => [new URL(path, process.env.SITE_URL), status, false]),
+    ...[['/privacy', 200], ['/web-sec1-missing-page-827491', 404], ['/api/contact.php', 405]].map(([path, status]) => [new URL(path, process.env.SITE_URL), status, false]),
+    [new URL('/privacy.html', process.env.SITE_URL), 301, false, '/privacy'],
     ...Array.from({ length: 4 }, () => [new URL('https://www.clarimeld.com/'), 301, true]),
     [new URL(`https://www.clarimeld.com/?security-header-check=${Date.now()}`), 301, true],
   ];
-  for (const [url, status, www] of targets) {
+  for (const [url, status, www, location] of targets) {
     try {
       const response = await request(url);
       const edge = response.headers.get('x-hcdn-request-id')?.split('-').at(-1) ?? 'UNKNOWN';
@@ -119,6 +120,7 @@ if (process.env.SITE_URL) {
       console.log(`${label} status=${response.status} cache=${response.headers.get('x-hcdn-cache-status') ?? 'MISSING'} age=${response.headers.get('age') ?? 'MISSING'}`);
       if (response.status !== status) errors.push(`${label}: expected status ${status}, got ${response.status}`);
       if (www && response.headers.get('location') !== `https://clarimeld.com/${url.search}`) errors.push(`${label}: unexpected location ${response.headers.get('location') ?? 'MISSING'}`);
+      if (location && !response.headers.get('location')?.endsWith(location)) errors.push(`${label}: unexpected location ${response.headers.get('location') ?? 'MISSING'}`);
       for (const error of [...check(response.headers), ...checkRaw(response.raw)]) errors.push(`${label}: ${error}`);
     } catch (error) { errors.push(`${url.href}: ${error.message}`); }
   }

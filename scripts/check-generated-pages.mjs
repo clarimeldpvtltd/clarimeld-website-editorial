@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const temp = mkdtempSync(resolve(root, '.generated-check-'));
-const files = ['index.html', 'pm-os.html', 'writer-os.html', 'public-os.html', 'suite.html'];
+const files = ['index.html', 'pm-os.html', 'writer-os.html', 'public-os.html', 'suite.html', 'whats-next.html', 'privacy.html', 'terms.html', 'public/404.html'];
 try {
   const generated = spawnSync(process.execPath, [resolve(root, 'scripts/generate-pages.mjs'), temp], { stdio: 'inherit' });
   if (generated.status !== 0) throw new Error('Generator failed');

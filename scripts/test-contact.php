@@ -3,7 +3,7 @@ declare(strict_types=1);
 require __DIR__ . '/../public/api/contact-lib.php';
 function expect($condition, $label) { if (!$condition) { fwrite(STDERR, "FAIL $label\n"); exit(1); } echo "PASS $label\n"; }
 $server = ['HTTP_ORIGIN'=>'https://clarimeld.com', 'REMOTE_ADDR'=>'127.0.0.1'];
-$input = ['name'=>'A User', 'email'=>'person@example.com', 'message'=>'Hello', 'interest'=>'Pilot'];
+$input = ['name'=>'A User', 'email'=>'person@example.com', 'message'=>'Hello', 'interest'=>'Pilot', 'consent'=>'yes'];
 $config = ['password'=>'placeholder'];
 $allow = static fn($ip) => true; $send = static fn($c, $v) => true;
 expect(contact_handle('GET', $server, $input, $config, $allow, $send)[0] === 405, 'non-POST');
@@ -14,11 +14,16 @@ expect(contact_handle('POST', $server, $input, null, $allow, $send)[0] === 503, 
 expect(contact_handle('POST', $server, $input, $config, $allow, static function () { throw new RuntimeException('secret'); })[0] === 503, 'SMTP failure');
 expect(contact_handle('POST', ['HTTP_ORIGIN'=>'https://evil.test'], $input, $config, $allow, $send)[0] === 403, 'origin');
 expect(contact_handle('POST', $server, $input, $config, $allow, $send)[0] === 200, 'valid submission');
-foreach (['Pilot'=>'', 'Partnership'=>'Partnership', 'Other'=>'Other', ''=>''] as $submitted=>$expected) {
+foreach (['PM OS'=>'PM OS', 'Pilot'=>'', 'Partnership'=>'Partnership', 'Other'=>'Other', ''=>''] as $submitted=>$expected) {
     $received = null;
     $result = contact_handle('POST', $server, array_replace($input, ['interest'=>$submitted]), $config, $allow, static function ($c, $v) use (&$received) { $received = $v['interest']; return true; });
     expect($result[0] === 200 && $received === $expected, "interest: $submitted reaches send as $expected");
 }
+$withoutConsent = $input; unset($withoutConsent['consent']);
+expect(contact_handle('POST', $server, $withoutConsent, $config, $allow, $send) === [400, 'Please tick the box so we can reply to you.'], 'consent required');
+foreach (['', 'no', ['yes']] as $consent) expect(contact_handle('POST', $server, array_replace($input, ['consent'=>$consent]), $config, $allow, $send)[0] === 400, 'invalid consent rejected');
+$sentValues = null;
+expect(contact_handle('POST', $server, array_replace($input, ['role'=>['ignored']]), $config, $allow, static function ($c, $v) use (&$sentValues) { $sentValues = $v; return true; })[0] === 200 && !array_key_exists('role', $sentValues), 'role ignored');
 $called = false;
 $result = contact_handle('POST', $server, array_replace($input, ['interest'=>'Foo']), $config, $allow, static function () use (&$called) { $called = true; return true; });
 expect($result[0] === 400 && !$called, 'unknown interest rejected before send');
