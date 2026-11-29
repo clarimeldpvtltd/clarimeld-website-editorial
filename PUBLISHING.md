@@ -172,4 +172,6 @@ HTTP WEB-8: the earlier Pingora HTTP 500 on `http://` came from the build box's 
 
 ### 404 server configuration
 
+The header block uses `Header unset` because LiteSpeed does not parse `onsuccess`; after deploy, run the live security-header checker and confirm there is no junk header.
+
 At the next authorized deploy, append exactly `ErrorDocument 404 /404.html` and replace the `mod_headers` block in the deploy branch's site-root `.htaccess` as a reviewed deploy-commit change. The outside-box HTTP-to-HTTPS precondition was confirmed for both hosts on 30 Nov 2026 at 00:17:16 IST; recheck if the hosting configuration changes. The headers apply to API responses too; the separate `api/.htaccess` deny rules remain unchanged. After deployment, run `SITE_URL=https://clarimeld.com npm run check:security-headers` from a suitable shell. Review `deploy/root.htaccess.proposed` against the then-current deploy root first. The build does not supply this root file because publishing retains the deploy branch's server configuration; do not put it in `public/`. Roll back to the previous deploy commit if needed.
