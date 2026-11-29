@@ -13,7 +13,7 @@ Header always set Content-Security-Policy "frame-ancestors 'none'; upgrade-insec
 Header always set X-Frame-Options "DENY"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
-Header onsuccess unset X-Content-Type-Options
+Header unset X-Content-Type-Options
 Header always set X-Content-Type-Options "nosniff"
 </IfModule>
 
