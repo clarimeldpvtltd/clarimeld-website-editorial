@@ -12,6 +12,7 @@
     "check:licenses": "node scripts/check-licenses.mjs",
     "test:browser": "node scripts/run-qa.mjs",
     "generate:pages": "node scripts/generate-pages.mjs",
+    "check:generated": "node scripts/check-generated-pages.mjs",
     "check:contact-dist": "node scripts/check-contact-dist.mjs",
     "verify:contact-live": "node scripts/verify-contact-live.mjs",
     "test:contact-live": "node --test scripts/test-verify-contact-live.mjs",
