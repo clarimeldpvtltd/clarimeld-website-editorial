@@ -100,7 +100,7 @@ contactForm?.addEventListener('submit', async (event) => {
   const button = contactForm.querySelector<HTMLButtonElement>('button[type="submit"]');
   if (!status || !button) return;
   button.disabled = true;
-  status.textContent = 'Sending…';
+  status.textContent = 'Sendingâ€¦';
   try {
     const response = await fetch(contactForm.action, { method: 'POST', body: new FormData(contactForm), headers: { Accept: 'application/json' } });
     const result: unknown = await response.json();

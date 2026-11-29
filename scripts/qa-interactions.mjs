@@ -9,7 +9,7 @@ const results = []; let failed = 0; const ok = (n, c, d = '') => { if (!c) faile
 const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
 const page = await ctx.newPage();
 let expectedContactFailure = false;
-const errs = []; page.on('pageerror', (e) => errs.push(e.message)); page.on('console', (m) => { if (m.type() === 'error' && !(expectedContactFailure && m.text().includes('503'))) errs.push(m.text()); });
+const errs = []; page.on('pageerror', (e) => errs.push(e.message)); page.on('console', (m) => { if (m.type() === 'error' && !(expectedContactFailure && m.text().includes('503') && m.location().url === B + '/api/contact.php')) errs.push(m.text()); });
 
 // Links on all pages
 const pages = ['/', '/pm-os.html', '/writer-os.html', '/public-os.html', '/suite.html'];
@@ -75,7 +75,8 @@ for (const url of pages) {
   ok(`Contact on ${url}: submit button receives pointer`, await submit.evaluate((e) => { const r = e.getBoundingClientRect(); const hit = document.elementFromPoint(r.left + r.width/2, r.top + r.height/2); return e === hit || e.contains(hit); }));
 }
 await page.goto(B + '/', { waitUntil: 'networkidle' });
-await page.click('.header-actions a[href="#contact"]'); await page.waitForTimeout(2200);
+await page.click('.header-actions a[href="#contact"]');
+await page.waitForFunction(() => location.hash === '#contact' && document.querySelector('#contact').getBoundingClientRect().top < 400, null, { timeout: 5000 });
 ok('Header Contact button scrolls to the contact section', (await page.evaluate(() => location.hash)) === '#contact' && (await page.$eval('#contact', (e) => e.getBoundingClientRect().top)) < 400);
 ok('No non-GET network requests were made', requests.length === 0);
 // Simulate SMTP response without sending mail.
@@ -84,6 +85,7 @@ await page.locator('.contact-form [name=name]').fill('QA');
 await page.locator('.contact-form [name=email]').fill('qa@example.com');
 await page.locator('.contact-form [name=message]').fill('Test');
 await page.locator('.contact-form button[type=submit]').click();
+await page.locator('.contact-status').filter({ hasText: 'Your message has been sent' }).waitFor({ state: 'visible', timeout: 5000 });
 ok('Contact: inline success from mocked endpoint', (await page.locator('.contact-status').innerText()).includes('Your message has been sent'));
 await page.unroute('**/api/contact.php');
 expectedContactFailure = true;
@@ -91,7 +93,9 @@ await page.route('**/api/contact.php', async route => { await route.fulfill({ st
 await page.locator('.contact-form [name=name]').fill('QA');
 await page.locator('.contact-form [name=email]').fill('qa@example.com');
 await page.locator('.contact-form [name=message]').fill('Test');
+const expected503 = page.waitForEvent('console', { predicate: (m) => m.type() === 'error' && m.text().includes('503') && m.location().url === B + '/api/contact.php', timeout: 5000 });
 await page.locator('.contact-form button[type=submit]').click();
+await Promise.all([expected503, page.locator('.contact-status').filter({ hasText: 'Please email info@clarimeld.com directly.' }).waitFor({ state: 'visible', timeout: 5000 })]);
 ok('Contact: inline error from mocked endpoint', (await page.locator('.contact-status').innerText()).includes('info@clarimeld.com'));
 expectedContactFailure = false;
 await page.unroute('**/api/contact.php');
