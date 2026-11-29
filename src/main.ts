@@ -91,3 +91,22 @@ initReveal();
 initToggles();
 initJourney();
 initCollapsibles();
+
+// Enhance the ordinary POST; the form remains usable without JavaScript.
+const contactForm = document.querySelector<HTMLFormElement>('.contact-form');
+contactForm?.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const status = contactForm.querySelector<HTMLElement>('.contact-status');
+  const button = contactForm.querySelector<HTMLButtonElement>('button[type="submit"]');
+  if (!status || !button) return;
+  button.disabled = true;
+  status.textContent = 'Sending…';
+  try {
+    const response = await fetch(contactForm.action, { method: 'POST', body: new FormData(contactForm), headers: { Accept: 'application/json' } });
+    const result: unknown = await response.json();
+    if (typeof result !== 'object' || result === null || !('message' in result) || typeof result.message !== 'string') throw new Error();
+    status.textContent = result.message;
+    if (response.ok) contactForm.reset();
+  } catch { status.textContent = 'The form could not send. Please email info@clarimeld.com directly.'; }
+  finally { button.disabled = false; }
+});

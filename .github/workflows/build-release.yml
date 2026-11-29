@@ -46,6 +46,13 @@ jobs:
         continue-on-error: true
         run: set -o pipefail; npx vite build 2>&1 | tee ci-logs/build.log
 
+      - name: Contact endpoint and built-output checks
+        id: contact
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          { php -l public/api/contact.php && php -l public/api/contact-lib.php && php scripts/test-contact.php && npm run check:contact-dist; } 2>&1 | tee ci-logs/contact.log
+
       - name: Licence check
         id: licences
         continue-on-error: true
@@ -58,6 +65,7 @@ jobs:
             echo "typecheck: ${{ steps.typecheck.outcome }}"
             echo "vite build: ${{ steps.build.outcome }}"
             echo "licence check: ${{ steps.licences.outcome }}"
+            echo "contact check: ${{ steps.contact.outcome }}"
           } | tee ci-logs/results.txt
           if [ -d dist ]; then (cd dist && find . -type f | sort | xargs sha256sum) > ci-logs/dist-sha256.txt; fi
 
@@ -82,3 +90,4 @@ jobs:
           test "${{ steps.typecheck.outcome }}" = success
           test "${{ steps.build.outcome }}" = success
           test "${{ steps.licences.outcome }}" = success
+          test "${{ steps.contact.outcome }}" = success
