@@ -616,8 +616,8 @@ const productPage = (cfg) =>
             <h1 class="display" id="page-heading">${cfg.headline}</h1>
             <p class="lead">${cfg.lead}</p>
             <div class="hero-actions">
-              <a class="btn btn-gradient" href="#contact">Contact us</a>
-              <a class="btn btn-ghost" href="/suite.html">How it connects (Vision)</a>
+              <a class="btn btn-gradient" href="/#contact">Contact us</a>
+              <a class="btn btn-ghost" href="/whats-next">What's next (Vision)</a>
             </div>
           </div>
           <div class="page-hero-visual">${cfg.app()}
@@ -647,7 +647,7 @@ ${cfg.principles.map(([t, d, amber]) => `            <li><strong>${amber ? '<i c
         </div>
       </section>
 ` +
-  accessSection(cfg.key === 'pm' ? 'Interested in PM OS?' : `${cfg.name} is vision. Interested in PM OS?`) +
+  `<section class="section"><div class="container"><h2>${cfg.key === 'pm' ? 'Interested in PM OS?' : `${cfg.name} is vision. Interested in PM OS?`}</h2><p>Start with PM OS. <a href="/#contact">Contact us</a></p></div></section>` +
   `    </main>
 ` +
   footer();
@@ -656,20 +656,20 @@ pages['pm-os.html'] = () =>
   productPage({
     id: 'pm-os', key: 'pm', name: 'PM OS',
     description: 'PM OS is a workspace for product teams to gather signals, compare options, record decisions and keep scope clear.',
-    audience: 'Starting with PM OS',
+    audience: 'For product teams with 3 or more PMs',
     headline: 'From scattered signals to <span class="gradient-text">agreed scope.</span>',
-    lead: 'Gather evidence, compare options, record why, and keep scope clear.',
+    lead: 'Gather evidence, compare options, record why, and keep scope clear. PM OS is in development.',
     app: pmApp,
     flowKicker: 'How it flows', flowHeading: 'Five steps, one thread.',
     steps: [
       ['signal', 'Signals', 'Feedback and notes in one place'],
       ['options', 'Options', 'Compare approaches, record why'],
       ['doc', 'Scope', 'PRDs with what is in and out'],
-      ['flag', 'Delivery', 'Track dependencies'],
-      ['loop', 'Outcomes', 'Review response after release'],
+      ['flag', 'Delivery · Planned', 'Coordinate work toward a release'],
+      ['loop', 'Outcomes · Planned', 'Review response after release'],
     ],
     principles: [
-      ['Your team decides', 'Assistive AI helps organise. Product managers choose.', true],
+      ['Your team decides', 'Product managers write and decide every decision record.', true],
       ['Options and rationale', 'Record options and rationale.', false],
       ['Works alone', 'PM OS is meant to work on its own. Writer OS, Public OS and Suite are vision.', false],
     ],
@@ -812,8 +812,8 @@ pages['suite.html'] = () =>
             <h1 class="display" id="page-heading">Connect when <span class="gradient-text">you are ready.</span></h1>
             <p class="lead">PM OS is the first step. Writer OS, Public OS and Suite are vision.</p>
             <div class="hero-actions">
-              <a class="btn btn-gradient" href="#contact">Contact us</a>
-              <a class="btn btn-ghost" href="#journey">See the example</a>
+              <a class="btn btn-gradient" href="/#contact">Contact us</a>
+              <a class="btn btn-ghost" href="/whats-next">What's next (Vision)</a>
             </div>
           </div>
           <div class="page-hero-visual">${suiteStory()}
@@ -829,7 +829,7 @@ pages['suite.html'] = () =>
   }) +
   linksBlock +
   connectorSection() +
-  accessSection('Suite is vision. Interested in PM OS?') +
+  `<section class="section"><div class="container"><h2>Suite is vision. Interested in PM OS?</h2><p>Start with PM OS. <a href="/#contact">Contact us</a></p></div></section>` +
   `    </main>
 ` +
   footer();
