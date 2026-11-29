@@ -35,21 +35,86 @@ foreach (['username', 'from', 'to'] as $key) {
     expect(!contact_valid_smtp_config(array_replace($smtp, [$key=>"other@example.com\r\nBcc:attacker@example.com"])), "invalid $key rejected");
 }
 expect(!contact_valid_smtp_config(array_replace($smtp, ['password'=>''])), 'empty SMTP password rejected');
+// Password source: env first, config fallback; empty/whitespace counts as unset; value trimmed.
 expect(contact_resolve_password(['smtp_app_password'=>'file-placeholder'], 'env-placeholder') === 'env-placeholder', 'password: environment variable wins');
 expect(contact_resolve_password([], 'env-placeholder') === 'env-placeholder', 'password: environment variable only');
 expect(contact_resolve_password(['smtp_app_password'=>'file-placeholder'], false) === 'file-placeholder', 'password: config fallback when env unset');
 expect(contact_resolve_password(['smtp_app_password'=>'file-placeholder'], '') === 'file-placeholder', 'password: config fallback when env empty');
+expect(contact_resolve_password(['smtp_app_password'=>'file-placeholder'], '   ') === 'file-placeholder', 'password: config wins over whitespace-only env');
+expect(contact_resolve_password(['smtp_app_password'=>'file-placeholder'], "\n") === 'file-placeholder', 'password: config wins over newline-only env');
+expect(contact_resolve_password([], " env-placeholder\n") === 'env-placeholder', 'password: env value trimmed');
+expect(contact_resolve_password(['smtp_app_password'=>" file-placeholder\r\n"], false) === 'file-placeholder', 'password: config value trimmed');
 expect(contact_resolve_password([], false) === '' && contact_resolve_password(['smtp_app_password'=>''], '') === '', 'password: neither source gives empty');
+expect(contact_resolve_password(['smtp_app_password'=>"  \t\n"], false) === '', 'password: whitespace-only config is unset');
 expect(contact_resolve_password(['smtp_app_password'=>['x']], false) === '', 'password: non-string config value ignored');
+$applied = contact_apply_password(['smtp_app_password'=>'file-placeholder', 'host'=>'smtp.gmail.com'], false);
+expect($applied['password'] === 'file-placeholder' && !array_key_exists('smtp_app_password', $applied), 'password: raw config key removed after resolving');
 $example = require __DIR__ . '/../contact-mail.example.php';
 expect(array_key_exists('smtp_app_password', $example) && $example['smtp_app_password'] === '', 'example config has an empty password placeholder');
-foreach ([['env'=>false, 'file'=>'file-placeholder', 'status'=>200, 'label'=>'config only'], ['env'=>'env-placeholder', 'file'=>null, 'status'=>200, 'label'=>'env only'], ['env'=>false, 'file'=>null, 'status'=>503, 'label'=>'neither']] as $case) {
+
+// Handler cases: assert the source used and that no placeholder reaches the message, JSON or HTML.
+$placeholders = ['env-placeholder', 'file-placeholder'];
+$noLeak = static function (string $message) use ($placeholders): bool {
+    foreach ([$message, contact_render_body($message, true), contact_render_body($message, false)] as $out)
+        foreach ($placeholders as $p) if (str_contains($out, $p)) return false;
+    return true;
+};
+$cases = [
+    ['label'=>'config only', 'env'=>false, 'file'=>'file-placeholder', 'status'=>200, 'used'=>'file-placeholder'],
+    ['label'=>'env only', 'env'=>'env-placeholder', 'file'=>null, 'status'=>200, 'used'=>'env-placeholder'],
+    ['label'=>'env and config (env wins)', 'env'=>'env-placeholder', 'file'=>'file-placeholder', 'status'=>200, 'used'=>'env-placeholder'],
+    ['label'=>'whitespace env, config', 'env'=>'   ', 'file'=>'file-placeholder', 'status'=>200, 'used'=>'file-placeholder'],
+    ['label'=>'newline env, config', 'env'=>"\n", 'file'=>'file-placeholder', 'status'=>200, 'used'=>'file-placeholder'],
+    ['label'=>'whitespace config only', 'env'=>false, 'file'=>'   ', 'status'=>503, 'used'=>null],
+    ['label'=>'neither', 'env'=>false, 'file'=>null, 'status'=>503, 'used'=>null],
+];
+foreach ($cases as $case) {
     $c = $example; if ($case['file'] !== null) $c['smtp_app_password'] = $case['file'];
-    $c['password'] = contact_resolve_password($c, $case['env']); unset($c['smtp_app_password']);
+    $c = contact_apply_password($c, $case['env']);
     $seen = null;
     $result = contact_handle('POST', $server, $input, $c, $allow, static function ($cfg, $v) use (&$seen) { $seen = $cfg['password']; return true; });
-    expect($result[0] === $case['status'] && ($case['status'] === 503 ? $seen === null && str_contains($result[1], 'info@clarimeld.com') : $seen !== '' && contact_valid_smtp_config($c)), "handler with password from {$case['label']}");
+    $ok = $result[0] === $case['status'] && $seen === $case['used'] && $noLeak($result[1]);
+    if ($case['status'] === 503) $ok = $ok && str_contains($result[1], 'unavailable') && str_contains($result[1], 'info@clarimeld.com');
+    else $ok = $ok && contact_valid_smtp_config($c);
+    expect($ok, "handler: {$case['label']} (status, source, no leak)");
+    // Could-not-send path: the transport throws an exception carrying the password.
+    if ($case['status'] === 200) {
+        $thrown = contact_handle('POST', $server, $input, $c, $allow, static function ($cfg, $v) { throw new RuntimeException('SMTP auth failed for ' . $cfg['password'] . ' / env-placeholder / file-placeholder'); });
+        expect($thrown[0] === 503 && str_contains($thrown[1], 'could not send') && $noLeak($thrown[1]), "handler: {$case['label']} send exception does not leak");
+    }
 }
+
+// Rate-limit file purge: only old limiter files, at most once per interval, no symlinks.
+$pdir = sys_get_temp_dir() . '/contact-purge-' . bin2hex(random_bytes(8)); mkdir($pdir, 0700);
+$outside = sys_get_temp_dir() . '/contact-purge-outside-' . bin2hex(random_bytes(8)); mkdir($outside, 0700);
+$now = time();
+$old = $pdir . '/' . hash('sha256', '192.0.2.1') . '.json'; file_put_contents($old, '[]'); touch($old, $now - 90000);
+$fresh = $pdir . '/' . hash('sha256', '192.0.2.2') . '.json'; file_put_contents($fresh, '[]'); touch($fresh, $now - 3600);
+$other = $pdir . '/notes.txt'; file_put_contents($other, 'x'); touch($other, $now - 900000);
+$target = $outside . '/' . hash('sha256', '192.0.2.3') . '.json'; file_put_contents($target, '[]'); touch($target, $now - 900000);
+$link = $pdir . '/' . hash('sha256', '192.0.2.4') . '.json'; symlink($target, $link);
+expect(contact_rate_purge($pdir, $now) === 1 && !file_exists($old), 'purge: removes limiter file older than 24 h');
+expect(file_exists($fresh), 'purge: keeps limiter file younger than 24 h');
+expect(file_exists($other), 'purge: ignores files not named like limiter files');
+expect(is_link($link) && file_exists($target), 'purge: never follows or removes symlinks');
+expect(is_file($pdir . '/.purge-marker') && filemtime($pdir . '/.purge-marker') === $now, 'purge: marker mtime records the run');
+touch($fresh, $now - 90000);
+expect(contact_rate_purge($pdir, $now + 3600) === 0 && file_exists($fresh), 'purge: runs at most once per day');
+expect(contact_rate_purge($pdir, $now + 86401) === 1 && !file_exists($fresh), 'purge: runs again after a day');
+expect(contact_rate_purge($pdir . '/missing', $now) === 0 && contact_rate_purge('', $now) === 0, 'purge: missing or empty directory fails quietly');
+$dirLink = sys_get_temp_dir() . '/contact-purge-link-' . bin2hex(random_bytes(8)); symlink($outside, $dirLink);
+expect(contact_rate_purge($dirLink, $now) === 0 && file_exists($target), 'purge: refuses a symlinked directory');
+unlink($dirLink); unlink($link); unlink($target); unlink($other); unlink($pdir . '/.purge-marker'); rmdir($pdir); rmdir($outside);
+
+// HOME fallback: posix home when HOME is empty.
+$savedHome = getenv('HOME');
+putenv('HOME=');
+$posixHome = function_exists('posix_getpwuid') ? (posix_getpwuid(posix_geteuid())['dir'] ?? '') : '';
+expect(contact_home() === $posixHome, 'home: posix fallback when HOME is empty');
+putenv('HOME=/tmp/contact-home-test');
+expect(contact_home() === '/tmp/contact-home-test', 'home: HOME used when set');
+if ($savedHome === false) putenv('HOME'); else putenv('HOME=' . $savedHome);
+
 $dir = sys_get_temp_dir() . '/contact-test-' . bin2hex(random_bytes(8)); mkdir($dir, 0700);
 for ($i=0; $i<5; $i++) expect(contact_rate_limit('127.0.0.1', $dir), 'rate allows');
 expect(!contact_rate_limit('127.0.0.1', $dir), 'rate rejects sixth');

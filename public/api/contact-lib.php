@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 function contact_response(int $status, string $message): array { return [$status, $message]; }
-function contact_handle(string $method, array $server, array $data, ?array $config, callable $rateLimit, callable $send): array {
+function contact_handle(string $method, array $server, array $data, #[\SensitiveParameter] ?array $config, callable $rateLimit, callable $send): array {
     if ($method !== 'POST') return contact_response(405, 'Please use the contact form.');
     $origin = $server['HTTP_ORIGIN'] ?? ($server['HTTP_REFERER'] ?? '');
     $parts = parse_url($origin);
@@ -28,16 +28,73 @@ function contact_handle(string $method, array $server, array $data, ?array $conf
 
 /**
  * SMTP app password: the CLARIMELD_SMTP_APP_PASSWORD environment variable first; only when that is
- * unset or empty, the 'smtp_app_password' key of the out-of-webroot config file. Returns '' when
- * neither is set (the caller then answers 503). The value is never logged or echoed.
+ * unset, empty or whitespace-only, the 'smtp_app_password' key of the out-of-webroot config file.
+ * The chosen value is trimmed. Returns '' when neither is usable (the caller then answers 503).
+ * The value is never logged or echoed.
  */
-function contact_resolve_password(array $config, $envValue): string {
-    if (is_string($envValue) && $envValue !== '') return $envValue;
-    $fileValue = $config['smtp_app_password'] ?? null;
-    return is_string($fileValue) && $fileValue !== '' ? $fileValue : '';
+function contact_resolve_password(#[\SensitiveParameter] array $config, #[\SensitiveParameter] $envValue): string {
+    foreach ([$envValue, $config['smtp_app_password'] ?? null] as $value) {
+        if (is_string($value) && trim($value) !== '') return trim($value);
+    }
+    return '';
 }
 
-function contact_valid_smtp_config(array $config): bool {
+/** Sets $config['password'] from the resolver and drops the raw file key before the config is used. */
+function contact_apply_password(#[\SensitiveParameter] array $config, #[\SensitiveParameter] $envValue): array {
+    $config['password'] = contact_resolve_password($config, $envValue);
+    unset($config['smtp_app_password']);
+    return $config;
+}
+
+/** Home directory: HOME, or the effective user's home from posix when HOME is empty. */
+function contact_home(): string {
+    $home = getenv('HOME');
+    if (is_string($home) && $home !== '') return $home;
+    if (function_exists('posix_getpwuid') && function_exists('posix_geteuid')) {
+        $entry = posix_getpwuid(posix_geteuid());
+        if (is_array($entry) && is_string($entry['dir'] ?? null) && $entry['dir'] !== '') return $entry['dir'];
+    }
+    return '';
+}
+
+/** Response body for the handler message (JSON or a minimal HTML page). */
+function contact_render_body(string $message, bool $json): string {
+    if ($json) return (string) json_encode(['message' => $message]);
+    return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contact Clarimeld</title><main><h1>Contact Clarimeld</h1><p>' . htmlspecialchars($message, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</p><p><a href="/#contact">Back to contact</a></p></main></html>';
+}
+
+/**
+ * Deletes the rate limiter's hashed-IP files older than $maxAge seconds, at most once per $interval
+ * (tracked by the mtime of a marker file in the same folder). Only regular files named like the
+ * limiter's own files (64 hex chars + .json) directly in $directory are touched; symlinks are never
+ * followed or removed. Fails quietly and returns the number of files removed.
+ */
+function contact_rate_purge(string $directory, int $now, int $maxAge = 86400, int $interval = 86400): int {
+    try {
+        if ($directory === '' || is_link($directory) || !is_dir($directory) || !is_writable($directory)) return 0;
+        $marker = $directory . '/.purge-marker';
+        if (is_link($marker)) return 0;
+        clearstatcache(true, $marker);
+        $last = @filemtime($marker);
+        if ($last !== false && $last > $now - $interval) return 0;
+        if (!@touch($marker, $now)) return 0;
+        $entries = @scandir($directory);
+        if (!is_array($entries)) return 0;
+        $removed = 0;
+        foreach ($entries as $name) {
+            if (!preg_match('/^[0-9a-f]{64}\.json$/D', $name)) continue;
+            $path = $directory . '/' . $name;
+            if (is_link($path) || !is_file($path)) continue;
+            $mtime = @filemtime($path);
+            if ($mtime !== false && $mtime < $now - $maxAge && @unlink($path)) $removed++;
+        }
+        return $removed;
+    } catch (Throwable $e) {
+        return 0;
+    }
+}
+
+function contact_valid_smtp_config(#[\SensitiveParameter] array $config): bool {
     foreach (['host', 'port', 'encryption', 'username', 'password', 'from', 'to'] as $key) {
         if (empty($config[$key]) || !is_string($config[$key])) return false;
     }

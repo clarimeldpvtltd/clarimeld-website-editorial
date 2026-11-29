@@ -3,13 +3,15 @@ declare(strict_types=1);
 ini_set('display_errors', '0');
 ini_set('log_errors', '0');
 require __DIR__ . '/contact-lib.php';
-$home = getenv('HOME');
+$home = contact_home();
+$rateDir = $home !== '' ? $home . '/clarimeld-config/contact-rate' : '';
+if ($rateDir !== '') contact_rate_purge($rateDir, time());
 $configPath = $home ? $home . '/clarimeld-config/contact-mail.php' : '';
 $config = is_file($configPath) ? (static function ($path) { try { return require $path; } catch (Throwable $e) { return null; } })($configPath) : null;
 $config = is_array($config) ? $config : null;
-if ($config !== null) { $config['password'] = contact_resolve_password($config, getenv('CLARIMELD_SMTP_APP_PASSWORD')); unset($config['smtp_app_password']); }
+if ($config !== null) $config = contact_apply_password($config, getenv('CLARIMELD_SMTP_APP_PASSWORD'));
 [$status, $message] = contact_handle($_SERVER['REQUEST_METHOD'] ?? '', $_SERVER, $_POST, $config,
-    static fn($ip) => $home && contact_rate_limit($ip, $home . '/clarimeld-config/contact-rate'),
+    static fn($ip) => $rateDir !== '' && contact_rate_limit($ip, $rateDir),
     static function ($config, $v) {
         if (!contact_valid_smtp_config($config)) return false;
         require_once __DIR__ . '/vendor/phpmailer/src/Exception.php';
@@ -26,9 +28,6 @@ if ($config !== null) { $config['password'] = contact_resolve_password($config, 
 http_response_code($status);
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
-if (str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json')) {
-    header('Content-Type: application/json; charset=utf-8'); echo json_encode(['message' => $message]);
-} else {
-    header('Content-Type: text/html; charset=utf-8');
-    echo '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contact Clarimeld</title><main><h1>Contact Clarimeld</h1><p>' . htmlspecialchars($message, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</p><p><a href="/#contact">Back to contact</a></p></main></html>';
-}
+$wantsJson = str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json');
+header($wantsJson ? 'Content-Type: application/json; charset=utf-8' : 'Content-Type: text/html; charset=utf-8');
+echo contact_render_body($message, $wantsJson);
