@@ -15,19 +15,21 @@ The Action comment in `.github/workflows/build-release.yml` is accurate: it "pub
 
 ## What is live today
 
-Re-checked 30 Nov 2026, 01:15 IST. The live files below match `deploy` commit `ae08fc13cb3ac96298ce086c30323251e835d43f`. Its commit message identifies the build of `main` at `3ce73b03fae14170bd2dbbda65d24695eabcff21` (build-output `2359449`, run `46301215801`) plus the #14 root `.htaccess` headers. The build run completed successfully at that source SHA. Main includes #15, #14, #16, #13, #12, #11 and #10.
+Re-checked 30 Nov 2026, 02:00 IST. The live files below match `deploy` commit `782387fd37ad5f0ef4e90caafc981e633a169f5b`. Its commit message identifies the build of `main` at `14561dc0753cc499133f9402019f4a4aa79e8514` (build-output `df60714`, run `46306157756`) plus the #17 root `.htaccess` clean-URL rewrites. The build run completed successfully at that source SHA. That source includes #17, #16, #15, #14, #13, #12, #11 and #10. Main has since moved to `5c761105` (#20, CI-only header check), which is not a site change.
 
-The live root response reports `Last-Modified: Sun, 29 Nov 2026 19:34:23 GMT` (30 Nov, 01:04:23 IST).
+The live root response reports `Last-Modified: Sun, 29 Nov 2026 20:23:28 GMT` (30 Nov, 01:53:28 IST).
 
-| File | Live SHA-256 | `ae08fc1` SHA-256 |
+| File | Live SHA-256 | `782387f` SHA-256 |
 |---|---|---|
-| `index.html` | `2127a3e63f1a3c97e0353a336262550d33902315552ade6e806f94ea796fe881` | `2127a3e63f1a3c97e0353a336262550d33902315552ade6e806f94ea796fe881` |
-| `privacy.html` | `8e8e049cad5084dffb2b5c02fdaf38ebbfc3e3efacdaa1aa2c8c7a7eb75349da` | `8e8e049cad5084dffb2b5c02fdaf38ebbfc3e3efacdaa1aa2c8c7a7eb75349da` |
-| `404.html` | `8dc290ccb67af16e85b7c2fe487f792c9d5a7b4662c92ce90814b1d31f00c589` | `8dc290ccb67af16e85b7c2fe487f792c9d5a7b4662c92ce90814b1d31f00c589` |
+| `index.html` | `13bc0a080c1f1d2e3b5e580bd76c997511a6713efa109d1d4537ba3e7fcf09b4` | `13bc0a080c1f1d2e3b5e580bd76c997511a6713efa109d1d4537ba3e7fcf09b4` |
+| `privacy.html` (served at `/privacy`) | `80d2b68e4d755778db19966fb85bbffe8d87631044afbcca4cf7dbcdc9864fe5` | `80d2b68e4d755778db19966fb85bbffe8d87631044afbcca4cf7dbcdc9864fe5` |
+| `terms.html` (served at `/terms`) | `ff7a8405fc9e878bfa7dc69a8404a920ac72ef4c20c4f9d090a889aae7656ff3` | `ff7a8405fc9e878bfa7dc69a8404a920ac72ef4c20c4f9d090a889aae7656ff3` |
+| `whats-next.html` (served at `/whats-next`) | `4f153d53ade29a18817129eb25298e94bf8c73bb1dd510fd8123e3ae9bb57c39` | `4f153d53ade29a18817129eb25298e94bf8c73bb1dd510fd8123e3ae9bb57c39` |
+| `404.html` | `73ab0c41fe232c795cbedb5bc1f993c886e70e47ae5869c280c60000a9f96623` | `73ab0c41fe232c795cbedb5bc1f993c886e70e47ae5869c280c60000a9f96623` |
 
-The deploy root `.htaccess` matches `deploy/root.htaccess.proposed` on main: one-year HSTS, the #14 security headers, `ErrorDocument 404 /404.html`, and the www-to-apex 301. Live responses show those security headers and the www redirect. The server also emits a junk `ss: unset X-Content-Type-Options` header; WEB-SEC1b tracks its fix. `/site.webmanifest` returns `Content-Type: application/manifest+json`.
+The deploy root `.htaccess` matches `deploy/root.htaccess.proposed` on main byte for byte: one-year HSTS, the #14 security headers with the WEB-SEC1b fix (the junk `ss:` header is gone and `X-Content-Type-Options: nosniff` is sent), `ErrorDocument 404 /404.html`, the www-to-apex 301, and the #17 rewrites. Requests for `/privacy.html`, `/terms.html` and `/whats-next.html` return 301 to the clean URL, which returns 200 with no loop. `/site.webmanifest` returns `Content-Type: application/manifest+json`. Neji's live check passed (`qa-security/live-check-pr17-782387fd-20261130.md`).
 
-Recent deploy history, oldest first: `d841a89`, `88606cd` (host fixes), `04e2374`, `dd0f5f6`, `ad4dea2`, `ae08fc1`. The rollback point is `ad4dea253c9d5f305820538071f085ed04327980`, the deploy of `20a91c0d` (#13).
+Recent deploy history, oldest first: `d841a89`, `88606cd` (host fixes), `04e2374`, `dd0f5f6`, `ad4dea2`, `ae08fc1`, `7dceaf5`, `782387f`. The rollback point is `7dceaf5ed5cd3ac0c366b6482296ac78b4baa7c9`, the deploy of `426bdbbd` (WEB-SEC1b). Rolling back to it also drops the #17 rewrites, so the clean URLs stop resolving.
 
 ## Confirmed publish path
 
@@ -37,7 +39,8 @@ main (source)
   -> Action runs npm ci, typecheck, vite build, licence check
   -> on completion, Action force-pushes dist/ + ci-logs/ to branch build-output
   -> a person copies the verified dist files onto branch deploy,
-     leaving .htaccess and robots.txt unchanged,
+     leaving robots.txt unchanged and taking the root .htaccess
+     from deploy/root.htaccess.proposed on main,
      after checking each file against ci-logs/dist-sha256.txt
   -> git push of that deploy commit
   -> Hostinger serves the new files at clarimeld.com / www.clarimeld.com
