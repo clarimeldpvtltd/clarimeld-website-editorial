@@ -22,6 +22,14 @@ function contact_handle(string $method, array $server, array $data, ?array $conf
     return contact_response(200, 'Thank you. Your message has been sent.');
 }
 
+function contact_valid_smtp_config(array $config): bool {
+    foreach (['host', 'port', 'encryption', 'username', 'password', 'from', 'to'] as $key) {
+        if (empty($config[$key]) || !is_string($config[$key])) return false;
+    }
+    return $config['host'] === 'smtp.gmail.com' && $config['port'] === '587' && $config['encryption'] === 'tls'
+        && $config['username'] === 'info@clarimeld.com' && $config['from'] === 'info@clarimeld.com' && $config['to'] === 'info@clarimeld.com';
+}
+
 function contact_rate_limit(string $ip, string $directory): bool {
     if (!filter_var($ip, FILTER_VALIDATE_IP) || !is_dir($directory) || !is_writable($directory)) return false;
     $file = @fopen($directory . '/' . hash('sha256', $ip) . '.json', 'c+');

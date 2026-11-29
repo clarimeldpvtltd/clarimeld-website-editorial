@@ -10,8 +10,7 @@ $config = is_array($config) ? $config : null;
 [$status, $message] = contact_handle($_SERVER['REQUEST_METHOD'] ?? '', $_SERVER, $_POST, $config,
     static fn($ip) => $home && contact_rate_limit($ip, $home . '/clarimeld-config/contact-rate'),
     static function ($config, $v) {
-        foreach (['host', 'port', 'encryption', 'username', 'password', 'from', 'to'] as $key) if (empty($config[$key])) return false;
-        if ($config['host'] !== 'smtp.gmail.com' || (int)$config['port'] !== 587 || $config['encryption'] !== 'tls' || $config['from'] !== 'contact@clarimeld.com' || $config['to'] !== 'info@clarimeld.com') return false;
+        if (!contact_valid_smtp_config($config)) return false;
         require_once __DIR__ . '/vendor/phpmailer/src/Exception.php';
         require_once __DIR__ . '/vendor/phpmailer/src/PHPMailer.php';
         require_once __DIR__ . '/vendor/phpmailer/src/SMTP.php';

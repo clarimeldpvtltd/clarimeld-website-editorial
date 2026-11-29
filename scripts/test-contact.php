@@ -14,6 +14,10 @@ expect(contact_handle('POST', $server, $input, null, $allow, $send)[0] === 503, 
 expect(contact_handle('POST', $server, $input, $config, $allow, static function () { throw new RuntimeException('secret'); })[0] === 503, 'SMTP failure');
 expect(contact_handle('POST', ['HTTP_ORIGIN'=>'https://evil.test'], $input, $config, $allow, $send)[0] === 403, 'origin');
 expect(contact_handle('POST', $server, $input, $config, $allow, $send)[0] === 200, 'valid submission');
+$smtp = ['host'=>'smtp.gmail.com', 'port'=>'587', 'encryption'=>'tls', 'username'=>'info@clarimeld.com', 'password'=>'test-placeholder', 'from'=>'info@clarimeld.com', 'to'=>'info@clarimeld.com'];
+expect(contact_valid_smtp_config($smtp), 'SMTP mailbox configuration accepted');
+foreach (['username', 'from', 'to'] as $key) expect(!contact_valid_smtp_config(array_replace($smtp, [$key=>'other@example.com'])), "wrong $key rejected");
+expect(!contact_valid_smtp_config(array_replace($smtp, ['password'=>''])), 'empty SMTP password rejected');
 $dir = sys_get_temp_dir() . '/contact-test-' . bin2hex(random_bytes(8)); mkdir($dir, 0700);
 for ($i=0; $i<5; $i++) expect(contact_rate_limit('127.0.0.1', $dir), 'rate allows');
 expect(!contact_rate_limit('127.0.0.1', $dir), 'rate rejects sixth');
