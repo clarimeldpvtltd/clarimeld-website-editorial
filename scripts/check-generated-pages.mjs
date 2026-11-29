@@ -15,7 +15,7 @@ try {
     const expected = resolve(temp, file);
     if (!readFileSync(actual).equals(readFileSync(expected))) {
       drift = true;
-      const diff = spawnSync('git', ['diff', '--no-index', '--', actual, expected], { encoding: 'utf8' });
+      const diff = spawnSync('git', ['-c', 'core.autocrlf=false', 'diff', '--no-index', '--', actual, expected], { encoding: 'utf8' });
       if (diff.status !== 1) throw new Error(`Diff failed for ${file}: ${diff.stderr}`);
       console.error(diff.stdout.split('\n').slice(0, 80).join('\n'));
     }

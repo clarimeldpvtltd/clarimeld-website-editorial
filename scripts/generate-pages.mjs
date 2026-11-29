@@ -37,9 +37,9 @@ const voteIcon = `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2l5 7H
 /* ----------------------------------------------------------------- shared */
 const NAV = [
   ['PM OS', '/pm-os.html', 'pm-os'],
-  ['Writer OS', '/writer-os.html', 'writer-os'],
-  ['Public OS', '/public-os.html', 'public-os'],
-  ['Suite', '/suite.html', 'suite'],
+  ['Writer OS (Vision)', '/writer-os.html', 'writer-os'],
+  ['Public OS (Vision)', '/public-os.html', 'public-os'],
+  ['Suite (Vision)', '/suite.html', 'suite'],
 ];
 
 const SITE = 'https://clarimeld.com';
@@ -114,9 +114,9 @@ const footer = () => `    <footer class="site-footer">
           </div>
           <nav class="footer-nav" aria-label="Footer">
             <a href="/pm-os.html">PM OS</a>
-            <a href="/writer-os.html">Writer OS</a>
-            <a href="/public-os.html">Public OS</a>
-            <a href="/suite.html">Suite</a>
+            <a href="/writer-os.html">Writer OS (Vision)</a>
+            <a href="/public-os.html">Public OS (Vision)</a>
+            <a href="/suite.html">Suite (Vision)</a>
             <a href="#contact">Contact</a>
           </nav>
         </div>
@@ -137,11 +137,11 @@ const accessSection = (heading = 'Get in touch', topic = '') => `
           <div class="access-copy reveal">
             <span class="kicker">Contact</span>
             <h2 class="h2" id="access-heading">${heading}</h2>
-            <p class="lead">Tell us who you are and which products fit your team.</p>
+            <p class="lead">Tell us who you are and whether PM OS could fit your team.</p>
             <ul class="access-points">
-              <li>${icon('check', 18)} Pick one product, or several</li>
-              <li>${icon('check', 18)} Each product works on its own</li>
-              <li>${icon('check', 18)} Link them through Suite when you want</li>
+              <li>${icon('check', 18)} Starting with PM OS</li>
+              <li>${icon('check', 18)} Writer OS, Public OS and Suite are vision</li>
+              <li>${icon('check', 18)} PM OS is meant to work on its own</li>
             </ul>
           </div>
           <div class="form-card contact-card reveal" data-delay="1">
@@ -169,7 +169,7 @@ const accessSection = (heading = 'Get in touch', topic = '') => `
 const FICTION = 'Illustration. Northstar Ledger is a fictional company.';
 
 const pmApp = (extra = '') => `
-        <figure class="app app--pm ${extra}" role="img" aria-label="Illustration of PM OS. Customer signals on the left. Two options in the middle: one chosen, one deferred with a recorded reason. A locked PRD snapshot on the right listing what is in and out of scope.">
+        <figure class="app app--pm ${extra}" role="img" aria-label="Illustration of PM OS. Customer signals on the left. Two options in the middle: one chosen, one not chosen with a reason recorded. A PRD on the right listing what is in and out of scope, with section locking and revision history.">
           <div class="app-bar"><span class="app-dots"><i></i><i></i><i></i></span><span class="app-title">Northstar Ledger · Tax export</span><span class="app-tag">Illustration</span></div>
           <div class="app-body pm-body" aria-hidden="true">
             <div class="pane">
@@ -181,11 +181,11 @@ const pmApp = (extra = '') => `
             <div class="pane">
               <h4>Options</h4>
               <div class="item item--active"><div class="item-row"><span class="item-title">A · Tax export</span><span class="tag tag--pm">Chosen</span></div><div class="stack"><span class="sk w100"></span><span class="sk w60"></span></div></div>
-              <div class="item item--muted"><div class="item-row"><span class="item-title">B · Multi-entity</span><span class="tag">Deferred</span></div><div class="stack"><span class="sk w80"></span><span class="sk w40"></span></div><span class="tag">Reason recorded</span></div>
+              <div class="item item--muted"><div class="item-row"><span class="item-title">B · Multi-entity</span><span class="tag">Not chosen</span></div><div class="stack"><span class="sk w80"></span><span class="sk w40"></span></div><span class="tag">Reason recorded</span></div>
             </div>
             <div class="pane">
               <h4>PRD-104</h4>
-              <div class="lock-row">${icon('lock', 14)} Snapshot locked</div>
+              <div class="lock-row">${icon('lock', 14)} Section locked</div>
               <ul class="scope-list"><li>Tax export</li><li>Accountant access</li></ul>
               <ul class="scope-list scope-list--out"><li>Employee payroll</li><li>Multi-entity</li></ul>
               <span class="tag tag--amber">Product lead decides</span>
@@ -272,31 +272,31 @@ const JOURNEY = [
   },
   {
     key: 'options', product: 'pm', tag: 'PM OS', title: 'Options weighed',
-    text: 'The team compares approaches and records why. Deferring an option is a recorded reason, not a promise.',
+    text: 'The team compares approaches and records options and rationale.',
     link: 'Inside PM OS',
-    app: appFrame('Northstar Ledger · Tax export', 'Illustration of PM OS: one option chosen and one deferred with a recorded reason.', `
+    app: (id) => appFrame('Northstar Ledger · Tax export', 'Illustration of PM OS: one option chosen and one not chosen with a reason recorded.', `
               <div class="item item--active"><div class="item-row"><span class="item-title">A · Tax export</span><span class="tag tag--pm">Chosen</span></div><span class="sk w80"></span></div>
-              <div class="item item--muted"><div class="item-row"><span class="item-title">B · Multi-entity</span><span class="tag">Deferred · reason recorded</span></div></div>
+              <div class="item item--muted"><div class="item-row"><span class="item-title">B · Multi-entity</span>${id === 'journey' ? '<span class="tag">Not chosen</span>' : ''}<span class="tag">Reason recorded</span></div></div>
               <div class="item-row"><span class="sk w40"></span><span class="tag tag--amber">Product lead decides</span></div>`),
   },
   {
     key: 'scope', product: 'pm', tag: 'PM OS', title: 'Scope agreed',
-    text: 'The product lead locks a versioned PRD snapshot: what is in scope, and what is out.',
+    text: 'The product lead documents scope in a PRD, with section locking and revision history.',
     link: 'Inside PM OS',
     branch: ['Curated roadmap · Public OS', 'Leaders choose which items customers can see. A roadmap card shows intention, not a launch date.'],
-    app: appFrame('PRD-104 · Tax export', 'Illustration of PM OS: a PRD snapshot with in-scope and out-of-scope items, locked by the product lead.', `
+    app: appFrame('PRD-104 · Tax export', 'Illustration of PM OS: a PRD with in-scope and out-of-scope items, with section locking and revision history.', `
               <div class="item"><div class="who"><span class="check check--on">${icon('check', 10)}</span><span class="item-title">Single-entity export</span></div><span class="tag">In scope</span></div>
               <div class="item item--muted"><div class="who"><span class="check"></span><span class="item-title">Employee payroll</span></div><span class="tag">Out of scope</span></div>
-              <div class="item-row"><span class="lock-row">${icon('lock', 14)} PRD-104 locked</span><span class="tag tag--amber">Product lead decides</span></div>`),
+              <div class="item-row"><span class="lock-row">${icon('lock', 14)} PRD-104 · section locked</span><span class="tag tag--amber">Product lead decides</span></div>`),
   },
   {
     key: 'delivery', product: 'pm', tag: 'PM OS', title: 'Delivery coordinated',
-    text: 'Teams track dependencies and release milestones so people can coordinate. Clarimeld does not build or deploy anything.',
+    text: 'Teams track dependencies so people can coordinate. Clarimeld does not build or deploy anything.',
     link: 'Inside PM OS',
-    app: appFrame('Northstar Ledger · Delivery', 'Illustration of PM OS: a list of dependencies and a release milestone tracked by people.', `
+    app: appFrame('Northstar Ledger · Delivery', 'Illustration of PM OS: a list of dependencies tracked by people.', `
               <div class="item"><div class="item-row"><span class="item-title">Accountant access</span><span class="tag">Ready</span></div></div>
               <div class="item"><div class="item-row"><span class="item-title">Export format</span><span class="tag tag--pm">In progress</span></div></div>
-              <div class="item-row"><span class="lock-row">${icon('flag', 14)} Milestone · v2.4</span><span class="tag tag--amber">Team coordinates</span></div>`),
+              <div class="item-row"><span class="lock-row">${icon('flag', 14)} Dependency</span><span class="tag tag--amber">Team coordinates</span></div>`),
   },
   {
     key: 'brief', product: 'writer', tag: 'Writer OS', title: 'Brief and sources',
@@ -445,18 +445,18 @@ const journeySection = ({ heading, lead, id = 'journey' }) => `
       <section id="${id}" class="section on-ink" aria-labelledby="${id}-heading">
         <div class="container">
           <div class="section-head reveal">
-            <span class="kicker">The full journey</span>
+            <span class="kicker">Vision</span>
             <h2 class="h2" id="${id}-heading">${heading}</h2>
             <p class="lead">${lead}</p>
           </div>
           <div class="lifecycle reveal" data-delay="1">
             <div class="lanes">
 ${LANES.map((l) => `              <details class="lane lane--${l.key}" open data-collapsible>
-                <summary class="lane-head"><h3 id="${id}-lane-${l.key}">${l.name}</h3><span class="lane-line">${l.line}</span><span class="lane-count">${l.stages.length} stages</span></summary>
+                <summary class="lane-head"><h3 id="${id}-lane-${l.key}">${l.name}${l.key === 'pm' ? '' : ' (Vision)'}</h3><span class="lane-line">${l.line}</span><span class="lane-count">${l.stages.length} stages</span></summary>
                 <ol class="lane-stages" aria-labelledby="${id}-lane-${l.key}">
 ${l.stages.map(([name, step], i) => `                  <li><a class="stage-chip" href="#${id}-panel-${step - 1}" data-goto="${step - 1}"><span class="stage-n">${i + 1}</span>${name}</a></li>`).join('\n')}
                 </ol>
-                <p class="lane-alone">Works on its own</p>
+                <p class="lane-alone">${id === 'journey' && l.key !== 'pm' ? 'Vision' : 'Works on its own'}</p>
               </details>`).join('\n')}
             </div>
             <details class="suite-links" open data-collapsible>
@@ -478,7 +478,7 @@ ${JOURNEY.map((s, i) => `              <button type="button" class="j-step" role
 ${JOURNEY.map((s, i) => `              <div class="j-panel" role="tabpanel" id="${id}-panel-${i}" aria-labelledby="${id}-tab-${i}" data-product="${s.product}"${i === 0 ? '' : ' data-initially-hidden'} tabindex="0">
                 <div class="j-progress" aria-hidden="true"><i class="p${i + 1}"></i></div>
                 <div class="j-panel-head"><h3>${i + 1}. ${s.title}</h3><p>${s.text}</p></div>
-                ${s.app}
+                ${typeof s.app === 'function' ? s.app(id) : s.app}
                 <div class="j-meta">
                   <p class="j-handoff">${s.link}</p>
                   ${s.alone ? `<p class="j-alone">${s.alone}</p>` : ''}
@@ -503,9 +503,9 @@ ${JOURNEY.map((s, i) => `              <div class="j-panel" role="tabpanel" id="
 
 /* Home hero: one request moves from request to decision to reviewed content. Home only. */
 const heroStory = () => `
-            <div class="hs" role="group" aria-label="Illustration: one fictional request moves from Public OS to a decision in PM OS to reviewed content in Writer OS. Each link between products is optional.">
+            <div class="hs" role="group" aria-label="Illustration: a fictional request moves from Public OS to a decision in PM OS to reviewed content in Writer OS. Public OS, Writer OS and the links between products are vision.">
               <article class="app hs-card hs-card--public">
-                <div class="hs-head"><a class="hs-prod" href="/public-os.html">Public OS</a><span class="hs-stage">Request</span></div>
+                <div class="hs-head"><a class="hs-prod" href="/public-os.html">Public OS (Vision)</a><span class="hs-stage">Request</span></div>
                 <p class="sr-only">Public OS, the request: customers ask for an export for outside accountants.</p>
                 <div class="hs-body" aria-hidden="true">
                   <div class="item item--public"><div class="who"><span class="vote">${voteIcon}</span><span class="item-title">Export for outside accountants</span></div></div>
@@ -522,28 +522,28 @@ const heroStory = () => `
               </article>
               <div class="hs-thread" aria-hidden="true"><span class="hs-thread-line"></span><span class="hs-thread-label">Optional link</span></div>
               <article class="app hs-card hs-card--writer">
-                <div class="hs-head"><a class="hs-prod" href="/writer-os.html">Writer OS</a><span class="hs-stage">Reviewed content</span></div>
+                <div class="hs-head"><a class="hs-prod" href="/writer-os.html">Writer OS (Vision)</a><span class="hs-stage">Reviewed content</span></div>
                 <p class="sr-only">Writer OS, the reviewed content: a draft release note that an editor reviews.</p>
                 <div class="hs-body" aria-hidden="true">
                   <span class="hs-draft">Export your books for your accountant.</span>
                   <span class="tag tag--amber hs-decide">Editor reviews</span>
                 </div>
               </article>
-              <p class="hs-note">Illustration. Northstar Ledger is a fictional company. Each product also works on its own.</p>
+              <p class="hs-note">Illustration. Northstar Ledger is a fictional company. Public OS and Writer OS are vision. PM OS is meant to work on its own.</p>
             </div>`;
 
 /* Suite hero: three products that start apart, then show their optional links. Suite page only. */
 const suiteStory = () => `
-            <div class="ss" role="group" aria-label="Illustration: Public OS, PM OS and Writer OS each work on their own. Clarimeld Suite adds optional links between them.">
+            <div class="ss" role="group" aria-label="Illustration: PM OS is the first step. Public OS, Writer OS and Clarimeld Suite are vision, with optional links between them.">
               <div class="ss-row">
-                <article class="app ss-card ss-card--public"><a class="hs-prod" href="/public-os.html">Public OS</a><p class="ss-line">Hear customers, share what is next</p></article>
+                <article class="app ss-card ss-card--public"><a class="hs-prod" href="/public-os.html">Public OS (Vision)</a><p class="ss-line">Hear customers, share what is next</p></article>
                 <span class="ss-link" aria-hidden="true"><i></i><b>Optional</b></span>
                 <article class="app ss-card ss-card--pm"><a class="hs-prod" href="/pm-os.html">PM OS</a><p class="ss-line">Decide what to build and why</p></article>
                 <span class="ss-link" aria-hidden="true"><i></i><b>Optional</b></span>
-                <article class="app ss-card ss-card--writer"><a class="hs-prod" href="/writer-os.html">Writer OS</a><p class="ss-line">Write with the sources beside you</p></article>
+                <article class="app ss-card ss-card--writer"><a class="hs-prod" href="/writer-os.html">Writer OS (Vision)</a><p class="ss-line">Write with the sources beside you</p></article>
               </div>
               <div class="ss-suite" aria-hidden="true"><span class="ss-suite-name">Clarimeld Suite</span><span class="ss-suite-line">Links are optional. A person acts at every handoff.</span></div>
-              <p class="hs-note">Each product works on its own. Suite only adds the links you choose.</p>
+              <p class="hs-note">PM OS is meant to work on its own. Writer OS, Public OS and Suite are vision.</p>
             </div>`;
 
 const pages = {};
@@ -552,7 +552,7 @@ const pages = {};
 pages['index.html'] = () =>
   head({
     title: `Clarimeld: ${SITE_TAGLINE.charAt(0).toUpperCase()}${SITE_TAGLINE.slice(1)}.`,
-    description: 'PM OS, Writer OS and Public OS: three products that each work alone, and link through Clarimeld Suite when you want.',
+    description: 'Starting with PM OS, a workspace for product teams. Writer OS, Public OS and Suite are vision.',
     path: '/',
   }) +
   header('home') +
@@ -562,10 +562,10 @@ pages['index.html'] = () =>
         <div class="container hero-grid">
           <div class="hero-copy">
             <h1 class="display" id="hero-heading">AI <span class="gradient-text">product lifecycle</span></h1>
-            <p class="lead">PM OS, Writer OS and Public OS. Three products that each work alone, and link through Suite when you want.</p>
+            <p class="lead">Starting with PM OS, a workspace for product teams. Writer OS, Public OS and Suite are vision.</p>
             <div class="hero-actions">
               <a class="btn btn-gradient" href="#contact">Contact us</a>
-              <a class="btn btn-ghost" href="#products">See the products</a>
+              <a class="btn btn-ghost" href="#products">See PM OS</a>
             </div>
           </div>
           <div class="hero-visual">${heroStory()}
@@ -610,8 +610,8 @@ pages['index.html'] = () =>
       <section id="products" class="section" aria-labelledby="products-heading">
         <div class="container">
           <div class="section-head section-head--center reveal">
-            <span class="kicker">Three products</span>
-            <h2 class="h2" id="products-heading">Use one. Or all three.</h2>
+            <span class="kicker">AI product lifecycle</span>
+            <h2 class="h2" id="products-heading">Starting with PM OS.</h2>
           </div>
           <div class="features">
             <article class="feature">
@@ -628,11 +628,11 @@ pages['index.html'] = () =>
             </article>
             <article class="feature feature--flip">
               <div class="feature-copy reveal">
-                <span class="kicker kicker--writer">For content and comms</span>
-                <h3 class="h2">Writer OS</h3>
+                <span class="kicker kicker--writer">Vision</span>
+                <h3 class="h2">Writer OS (Vision)</h3>
                 <p class="lead">Draft with your sources beside you. No PRD required.</p>
                 <div class="chip-row"><span class="chip chip--writer"><i></i>Briefs</span><span class="chip chip--writer"><i></i>Sources</span><span class="chip chip--writer"><i></i>Checks</span><span class="chip chip--writer"><i></i>Formats</span></div>
-                <a class="link-arrow link-arrow--writer" href="/writer-os.html">Explore Writer OS ${icon('arrow', 18)}</a>
+                <a class="link-arrow link-arrow--writer" href="/writer-os.html">Explore Writer OS (Vision) ${icon('arrow', 18)}</a>
               </div>
               <div class="feature-stage feature-stage--writer reveal" data-delay="1">${writerApp()}
                 <span class="caption-illustrative">${FICTION}</span>
@@ -640,11 +640,11 @@ pages['index.html'] = () =>
             </article>
             <article class="feature">
               <div class="feature-copy reveal">
-                <span class="kicker kicker--public">For customer-facing teams</span>
-                <h3 class="h2">Public OS</h3>
+                <span class="kicker kicker--public">Vision</span>
+                <h3 class="h2">Public OS (Vision)</h3>
                 <p class="lead">Hear customers. Share what is next. Choose who gets each update.</p>
                 <div class="chip-row"><span class="chip chip--public"><i></i>Ideas</span><span class="chip chip--public"><i></i>Roadmap</span><span class="chip chip--public"><i></i>Changelog</span><span class="chip chip--public"><i></i>Sends</span></div>
-                <a class="link-arrow link-arrow--public" href="/public-os.html">Explore Public OS ${icon('arrow', 18)}</a>
+                <a class="link-arrow link-arrow--public" href="/public-os.html">Explore Public OS (Vision) ${icon('arrow', 18)}</a>
               </div>
               <div class="feature-stage feature-stage--public reveal" data-delay="1">${publicApp()}
                 <span class="caption-illustrative">${FICTION}</span>
@@ -655,15 +655,15 @@ pages['index.html'] = () =>
       </section>
 ` +
   journeySection({
-    heading: 'Every stage. Use one product, or link them.',
-    lead: 'Each product has its own stages and works alone. Link them through Suite when you want context to travel.',
+    heading: 'Every stage, starting with PM OS.',
+    lead: 'PM OS is the first step. Writer OS, Public OS and Suite are vision.',
     id: 'suite',
   }) +
   `      <section class="section" aria-labelledby="suite-cta-heading">
         <div class="container">
           <div class="band reveal">
-            <div><h2 class="h2" id="suite-cta-heading">Suite is optional.</h2><p>Adopt one product first. Link them later.</p></div>
-            <a class="btn" href="/suite.html">How Suite works ${icon('arrow', 18)}</a>
+            <div><h2 class="h2" id="suite-cta-heading">Suite is vision.</h2><p>Start with PM OS.</p></div>
+            <a class="btn" href="/suite.html">How Suite works (Vision) ${icon('arrow', 18)}</a>
           </div>
         </div>
       </section>
@@ -689,7 +689,7 @@ const productPage = (cfg) =>
             <p class="lead">${cfg.lead}</p>
             <div class="hero-actions">
               <a class="btn btn-gradient" href="#contact">Contact us</a>
-              <a class="btn btn-ghost" href="/suite.html">How it connects</a>
+              <a class="btn btn-ghost" href="/suite.html">How it connects (Vision)</a>
             </div>
           </div>
           <div class="page-hero-visual">${cfg.app()}
@@ -712,14 +712,14 @@ ${cfg.steps.map(([ic, t, d]) => `            <li><span class="pip-dot">${icon(ic
 ${cfg.middle || ''}
       <section class="section" aria-labelledby="alone-heading">
         <div class="container">
-          <h2 class="sr-only" id="alone-heading">How ${cfg.name} works with the other products</h2>
+          <h2 class="sr-only" id="alone-heading">How ${cfg.name} ${cfg.key === 'pm' ? 'works' : 'would work'} with the other products</h2>
           <ul class="principles reveal">
 ${cfg.principles.map(([t, d, amber]) => `            <li><strong>${amber ? '<i class="dot-amber"></i>' : ''}${t}</strong><span>${d}</span></li>`).join('\n')}
           </ul>
         </div>
       </section>
 ` +
-  accessSection(`Interested in ${cfg.name}?`, `Interest in ${cfg.name}`) +
+  accessSection(cfg.key === 'pm' ? 'Interested in PM OS?' : `${cfg.name} is vision. Interested in PM OS?`) +
   `    </main>
 ` +
   footer();
@@ -728,7 +728,7 @@ pages['pm-os.html'] = () =>
   productPage({
     id: 'pm-os', key: 'pm', name: 'PM OS',
     description: 'PM OS is a workspace for product teams to gather signals, compare options, record decisions and keep scope clear.',
-    audience: 'For product teams',
+    audience: 'Starting with PM OS',
     headline: 'From scattered signals to <span class="gradient-text">agreed scope.</span>',
     lead: 'Gather evidence, compare options, record why, and keep scope clear.',
     app: pmApp,
@@ -737,23 +737,23 @@ pages['pm-os.html'] = () =>
       ['signal', 'Signals', 'Feedback and notes in one place'],
       ['options', 'Options', 'Compare approaches, record why'],
       ['doc', 'Scope', 'PRDs with what is in and out'],
-      ['flag', 'Delivery', 'Dependencies and milestones'],
+      ['flag', 'Delivery', 'Track dependencies'],
       ['loop', 'Outcomes', 'Review response after release'],
     ],
     principles: [
       ['Your team decides', 'Assistive AI helps organise. Product managers choose.', true],
-      ['Deferred is not promised', 'A deferred option is a recorded reason, not a future release.', false],
-      ['Works alone', 'Link it to Public OS and Writer OS through Suite, or never.', false],
+      ['Options and rationale', 'Record options and rationale.', false],
+      ['Works alone', 'PM OS is meant to work on its own. Writer OS, Public OS and Suite are vision.', false],
     ],
   });
 
 pages['writer-os.html'] = () =>
   productPage({
     id: 'writer-os', key: 'writer', name: 'Writer OS',
-    description: 'Writer OS is an editorial studio for briefs, sources, drafts and review. It works without a PRD.',
-    audience: 'For content and comms teams',
+    description: 'Writer OS is vision: an editorial studio for briefs, sources, drafts and review, without needing a PRD.',
+    audience: 'Vision',
     headline: 'Write with the <span class="gradient-text">sources beside you.</span>',
-    lead: 'An editorial studio for briefs, drafts and review. It never needs a PRD.',
+    lead: 'Writer OS is vision: an editorial studio for briefs, drafts and review, without needing a PRD.',
     app: writerApp,
     flowKicker: 'How it flows', flowHeading: 'From brief to finished piece.',
     steps: [
@@ -765,8 +765,8 @@ pages['writer-os.html'] = () =>
     ],
     principles: [
       ['Editors decide', 'Flags are advice. People verify claims and citations.', true],
-      ['Runs standalone', 'Start from a brief. No product spec needed.', false],
-      ['Links when useful', 'Pin a PM OS scope snapshot through Suite, if you use it.', false],
+      ['Would run standalone', 'Planned to start from a brief, with no product spec needed.', false],
+      ['Links when useful', 'Optional links through Suite are vision, if you want them.', false],
     ],
   });
 
@@ -800,10 +800,10 @@ const groupsBlock = `
 pages['public-os.html'] = () =>
   productPage({
     id: 'public-os', key: 'public', name: 'Public OS',
-    description: 'Public OS is a customer hub for ideas, a curated roadmap and changelogs, with deliberate sends to reviewed recipients.',
-    audience: 'For customer-facing teams',
+    description: 'Public OS is vision: a customer hub for ideas, a curated roadmap and changelogs, with deliberate sends to reviewed recipients.',
+    audience: 'Vision',
     headline: 'Hear customers. <span class="gradient-text">Share what is next.</span>',
-    lead: 'Collect ideas, curate a roadmap, publish changelogs, and decide who hears about each release.',
+    lead: 'Public OS is vision: collect ideas, curate a roadmap, publish changelogs, and decide who hears about each release.',
     app: publicApp,
     flowKicker: 'How it flows', flowHeading: 'From idea to update.',
     steps: [
@@ -817,7 +817,7 @@ pages['public-os.html'] = () =>
     principles: [
       ['A vote is not a promise', 'Roadmaps share intent, not launch dates.', false],
       ['A person sends', 'Publishing never emails anyone. You review, then send.', true],
-      ['Works alone', 'Link it to PM OS and Writer OS through Suite, or never.', false],
+      ['Works alone', 'Public OS is vision, and would be meant to work on its own. Writer OS and Suite are also vision.', false],
     ],
   });
 
@@ -825,7 +825,7 @@ pages['public-os.html'] = () =>
 const topology = () => `
       <section class="section" aria-labelledby="topology-heading">
         <div class="container topology reveal" data-topology data-state="standalone">
-          <svg viewBox="0 0 480 400" role="img" aria-label="Three products. When standalone they sit apart. When connected through Suite, links join them.">
+          <svg viewBox="0 0 480 400" role="img" aria-label="PM OS, with Writer OS, Public OS and Suite as vision. When standalone they sit apart. When connected through Suite, links join them.">
             <defs>
               <linearGradient id="tl1" x1="100" y1="300" x2="240" y2="90" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a62ccb"/><stop offset="1" stop-color="#6d45f2"/></linearGradient>
               <linearGradient id="tl2" x1="240" y1="90" x2="380" y2="300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6d45f2"/><stop offset="1" stop-color="#1f63e6"/></linearGradient>
@@ -839,12 +839,12 @@ const topology = () => `
             <circle class="t-node" cx="100" cy="310" r="46" stroke="#a62ccb"/><g transform="translate(88 298)" color="#a62ccb">${icon('globe', 24)}</g><text x="100" y="382" text-anchor="middle">Public OS</text>
           </svg>
           <div class="topology-copy">
-            <h2 class="h2" id="topology-heading">Standalone first.</h2>
+            <h2 class="h2" id="topology-heading">Starting with PM OS.</h2>
             <div class="mode-switch mode-switch--light" role="group" aria-label="Show products">
               <button type="button" aria-pressed="true" data-topology-mode="standalone">Standalone</button>
               <button type="button" aria-pressed="false" data-topology-mode="connected">Connected</button>
             </div>
-            <p class="topology-note" data-topology-note aria-live="polite">Use one, two or all three. Nothing else is required.</p>
+            <p class="topology-note" data-topology-note aria-live="polite">Starting with PM OS. Writer OS, Public OS and Suite are vision.</p>
           </div>
         </div>
       </section>
@@ -855,7 +855,7 @@ const linksBlock = `
         <div class="container">
           <div class="section-head reveal">
             <span class="kicker">What travels</span>
-            <h2 class="h2" id="links-heading">Four optional links.</h2>
+            <h2 class="h2" id="links-heading">Four optional links, in vision.</h2>
           </div>
           <ul class="links-flow">
             <li class="reveal"><div class="link-pair"><span class="tag tag--public">Public OS</span><span class="arrow">${icon('arrow', 16)}</span><span class="tag tag--pm">PM OS</span></div><strong>Customer signals</strong><p>A product manager brings feedback themes into discovery.</p><span class="opt"><i class="dot-amber"></i>Person decides</span></li>
@@ -870,7 +870,7 @@ const linksBlock = `
 pages['suite.html'] = () =>
   head({
     title: 'Clarimeld Suite | Clarimeld',
-    description: 'Clarimeld Suite is an optional link between PM OS, Writer OS and Public OS, so context can travel with the work.',
+    description: 'Clarimeld Suite is vision: an optional link between PM OS, Writer OS and Public OS, so context can travel with the work.',
     path: '/suite.html',
   }) +
   header('suite') +
@@ -880,9 +880,9 @@ pages['suite.html'] = () =>
         <div class="container page-hero-grid">
           <div class="page-hero-copy">
             <a class="crumb" href="/">← Clarimeld</a>
-            <span class="kicker">Clarimeld Suite</span>
+            <span class="kicker">Vision</span>
             <h1 class="display" id="page-heading">Connect when <span class="gradient-text">you are ready.</span></h1>
-            <p class="lead">Each product works alone. Link them, and context can travel with the work.</p>
+            <p class="lead">PM OS is the first step. Writer OS, Public OS and Suite are vision.</p>
             <div class="hero-actions">
               <a class="btn btn-gradient" href="#contact">Contact us</a>
               <a class="btn btn-ghost" href="#journey">See the example</a>
@@ -895,18 +895,23 @@ pages['suite.html'] = () =>
 ` +
   topology() +
   journeySection({
-    heading: 'The full journey, and where links are optional.',
-    lead: 'Each product has its own stages. Suite adds four optional links between them, and a person acts at every handoff.',
+    heading: 'The journey vision, and where links would be optional.',
+    lead: 'PM OS is the first step. Writer OS, Public OS and Suite are vision, with optional links and a person at every handoff.',
     id: 'journey',
   }) +
   linksBlock +
   connectorSection() +
-  accessSection('Interested in Suite?', 'Interest in Clarimeld Suite') +
+  accessSection('Suite is vision. Interested in PM OS?') +
   `    </main>
 ` +
   footer();
 
 for (const [file, build] of Object.entries(pages)) {
-  writeFileSync(resolve(OUTPUT, file), build());
+  const source = resolve(ROOT, file);
+  const existing = existsSync(source) ? readFileSync(source, 'utf8') : '';
+  const output = build();
+  // Match the checkout's line endings while keeping Git's committed content unchanged.
+  const crlf = existing.includes('\r\n') && !existing.replaceAll('\r\n', '').includes('\n');
+  writeFileSync(resolve(OUTPUT, file), crlf ? output.replaceAll('\n', '\r\n') : output);
   console.log('wrote', file);
 }
