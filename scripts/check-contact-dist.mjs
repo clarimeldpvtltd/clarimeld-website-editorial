@@ -21,6 +21,8 @@ assert.match(privacy, /<link rel="canonical" href="https:\/\/clarimeld\.com\/pri
 assert.match(privacy, /<meta property="og:url" content="https:\/\/clarimeld\.com\/privacy"/);
 assert.equal((privacy.match(/<table\b/g) || []).length, 2, 'privacy tables present');
 assert.equal((privacy.match(/<h2\b/g) || []).length, 13, 'privacy sections present');
+assert.ok(privacy.includes("Our hosting provider's network may set one strictly necessary security cookie (<code>hcdn</code>) when it checks for automated traffic. It lasts only for your browser session and is not used for tracking or analytics. We set no other cookies and use no analytics, advertising or tracking tools. The site does not load scripts or fonts from other companies; our fonts are served from our own site."), 'draft 25 v0.6.3 cookie paragraph');
+assert.ok(privacy.includes('If we ever add analytics or other cookies, we will update this policy first and, where the law needs it, ask for your consent before setting them.'), 'draft 25 v0.6.3 future cookies paragraph');
 assert.match(privacy, /id="grievance-officer"/);
 assert.match(privacy, /KUMAR BHAVANA, Director, Clarimeld Private Limited/);
 assert.match(privacy, /within <strong>7 days<\/strong> and resolve it within <strong>30 days<\/strong>/);
