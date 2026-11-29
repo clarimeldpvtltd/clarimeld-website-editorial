@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
+import https from 'node:https';
+import http from 'node:http';
 
 const csp = "frame-ancestors 'none'; upgrade-insecure-requests";
 const expected = {
@@ -9,6 +11,29 @@ const expected = {
   'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()',
   'x-content-type-options': 'nosniff',
 };
+const allowed = new Set('date content-type content-length vary last-modified etag location platform panel server alt-svc age cache-control expires pragma accept-ranges content-encoding connection keep-alive transfer-encoding x-powered-by set-cookie content-security-policy strict-transport-security x-frame-options referrer-policy permissions-policy x-content-type-options'.split(' '));
+function checkRaw(raw) {
+  const errors = [];
+  const names = [];
+  for (let i = 0; i < raw.length; i += 2) {
+    const name = raw[i].toLowerCase();
+    names.push(name);
+    if (!allowed.has(name) && !name.startsWith('x-hcdn-')) errors.push(`unexpected header: ${name}${name.length <= 3 ? ' (unknown short name)' : ''}`);
+    if (name === 'set-cookie' && !/^(?:hcdn|_hcdn)[^=]*=/i.test(raw[i + 1])) errors.push(`unexpected set-cookie: ${raw[i + 1].split('=')[0]}`);
+  }
+  if (names.filter(name => name === 'x-content-type-options').length !== 1) errors.push('x-content-type-options: expected exactly one header');
+  return errors;
+}
+function request(url) {
+  return new Promise((resolve, reject) => {
+    const req = (url.protocol === 'https:' ? https : http).get(url, { timeout: 15000 }, res => {
+      res.resume();
+      res.on('end', () => resolve({ status: res.statusCode, raw: res.rawHeaders, headers: new Headers(res.rawHeaders.reduce((pairs, value, index, raw) => index % 2 ? pairs : [...pairs, [value, raw[index + 1]]], [])) }));
+    });
+    req.on('timeout', () => req.destroy(new Error('request timed out')));
+    req.on('error', reject);
+  });
+}
 function check(headers) {
   const errors = [];
   for (const [name, value] of Object.entries(expected)) {
@@ -35,7 +60,8 @@ function checkProposal(file) {
     let unsetCount = 0;
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i];
-      if (/^Header\s+onsuccess\s+unset\s+X-Content-Type-Options$/i.test(line)) {
+      if (/^Header\s+onsuccess\b/i.test(line)) { errors.push('LiteSpeed-unsafe onsuccess condition: ' + line); continue; }
+      if (/^Header\s+unset\s+X-Content-Type-Options$/i.test(line)) {
         unsetCount++;
         if (!/^Header\s+always\s+set\s+X-Content-Type-Options\s+"nosniff"$/i.test(lines[i + 1] ?? '')) errors.push('nosniff unset must immediately precede always set');
         continue;
@@ -45,7 +71,7 @@ function checkProposal(file) {
       else if (headers.has(match[1])) errors.push(`Duplicate directive: ${match[1]}`);
       else headers.set(match[1], match[2]);
     }
-    if (unsetCount !== 1) errors.push('Expected exactly one onsuccess unset for nosniff');
+    if (unsetCount !== 1) errors.push('Expected exactly one plain unset for nosniff');
   }
   errors.push(...check(headers));
   if (headers.get('content-security-policy') !== csp) errors.push('Proposed CSP must match the requested value');
@@ -64,20 +90,37 @@ const repeated = new Headers(good); repeated.set('content-security-policy', 'upg
 assert.deepEqual(check(repeated), []);
 const noFrame = new Headers(good); noFrame.set('content-security-policy', 'upgrade-insecure-requests');
 assert.ok(check(noFrame).some(e => e.startsWith('content-security-policy:')));
-const fixture = `<IfModule mod_headers.c>\n${Object.entries({...expected, 'content-security-policy': csp, 'strict-transport-security': 'max-age=31536000'}).map(([k,v]) => `${k === 'x-content-type-options' ? 'Header onsuccess unset X-Content-Type-Options\n' : ''}Header always set ${k} "${v}"`).join('\n')}\n</IfModule>`;
+const fixture = `<IfModule mod_headers.c>\n${Object.entries({...expected, 'content-security-policy': csp, 'strict-transport-security': 'max-age=31536000'}).map(([k,v]) => `${k === 'x-content-type-options' ? 'Header unset X-Content-Type-Options\n' : ''}Header always set ${k} "${v}"`).join('\n')}\n</IfModule>`;
 assert.deepEqual(checkProposal(fixture), []);
 assert.ok(checkProposal(fixture.replace(/Header always set x-content-type-options "nosniff"\n/i, '')).length);
 assert.ok(checkProposal(fixture + '\nHeader always unset X-Frame-Options').some(e => e.includes('outside')));
 assert.ok(checkProposal(fixture.replace('</IfModule>', 'Header always unset X-Frame-Options\n</IfModule>')).some(e => e.includes('Invalid directive')));
+assert.ok(checkProposal(fixture.replace('Header unset', 'Header onsuccess unset')).some(e => e.includes('LiteSpeed-unsafe')));
+const goodRaw = [...good.entries()].flat();
+assert.deepEqual(checkRaw([...goodRaw, 'server', 'hcdn', 'x-hcdn-cache-status', 'HIT']), []);
+assert.ok(checkRaw([...goodRaw, 'ss', 'unset X-Content-Type-Options']).some(e => e.includes('ss')));
+assert.ok(checkRaw([...goodRaw, 'x-foo', 'bar']).some(e => e.includes('x-foo')));
+assert.ok(checkRaw([...goodRaw, 'x-content-type-options', 'nosniff']).some(e => e.includes('exactly one')));
+assert.ok(checkRaw([...goodRaw, 'set-cookie', 'session=abc']).some(e => e.includes('set-cookie')));
 console.log('Fixtures: PASS (combined/repeated CSP accepted; missing headers, short HSTS, missing frame-ancestors, orphan unset and unexpected directives rejected)');
 const errors = [];
 if (process.env.SITE_URL) {
-  for (const [path, status] of [['/', 200], ['/privacy.html', 200], ['/web-sec1-missing-page-827491', 404], ['/api/contact.php', 405]]) {
+  const targets = [
+    ...Array.from({ length: 4 }, () => [new URL('/', process.env.SITE_URL), 200, false]),
+    ...[['/privacy.html', 200], ['/web-sec1-missing-page-827491', 404], ['/api/contact.php', 405]].map(([path, status]) => [new URL(path, process.env.SITE_URL), status, false]),
+    ...Array.from({ length: 4 }, () => [new URL('https://www.clarimeld.com/'), 301, true]),
+    [new URL(`https://www.clarimeld.com/?security-header-check=${Date.now()}`), 301, true],
+  ];
+  for (const [url, status, www] of targets) {
     try {
-      const response = await fetch(new URL(path, process.env.SITE_URL), { method: 'GET', redirect: 'follow', signal: AbortSignal.timeout(15000) });
-      if (response.status !== status) errors.push(`${path}: expected status ${status}, got ${response.status}`);
-      for (const error of check(response.headers)) errors.push(`${path}: ${error}`);
-    } catch (error) { errors.push(`${path}: ${error.message}`); }
+      const response = await request(url);
+      const edge = response.headers.get('x-hcdn-request-id')?.split('-').at(-1) ?? 'UNKNOWN';
+      const label = `${url.href} edge=${edge}`;
+      console.log(`${label} status=${response.status} cache=${response.headers.get('x-hcdn-cache-status') ?? 'MISSING'} age=${response.headers.get('age') ?? 'MISSING'}`);
+      if (response.status !== status) errors.push(`${label}: expected status ${status}, got ${response.status}`);
+      if (www && response.headers.get('location') !== `https://clarimeld.com/${url.search}`) errors.push(`${label}: unexpected location ${response.headers.get('location') ?? 'MISSING'}`);
+      for (const error of [...check(response.headers), ...checkRaw(response.raw)]) errors.push(`${label}: ${error}`);
+    } catch (error) { errors.push(`${url.href}: ${error.message}`); }
   }
 } else {
   errors.push(...checkProposal(readFileSync('deploy/root.htaccess.proposed', 'utf8')));
