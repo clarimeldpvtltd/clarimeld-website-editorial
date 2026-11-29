@@ -6,9 +6,14 @@ AddType font/woff2 .woff2
 # Web app manifest media type (host default is text/plain).
 AddType application/manifest+json .webmanifest
 
-# HSTS: conservative 5-minute max-age for the first rollout; no includeSubDomains, no preload.
+# Ship one-year HSTS only after the outside-box HTTP-to-HTTPS check; no subdomains or preload.
 <IfModule mod_headers.c>
-Header always set Strict-Transport-Security "max-age=300"
+Header always set Strict-Transport-Security "max-age=31536000"
+Header always set Content-Security-Policy "frame-ancestors 'none'; upgrade-insecure-requests"
+Header always set X-Frame-Options "DENY"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+Header always set X-Content-Type-Options "nosniff"
 </IfModule>
 
 # Canonical host: 301 www.clarimeld.com -> https://clarimeld.com, keeping path and query.
