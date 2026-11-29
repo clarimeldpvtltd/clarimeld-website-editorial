@@ -1,6 +1,6 @@
 // Generates the five static pages from shared partials so header, footer, form
 // and illustrations stay identical everywhere.  Run:  node scripts/generate-pages.mjs
-import { writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { writeFileSync, readFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -834,7 +834,10 @@ pages['suite.html'] = () =>
 ` +
   footer();
 
+pages['privacy.html'] = () => readFileSync(resolve(ROOT, 'scripts/privacy-template.html'), 'utf8');
+pages['public/404.html'] = () => readFileSync(resolve(ROOT, 'scripts/404-template.html'), 'utf8');
 for (const [file, build] of Object.entries(pages)) {
+  mkdirSync(dirname(resolve(OUTPUT, file)), { recursive: true });
   const source = resolve(ROOT, file);
   const existing = existsSync(source) ? readFileSync(source, 'utf8') : '';
   const output = build();
