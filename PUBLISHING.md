@@ -159,6 +159,7 @@ The rollback point for the current live tree is `7e392cdb69c60a4829b18c998ebb847
 - Do not treat a merge to `main`, or a green Action run, as a publish. Neither updates the live site.
 - Do not run the Action on a branch other than the intended release SHA. Historical publishes used `workflow_dispatch` on the source branch (`main` for both 28 Nov publishes; earlier, `review/approval-paths-value-story` or `release-candidate`).
 - Do not overwrite `.htaccess` or `robots.txt` from the Vite build. They are Hostinger/Apache server files and are not in the manifest.
+- `api/.htaccess` is different: it comes from `public/api/.htaccess`, ships in the build (`dist/api/.htaccess`, in the manifest) and is copied to `deploy` with the other built files. It denies everything under `/api/` except `contact.php`. Only the root `.htaccess` stays a deploy-branch file.
 - Do not deploy the platform, change DNS, or sign in to a guessed Hostinger account to "fix" a publish.
 
 ## WEB-8 contact form setup (before authorized deployment)

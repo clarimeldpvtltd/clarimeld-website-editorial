@@ -13,7 +13,11 @@ const privacy = readFileSync('dist/privacy.html', 'utf8');
 assert.match(privacy, /id="grievance-officer"/);
 assert.ok(privacy.includes('Grievance Officer: Kumar Bhavana, Director, Clarimeld Private Limited. Contact: info@clarimeld.com.'));
 for (const file of ['contact.php', 'contact-lib.php', 'vendor/phpmailer/src/SMTP.php', 'vendor/phpmailer/LICENSE']) assert.ok(existsSync(`dist/api/${file}`), file);
-console.log('Built contact markup, CSP and endpoint files verified.');
+const apiHtaccess = readFileSync('dist/api/.htaccess', 'utf8');
+assert.match(apiHtaccess, /<IfModule mod_authz_core\.c>[\s\S]*Require all denied[\s\S]*<Files "contact\.php">[\s\S]*Require all granted/, 'dist/api/.htaccess must deny all but contact.php (2.4 syntax)');
+assert.match(apiHtaccess, /<IfModule !mod_authz_core\.c>[\s\S]*Deny from all[\s\S]*<Files "contact\.php">[\s\S]*Allow from all/, 'dist/api/.htaccess must deny all but contact.php (2.2 syntax)');
+assert.ok(!existsSync('dist/.htaccess'), 'root .htaccess is a deploy-branch server file and must not come from the build');
+console.log('Built contact markup, CSP, endpoint files and /api/ lockdown verified.');
 
 // Bounded pattern scan: does not establish that all possible credentials are absent.
 const patterns = [new RegExp('-----BEGIN (?:RSA |EC |OPENSSH )?' + 'PRIVATE KEY-----'), new RegExp('gh' + 'p_[A-Za-z0-9]{30,}'), new RegExp('AI' + 'za[0-9A-Za-z_-]{35}')];
