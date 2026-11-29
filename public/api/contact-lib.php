@@ -33,7 +33,8 @@ function contact_valid_smtp_config(array $config): bool {
     foreach (['username', 'from', 'to'] as $key) {
         if (preg_match('/[\r\n\x00-\x1f\x7f]/', $config[$key]) || !filter_var($config[$key], FILTER_VALIDATE_EMAIL)) return false;
     }
-    return $config['host'] === 'smtp.gmail.com' && $config['port'] === '587' && $config['encryption'] === 'tls';
+    return $config['host'] === 'smtp.gmail.com' && $config['port'] === '587' && $config['encryption'] === 'tls'
+        && $config['username'] === 'info@clarimeld.com' && $config['from'] === 'info@clarimeld.com' && $config['to'] === 'info@clarimeld.com';
 }
 
 function contact_rate_limit(string $ip, string $directory): bool {

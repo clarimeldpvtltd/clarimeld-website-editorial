@@ -21,7 +21,7 @@ $capturedReplyTo = null;
 expect(contact_handle('POST', $server, array_replace($input, ['email'=>"person@example.com\r\nBcc:attacker@example.com"]), $config, $allow, $capture)[0] === 400 && $capturedReplyTo === null, 'Reply-To injection refused before transport');
 expect(contact_handle('POST', $server, array_replace($input, ['email'=>"person@example.com\r\n"]), $config, $allow, $capture)[0] === 400 && $capturedReplyTo === null, 'trailing CRLF refused before transport');
 $smtp = require __DIR__ . '/../contact-mail.example.php';
-expect($smtp['username'] === 'superadmin@clarimeld.com' && $smtp['from'] === 'superadmin@clarimeld.com' && $smtp['to'] === 'info@clarimeld.com', 'SMTP address defaults');
+expect($smtp['username'] === 'info@clarimeld.com' && $smtp['from'] === 'info@clarimeld.com' && $smtp['to'] === 'info@clarimeld.com', 'SMTP address defaults');
 putenv('CONTACT_SMTP_USERNAME=sender@example.com');
 putenv('CONTACT_SMTP_FROM=sender@example.com');
 putenv('CONTACT_SMTP_TO=recipient@example.com');
@@ -31,7 +31,7 @@ putenv('CONTACT_SMTP_USERNAME'); putenv('CONTACT_SMTP_FROM'); putenv('CONTACT_SM
 $smtp['password'] = 'test-placeholder';
 expect(contact_valid_smtp_config($smtp), 'SMTP default configuration accepted');
 foreach (['username', 'from', 'to'] as $key) {
-    expect(contact_valid_smtp_config(array_replace($smtp, [$key=>'other@example.com'])), "configurable $key accepted");
+    expect(!contact_valid_smtp_config(array_replace($smtp, [$key=>'other@example.com'])), "unexpected $key rejected");
     expect(!contact_valid_smtp_config(array_replace($smtp, [$key=>"other@example.com\r\nBcc:attacker@example.com"])), "invalid $key rejected");
 }
 expect(!contact_valid_smtp_config(array_replace($smtp, ['password'=>''])), 'empty SMTP password rejected');
