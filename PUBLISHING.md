@@ -15,23 +15,19 @@ The Action comment in `.github/workflows/build-release.yml` is accurate: it "pub
 
 ## What is live today
 
-Re-checked 29 Nov 2026, 7:03 PM IST. This file was first added on `main` by PR #5 (`a1f27150`, 28 Nov 2026, 3:53 PM IST). The facts below replace the previous “live today” snapshot, which described the 3:47 PM IST publish of PRs #3 and #4.
+Re-checked 30 Nov 2026, 01:15 IST. The live files below match `deploy` commit `ae08fc13cb3ac96298ce086c30323251e835d43f`. Its commit message identifies the build of `main` at `3ce73b03fae14170bd2dbbda65d24695eabcff21` (build-output `2359449`, run `46301215801`) plus the #14 root `.htaccess` headers. The build run completed successfully at that source SHA. Main includes #15, #14, #16, #13, #12, #11 and #10.
 
-The live site is the verified build of `main` at `77f4fe8ea598f049aca0b005811a5739f4f13678` (PR #6, leftover PQ-3 wording on `suite.html`).
+The live root response reports `Last-Modified: Sun, 29 Nov 2026 19:34:23 GMT` (30 Nov, 01:04:23 IST).
 
-`deploy` commit: `14723fe2e6d9f746b1d2798a17badf96f220fab9` (“Deploy: verified build of 77f4fe8e (build-output 9fb7cd4, run 46135620562)”), pushed 28 Nov 2026, 4:03:04 PM IST. Live `Last-Modified` is 28 Nov 2026, 4:03:22 PM IST (`Sat, 28 Nov 2026 10:33:22 GMT`).
+| File | Live SHA-256 | `ae08fc1` SHA-256 |
+|---|---|---|
+| `index.html` | `2127a3e63f1a3c97e0353a336262550d33902315552ade6e806f94ea796fe881` | `2127a3e63f1a3c97e0353a336262550d33902315552ade6e806f94ea796fe881` |
+| `privacy.html` | `8e8e049cad5084dffb2b5c02fdaf38ebbfc3e3efacdaa1aa2c8c7a7eb75349da` | `8e8e049cad5084dffb2b5c02fdaf38ebbfc3e3efacdaa1aa2c8c7a7eb75349da` |
+| `404.html` | `8dc290ccb67af16e85b7c2fe487f792c9d5a7b4662c92ce90814b1d31f00c589` | `8dc290ccb67af16e85b7c2fe487f792c9d5a7b4662c92ce90814b1d31f00c589` |
 
-| Check | Result |
-|---|---|
-| `https://clarimeld.com/suite.html` SHA-256 | `ab991c75e07be2be437b8e3541d5d1c7bdc5b88c6370fb8cd9a7984618efa488` |
-| `deploy` `14723fe` `suite.html` | identical |
-| Previous publish `7e392cd` `suite.html` | different (`d70fc4a4976dcb14127461c929c46d0d3d48c436f2253c24bb38caf3127042f5`) |
-| `https://clarimeld.com/index.html` and `https://www.clarimeld.com/index.html` SHA-256 | `ab64de15fbc44581d1d60e0a1038f3d91430123aef5174507297ffe49f8c91e9` (unchanged from the 3:47 PM IST publish; PR #6 did not change `index.html`) |
-| `pm-os.html` (apex) | `59e65291e3abc6f571b2dacb4df3b485628801fad66ec2a3e412aaf7b61cadc3` (also unchanged; PR #6 was `suite.html` only) |
-| PR #4 `(Vision)` labels | still present on the live product pages |
-| PR #7 (`ce3bc09d97cd29a602d6fec2cea0043427f4d1a0`, 29 Nov 2026, 7:00 PM IST) | merged to `main`, **not deployed**. Live `/site.webmanifest` still has the pre-PR #7 description and is served as `content-type: text/plain` |
+The deploy root `.htaccess` matches `deploy/root.htaccess.proposed` on main: one-year HSTS, the #14 security headers, `ErrorDocument 404 /404.html`, and the www-to-apex 301. Live responses show those security headers and the www redirect. The server also emits a junk `ss: unset X-Content-Type-Options` header; WEB-SEC1b tracks its fix. `/site.webmanifest` returns `Content-Type: application/manifest+json`.
 
-Rollback point for this live tree: `7e392cdb69c60a4829b18c998ebb84764b551aba` (the previous live publish, PRs #3 and #4).
+Recent deploy history, oldest first: `d841a89`, `88606cd` (host fixes), `04e2374`, `dd0f5f6`, `ad4dea2`, `ae08fc1`. The rollback point is `ad4dea253c9d5f305820538071f085ed04327980`, the deploy of `20a91c0d` (#13).
 
 ## Confirmed publish path
 
@@ -152,7 +148,7 @@ Tell Growth the site is ready to review.
 
 ## Rollback **[Sensei]**
 
-The rollback point for the current live tree is `7e392cdb69c60a4829b18c998ebb84764b551aba`. Prefer a new `deploy` commit that restores those files (keeping `.htaccess` and `robots.txt`) over a force-push, then push. That push also goes live and needs Sensei's go. PR #7 is on `main` and is not live; rolling back the current `14723fe` tree does not involve PR #7.
+The rollback point for the current live tree is `ad4dea253c9d5f305820538071f085ed04327980`. Prefer a new `deploy` commit that restores those files (keeping `.htaccess` and `robots.txt`) over a force-push, then push. That push also goes live and needs Sensei's go.
 
 ## Do not
 
