@@ -10,7 +10,7 @@ The sender hard-codes the subject `Website contact`; the form cannot set a subje
 
 ## Preconditions and no-mail checks
 
-1. Confirm deployed revision, approval, stable egress IP and that no other traffic from that IP will use the form during the test. Unknown traffic or sender failures make the count uncertain. G3 at 29 Nov 23:52:40 IST counts as one only while it is within the same rolling hour on the same IP and was an allowed attempt. Do not assume it is still in the window.
+1. Confirm deployed revision and approval. Before counting K, establish with server-side evidence that the endpoint sees the client IP in REMOTE_ADDR, rather than a shared CDN egress IP. If this is unknown, the rate result is UNKNOWN. Run every step from one machine on one stable network connection, and confirm that no other traffic from that IP will use the form during the test. Unknown traffic or sender failures make the count uncertain. G3 at 29 Nov 23:52:40 IST counts as one only while it is within the same rolling hour on the same IP and was an allowed attempt. Do not assume it is still in the window.
 2. From the checked-out branch, with Node installed, set the target in PowerShell:
 
    ```powershell
@@ -18,7 +18,7 @@ The sender hard-codes the subject `Website contact`; the form cannot set a subje
    npm run verify:contact-live -- --preflight
    ```
 
-   Expect GET 405, empty POST 400 and honeypot POST 400. These do not invoke mail or the limiter, but can trigger the daily purge. Stop if any result differs. The script prints statuses only.
+   Expect GET 405 with “Please use the contact form.”, empty POST 400 with “Please check your name, email and message.”, and honeypot POST 400 with “Unable to submit.” These do not invoke mail or the limiter, but can trigger the daily purge. The script prints status and JSON message, stopping at the first mismatch.
 
 ## Sixth-send block
 
@@ -28,7 +28,7 @@ Within one rolling hour on one IP, determine the number `K` of **all** allowed a
 npm run verify:contact-live -- --rate-test --sends N --confirm-sensei-go
 ```
 
-Replace `N` with 0–5. Read the printed plan, then type `yes` interactively only after Sensei's go. The script stops on the first unexpected status. An incorrect count or a rolling-window expiry may cause the intended probe to send an additional email; stop and reconcile the mailbox and window rather than retrying blindly. Record timestamps, statuses, IP identity without publishing it, K, N, and mailbox evidence. Filter `Website contact` for the body marker and, with Sensei's approval, clean up only the identified QA messages under mailbox policy. G3 lacks this marker; handle it separately if authorized.
+Replace `N` with 0–5. Read the printed plan, then type `yes` interactively only after Sensei's go. Each allowed response must be 200 with “Thank you. Your message has been sent.”; the probe must be 429 with “Too many requests. Please try again later or email info@clarimeld.com.” The script stops on the first unexpected status or message. An incorrect count or a rolling-window expiry may cause the intended probe to send an additional email; stop and reconcile the mailbox and window rather than retrying blindly. Record timestamps, statuses and messages, IP identity without publishing it, K, N, and mailbox evidence. Filter `Website contact` for the body marker and, with Sensei's approval, clean up only the identified QA messages under mailbox policy. G3 lacks this marker; handle it separately if authorized.
 
 ## Daily purge
 
@@ -44,12 +44,13 @@ File Manager may be used if it exposes equivalent full timestamps and hidden fil
 npm run verify:contact-live -- --purge-trigger
 ```
 
-Expect 400 and no mail. Re-list immediately with the same command and compare. The endpoint calls purge before validation. Eligible regular files have names matching `^[0-9a-f]{64}\.json$`, are not symlinks and have mtime strictly older than 24 hours at the trigger. An unchanged, eligible file should be gone and `.purge-marker` should have advanced. Files modified after T0 may no longer be eligible; do not infer failure from those. No eligible file means deletion is unproven. The marker can advance even if a later scan or deletion fails; marker advancement alone is insufficient proof of deletion.
+Expect 400 with “Please check your name, email and message.” and no mail. Re-list immediately with the same command and compare. The endpoint calls purge before validation. Eligible regular files have names matching `^[0-9a-f]{64}\.json$`, are not symlinks and have mtime strictly older than 24 hours at the trigger. An unchanged, eligible file should be gone and `.purge-marker` should have advanced. Files modified after T0 may no longer be eligible; do not infer failure from those. No eligible file means deletion is unproven. The marker can advance even if a later scan or deletion fails; marker advancement alone is insufficient proof of deletion.
 
 **Without server access:** purge cannot be observed over HTTP. The one-hour filter hides old entries, so a 429 test cannot prove deletion. Record UNKNOWN and request read access; do not create or age server files for this test.
 
 ## Sheet 29 §6 result
 
-- **Rate PASS:** five known allowed attempts from one IP remain in the rolling window, the next request returns 429, and mailbox evidence shows no message from the probe. Record each response and timing. A 200 on the probe is FAIL; investigate any unexpected result before repeating. If count, IP, timing, configuration or mailbox evidence is uncertain, record UNKNOWN.
-- **Purge PASS:** the validation request returns 400, the marker advances and at least one unchanged eligible file disappears, with before/after metadata and timing. An eligible unchanged file remaining after a valid trigger is FAIL. Missing access, no eligible file, ambiguous concurrent activity or insufficient timestamps is UNKNOWN. A 400 by itself proves no purge.
+- **Response UNKNOWN:** any unexpected status or message, missing message, invalid JSON, non-JSON body, or request error stops the run and is UNKNOWN, even when the status matches. Do not infer a product FAIL from an unverified response; reconcile the mailbox and investigate before any retry.
+- **Rate PASS:** five known allowed attempts from the verified client IP remain in the rolling window, each required response has the exact status and message above, the next request returns the exact 429 response, and mailbox evidence shows no message from the probe. If count, IP, timing, configuration or mailbox evidence is uncertain, record UNKNOWN. Independently verified evidence that a sixth allowed message was sent within a valid window is FAIL.
+- **Purge PASS:** the validation request returns the exact 400 response, the marker advances and at least one unchanged eligible file disappears, with before/after metadata and timing. An eligible unchanged file remaining after a valid trigger is FAIL. Missing access, no eligible file, ambiguous concurrent activity or insufficient timestamps is UNKNOWN. A 400 by itself proves no purge.
 - Record evidence, exact deployment revision, approval and any discrepancies in sheet 29 §6; do not mark either check PASS from source inspection alone.
