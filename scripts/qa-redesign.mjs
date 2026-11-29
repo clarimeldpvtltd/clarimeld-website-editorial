@@ -7,60 +7,36 @@ const out = []; let failed = 0; const ok = (n, c, d = '') => { if (!c) failed++;
 const errs = [];
 const open = async (ctxOpts, url) => { const ctx = await b.newContext(ctxOpts); const p = await ctx.newPage(); p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text())); await p.goto(B + url, { waitUntil: 'load' }); return p; };
 
-// Sharing: Home uses the new story; Suite uses its own aligned story
+// Home now has one PM OS illustration; Suite keeps its separate vision illustration.
 let p = await open({ viewport: { width: 1440, height: 900 } }, '/');
-ok('Home hero uses the story component and not the orbit', (await p.$$('.hero .hs')).length === 1 && (await p.$$('.hero .orbit')).length === 0);
 const s = await open({ viewport: { width: 1440, height: 900 } }, '/suite.html');
-ok('Suite hero uses the aligned visual, no orbit, three product cards, two optional links', (await s.$$('.orbit')).length === 0 && (await s.$$('.ss .ss-card')).length === 3 && (await s.$$('.ss .ss-link')).length === 2);
-
-// Hero motion: intro plays, then settles; no endless animation
-await p.waitForTimeout(300);
-const early = await p.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.target?.closest?.('.hs')).length);
-ok('Hero intro is playing shortly after load', early > 0, `running=${early}`);
-await p.waitForTimeout(5200);
-const late = await p.evaluate(() => ({ running: document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.target?.closest?.('.hs')).length, infinite: document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations === Infinity).map((a) => a.effect.target?.className)}));
-ok('Hero settles: no running hero animations after 5.5 s', late.running === 0, JSON.stringify(late));
-ok('No infinite animation inside the hero', !late.infinite.some((c) => String(c).includes('hs')));
-ok('Hero cards fully visible when settled', await p.$$eval('.hs-card', (c) => c.every((e) => getComputedStyle(e).opacity === '1')));
-
-// Pause control mid-intro shows the finished composition
-p = await open({ viewport: { width: 1440, height: 900 } }, '/');
-await p.waitForTimeout(250); await p.click('[data-motion-toggle]');
-const paused = await p.evaluate(() => ({ running: document.getAnimations().filter((a) => a.effect?.target?.closest?.('.hs') && a.playState === 'running').length, vis: [...document.querySelectorAll('.hs-card')].every((e) => getComputedStyle(e).opacity === '1'), label: document.querySelector('[data-motion-label]').textContent }));
-ok('Pause control mid-intro: composition is complete, nothing animating', paused.running === 0 && paused.vis && paused.label === 'Resume motion', JSON.stringify(paused));
-await p.close();
-
-// Reduced motion
-p = await open({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }, '/');
-const rm = await p.evaluate(() => ({ anims: document.getAnimations().filter((a) => a.effect?.target?.closest?.('.hs')).length, vis: [...document.querySelectorAll('.hs-card, .hs-thread-line, .hs-note')].every((e) => getComputedStyle(e).opacity === '1') }));
-ok('Reduced motion: hero shows the final state with no animation', rm.anims === 0 && rm.vis, JSON.stringify(rm));
-await p.close();
-
-// Keyboard: product links inside the hero reach focus with a visible outline
-p = await open({ viewport: { width: 1440, height: 900 } }, '/');
-await p.waitForTimeout(4600);
-const links = await p.$$eval('.hs-prod', (a) => a.map((x) => x.getAttribute('href')));
-ok('Hero card titles link to the three product pages', JSON.stringify(links) === JSON.stringify(['/public-os.html', '/pm-os.html', '/writer-os.html']), links.join());
-await p.focus('.hs-card--pm .hs-prod');
-ok('Hero product link shows a focus outline', (await p.$eval('.hs-card--pm .hs-prod', (e) => getComputedStyle(e).outlineStyle)) !== 'none');
-ok('Hero illustration text is announced once (screen-reader sentences present, decorative body hidden)', (await p.$$eval('.hs .sr-only', (e) => e.length)) === 3 && (await p.$$eval('.hs-body[aria-hidden="true"]', (e) => e.length)) === 3);
+const v = await open({ viewport: { width: 1440, height: 900 } }, '/whats-next.html');
+ok('Home hero has only the PM OS illustration and fictional-company caption', (await p.$$('.hero .app--pm')).length === 1 && (await p.$$('.hero .hs')).length === 0 && (await p.locator('.hero').innerText()).includes('Illustration. Northstar Ledger is a fictional company.'));
+ok('Home hero links to PM OS', await p.locator('.hero a[href="/pm-os.html"]').count() === 1);
+ok('Home hero illustration is visible', await p.locator('.hero .app--pm').isVisible());
+ok('Home hero has no infinite animation', await p.evaluate(() => !document.getAnimations().some(a => a.effect?.target?.closest?.('.hero') && a.effect.getComputedTiming().iterations === Infinity)));
+ok('Suite hero uses its aligned visual, three product cards, two optional links', (await s.$$('.orbit')).length === 0 && (await s.$$('.ss .ss-card')).length === 3 && (await s.$$('.ss .ss-link')).length === 2);
+await p.click('[data-motion-toggle]');
+ok('Pause control relabels and exposes paused state', await p.getAttribute('[data-motion-toggle]', 'aria-pressed') === 'true' && (await p.locator('[data-motion-label]').innerText()) === 'Resume motion');
+await p.click('[data-motion-toggle]');
+const rmPage = await open({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }, '/');
+ok('Reduced motion: hero illustration is visible', await rmPage.locator('.hero .app--pm').isVisible());
+await rmPage.close();
+ok('PM OS hero illustration has an accessible description and hidden decorative body', await p.locator('.hero .app--pm').getAttribute('role') === 'img' && await p.locator('.hero .app--pm .app-body').getAttribute('aria-hidden') === 'true');
 
 // Connector section
-ok('Connector section present on Home and Suite, before the contact section', (await p.$$('#connector')).length === 1 && (await s.$$('#connector')).length === 1 && (await p.$eval('#connector', (e) => e.nextElementSibling?.id)) === 'contact');
-const tiles = await p.$$eval('#connector .connector-tile', (els) => els.map((e) => ({ name: e.querySelector('.connector-name')?.textContent.trim() ?? '', text: e.textContent.trim(), imgs: [...e.querySelectorAll('img')].map((i) => ({ alt: i.getAttribute('alt'), w: i.getAttribute('width'), h: i.getAttribute('height'), ok: !i.complete || i.naturalWidth > 0 })) })));
-ok('Connector section lists 17 tools in one flat list, each with a visible name', tiles.length === 17 && (await p.$$('#connector .connector-rail')).length === 1 && tiles.every((x) => x.name && x.text === x.name) && (await p.$$('#connector h3, #connector .connector-group')).length === 0);
+ok('Connector appears on What\'s next and Suite, not Home', (await p.$$('#connector')).length === 0 && (await v.$$('#connector')).length === 1 && (await s.$$('#connector')).length === 1);
+const tiles = await v.$$eval('#connector .connector-tile', (els) => els.map((e) => ({ name: e.querySelector('.connector-name')?.textContent.trim() ?? '', text: e.textContent.trim(), imgs: [...e.querySelectorAll('img')].map((i) => ({ alt: i.getAttribute('alt'), w: i.getAttribute('width'), h: i.getAttribute('height'), ok: !i.complete || i.naturalWidth > 0 })) })));
+ok('Connector section lists 17 tools in one flat list, each with a visible name', tiles.length === 17 && (await v.$$('#connector .connector-rail')).length === 1 && tiles.every((x) => x.name && x.text === x.name) && (await v.$$('#connector h3, #connector .connector-group')).length === 0);
 // DEFERRED: connector logos are not shipped (0 of 17 tiles carry one), so the logo part of this assertion is vacuous and proves nothing about logo loading.
 // It also accepts an image that has not loaded yet. A future logo check must trigger loading (scroll into view for lazy images), wait for load or error, then inspect.
 ok('Connector logo-and-name tiles: every logo is decorative (alt="") beside its visible name, has width and height, and loads; no logo without a name', tiles.every((x) => x.imgs.every((i) => i.alt === '' && i.w && i.h && i.ok)) && tiles.every((x) => x.name), `${tiles.filter((x) => x.imgs.length).length} of 17 tiles currently carry a logo`);
-ok('Connector tiles carry no per-tool status, badge or link', (await p.$$('#connector .connector-tile .tag, #connector .connector-tile a, #connector .connector-tile button')).length === 0);
-const cText = await p.$eval('#connector', (e) => e.textContent);
+ok('Connector tiles carry no per-tool status, badge or link', (await v.$$('#connector .connector-tile .tag, #connector .connector-tile a, #connector .connector-tile button')).length === 0);
+const cText = await v.$eval('#connector', (e) => e.textContent);
 ok('Connector copy frames the section as a vision with examples, not available or committed connections', /Our vision/.test(cText) && /would link/.test(cText) && /not a list of available or committed connections/.test(cText));
-ok('Connector wording does not claim live connections', !/\blive\b|available now|supported|integrates with|partner(?!ship)/i.test(await p.$eval('#connector', (e) => e.textContent)));
+ok('Connector wording does not claim live connections', !/\blive\b|available now|supported|integrates with|partner(?!ship)/i.test(await v.$eval('#connector', (e) => e.textContent)));
 
 // Review pass: hero wording, non-link Writer line, Suite hero labels, no text under 12px
-const heroText = await p.$eval('.hero .hs', (e) => e.textContent);
-ok('Home hero says "Tax export" with no stray option letter', /Tax export/.test(heroText) && !/A · Tax export/.test(heroText));
-ok('Writer hero line is plain text (no link, not underlined)', (await p.$$eval('.hs-draft', (e) => e.length === 1 && !e[0].closest('a') && getComputedStyle(e[0]).textDecorationLine === 'none')));
 ok('Suite hero cards carry their lane taglines, no placeholder bars', (await s.$$eval('.ss .ss-line', (e) => e.map((x) => x.textContent))).join('|') === 'Hear customers, share what is next|Decide what to build and why|Write with the sources beside you' && (await s.$$('.ss .sk')).length === 0);
 for (const [label, pg] of [['Home', p], ['Suite', s]]) {
   const tiny = await pg.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && e.getClientRects().length && !e.closest('.sr-only') && parseFloat(getComputedStyle(e).fontSize) < 12).length);
@@ -104,13 +80,13 @@ for (const w of [320, 360, 390, 768, 1024, 1440]) {
 }
 ok('No horizontal overflow at 320, 360, 390, 768, 1024, 1440 px (Home and Suite)', !out.some((l) => l.startsWith('FAIL  No horizontal')));
 
-// Mobile: step tabs scroll inside their own strip and a step can be opened by touch-sized target
-const m = await open({ viewport: { width: 390, height: 844 }, hasTouch: true }, '/');
-const tabH = await m.$$eval('#suite .j-step', (t) => Math.min(...t.map((x) => x.getBoundingClientRect().height)));
+// Mobile: wrapped step tabs remain touch-sized and a step can be opened.
+const m = await open({ viewport: { width: 390, height: 844 }, hasTouch: true }, '/whats-next.html');
+const tabH = await m.$$eval('#journey .j-step', (t) => Math.min(...t.map((x) => x.getBoundingClientRect().height)));
 ok('Mobile: step buttons are at least 44 px tall', tabH >= 44, `min=${Math.round(tabH)}`);
-await m.click('#suite .j-step >> nth=7');
-ok('Mobile: opening step 8 works', (await m.getAttribute('#suite-tab-7', 'aria-selected')) === 'true');
-const chipH = await m.$$eval('#suite .stage-chip', (t) => Math.min(...t.map((x) => x.getBoundingClientRect().height)));
+await m.click('#journey .j-step >> nth=7');
+ok('Mobile: opening step 8 works', (await m.getAttribute('#journey-tab-7', 'aria-selected')) === 'true');
+const chipH = await m.$$eval('#journey .stage-chip', (t) => Math.min(...t.map((x) => x.getBoundingClientRect().height)));
 ok('Mobile: overview chips are at least 36 px tall', chipH >= 36, `min=${Math.round(chipH)}`);
 ok('No console errors or page exceptions', errs.length === 0, errs.join('; '));
 await b.close();

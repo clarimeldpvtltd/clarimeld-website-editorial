@@ -130,6 +130,7 @@ main:focus { outline: none; }
 .footer-brand .brand-lockup { color: #fff; }
 .footer-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: flex-end; }
 .footer-nav a { text-decoration: none; color: var(--text-on-ink); }
+.footer-brand .brand-lockup, .footer-nav a, .footer-base a, .motion-toggle { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; }
 .footer-nav a:hover { text-decoration: underline; }
 .footer-base { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line-on-ink); display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
 .motion-toggle { background: transparent; border: 1px solid var(--line-on-ink); color: var(--text-on-ink); padding: 8px 14px; border-radius: 999px; cursor: pointer; font-size: 0.875rem; }

@@ -12,7 +12,7 @@ let expectedContactFailure = false;
 const errs = []; page.on('pageerror', (e) => errs.push(e.message)); page.on('console', (m) => { if (m.type() === 'error' && !(expectedContactFailure && m.text().includes('503') && m.location().url === B + '/api/contact.php')) errs.push(m.text()); });
 
 // Links on all pages
-const pages = ['/', '/pm-os.html', '/writer-os.html', '/public-os.html', '/suite.html'];
+const pages = ['/', '/pm-os.html', '/writer-os.html', '/public-os.html', '/suite.html', '/whats-next.html', '/privacy.html', '/terms.html'];
 let broken = [];
 for (const p of pages) {
   await page.goto(B + p, { waitUntil: 'networkidle' });
@@ -26,18 +26,18 @@ for (const p of pages) {
   const imgs = await page.$$eval('img', (is) => is.map((i) => i.complete && i.naturalWidth > 0));
   if (imgs.includes(false)) broken.push(`${p} broken image`);
 }
-ok('Internal links, anchors and images resolve on all 5 pages', broken.length === 0, broken.join('; '));
+ok('Internal links, anchors and images resolve on all pages', broken.length === 0, broken.join('; '));
 
 // Privacy page and contact link work without scripting.
 await page.goto(B + '/privacy.html#grievance-officer', { waitUntil: 'networkidle' });
-ok('Privacy: grievance officer details are visible', await page.locator('#grievance-officer').isVisible() && (await page.locator('main').innerText()).includes('Grievance Officer: Kumar Bhavana, Director, Clarimeld Private Limited. Contact: info@clarimeld.com.'));
+ok('Privacy: grievance officer details are visible', await page.locator('#grievance-officer').isVisible() && (await page.locator('main').innerText()).includes('Grievance Officer: KUMAR BHAVANA, Director, Clarimeld Private Limited'));
 
 // Direct loads + Back/Forward
 await page.goto(B + '/writer-os.html'); ok('Direct load of /writer-os.html', (await page.title()).includes('Writer OS'));
-await page.click('.primary-nav >> text=Suite'); await page.waitForURL('**/suite.html');
+await page.click('.primary-nav >> text=PM OS'); await page.waitForURL('**/pm-os.html');
 await page.goBack(); ok('Back returns to Writer OS', page.url().endsWith('/writer-os.html'));
-await page.goForward(); ok('Forward returns to Suite', page.url().endsWith('/suite.html'));
-ok('Nav marks current page', (await page.getAttribute('.primary-nav a[aria-current="page"]', 'href')) === '/suite.html');
+await page.goForward(); ok('Forward returns to PM OS', page.url().endsWith('/pm-os.html'));
+ok('Nav marks current page', (await page.getAttribute('.primary-nav a[aria-current="page"]', 'href')) === '/pm-os.html');
 
 // Journey tabs keyboard
 await page.goto(B + '/suite.html', { waitUntil: 'networkidle' });
@@ -67,15 +67,18 @@ await page.click('[data-gap-mode=connected]'); ok('Home Separate/Connected toggl
 let requests = []; page.on('request', (r) => { if (r.method() !== 'GET') requests.push(r.url()); });
 for (const url of pages) {
   await page.goto(B + url, { waitUntil: 'networkidle' });
-  const form = page.locator('#contact form.contact-form');
-  ok(`Contact on ${url}: form posts to endpoint`, await form.count() === 1 && await form.getAttribute('action') === '/api/contact.php' && await form.getAttribute('method') === 'post');
-  ok(`Contact on ${url}: copyable address present`, (await page.locator('#contact').innerText()).includes('info@clarimeld.com'));
-  const submit = form.locator('button[type=submit]');
-  await submit.scrollIntoViewIfNeeded();
-  ok(`Contact on ${url}: submit button receives pointer`, await submit.evaluate((e) => { const r = e.getBoundingClientRect(); const hit = document.elementFromPoint(r.left + r.width/2, r.top + r.height/2); return e === hit || e.contains(hit); }));
+  const form = page.locator('form.contact-form');
+  if (url === '/') {
+    ok('Home: one form posts to endpoint', await form.count() === 1 && await form.getAttribute('action') === '/api/contact.php' && await form.getAttribute('method') === 'post');
+    ok('Home: copyable address present', (await page.locator('#contact').innerText()).includes('info@clarimeld.com'));
+    const submit = form.locator('button[type=submit]'); await submit.scrollIntoViewIfNeeded();
+    ok('Home: submit receives pointer', await submit.evaluate(e => { const r=e.getBoundingClientRect(); const hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2); return e===hit || e.contains(hit); }));
+  } else {
+    ok(`${url}: no duplicate contact form and header links home`, await form.count() === 0 && await page.locator('.header-actions a[href="/#contact"]').count() === 1);
+  }
 }
 await page.goto(B + '/', { waitUntil: 'networkidle' });
-await page.click('.header-actions a[href="#contact"]');
+await page.click('.header-actions a[href="/#contact"]');
 await page.waitForFunction(() => location.hash === '#contact' && document.querySelector('#contact').getBoundingClientRect().top < 400, null, { timeout: 5000 });
 ok('Header Contact button scrolls to the contact section', (await page.evaluate(() => location.hash)) === '#contact' && (await page.$eval('#contact', (e) => e.getBoundingClientRect().top)) < 400);
 ok('No non-GET network requests were made', requests.length === 0);
@@ -84,18 +87,20 @@ await page.route('**/api/contact.php', async route => { await route.fulfill({ st
 await page.locator('.contact-form [name=name]').fill('QA');
 await page.locator('.contact-form [name=email]').fill('qa@example.com');
 await page.locator('.contact-form [name=message]').fill('Test');
+await page.locator('.contact-form [name=consent]').check();
 await page.locator('.contact-form button[type=submit]').click();
-await page.locator('.contact-status').filter({ hasText: 'Your message has been sent' }).waitFor({ state: 'visible', timeout: 5000 });
-ok('Contact: inline success from mocked endpoint', (await page.locator('.contact-status').innerText()).includes('Your message has been sent'));
+await page.locator('.contact-status').filter({ hasText: "Thanks. We've got your message and will reply by email." }).waitFor({ state: 'visible', timeout: 5000 });
+ok('Contact: inline success from mocked endpoint', (await page.locator('.contact-status').innerText()).includes("Thanks. We've got your message and will reply by email."));
 await page.unroute('**/api/contact.php');
 expectedContactFailure = true;
 await page.route('**/api/contact.php', async route => { await route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ message: 'Please email info@clarimeld.com directly.' }) }); });
 await page.locator('.contact-form [name=name]').fill('QA');
 await page.locator('.contact-form [name=email]').fill('qa@example.com');
 await page.locator('.contact-form [name=message]').fill('Test');
+await page.locator('.contact-form [name=consent]').check();
 const expected503 = page.waitForEvent('console', { predicate: (m) => m.type() === 'error' && m.text().includes('503') && m.location().url === B + '/api/contact.php', timeout: 5000 });
 await page.locator('.contact-form button[type=submit]').click();
-await Promise.all([expected503, page.locator('.contact-status').filter({ hasText: 'Please email info@clarimeld.com directly.' }).waitFor({ state: 'visible', timeout: 5000 })]);
+await Promise.all([expected503, page.locator('.contact-status').filter({ hasText: "Something went wrong and your message wasn't sent. Please email info@clarimeld.com." }).waitFor({ state: 'visible', timeout: 5000 })]);
 ok('Contact: inline error from mocked endpoint', (await page.locator('.contact-status').innerText()).includes('info@clarimeld.com'));
 expectedContactFailure = false;
 await page.unroute('**/api/contact.php');
@@ -108,7 +113,7 @@ for (const p of pages) {
   if (!(s.m === 'paused' && s.l === 'Resume motion' && s.a === 'true')) ok(`Motion toggle on ${p}`, false, JSON.stringify(s));
   await page.click('[data-motion-toggle]');
 }
-ok('Motion toggle works and relabels on all 5 pages', !results.some((r) => r.includes('Motion toggle on')));
+ok('Motion toggle works and relabels on all pages', !results.some((r) => r.includes('Motion toggle on')));
 
 // Mobile drawer
 const m = await b.newContext({ viewport: { width: 390, height: 844 } }); const mp = await m.newPage();
@@ -120,10 +125,10 @@ ok('Mobile header: Contact button on one line', await mp.$eval('.header-actions 
 // Mobile journey: collapsible lanes, Prev/Next, live step counter
 {
   const jm = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true }); const jp = await jm.newPage();
-  await jp.goto(B + '/', { waitUntil: 'networkidle' });
-  ok('Mobile journey: lanes and Suite links start collapsed', (await jp.$$eval('#suite details[data-collapsible]', (d) => d.length)) === 4 && (await jp.$$eval('#suite details[data-collapsible]', (d) => d.every((e) => !e.open))));
-  await jp.focus('#suite .lane--pm summary'); await jp.keyboard.press('Enter');
-  ok('Mobile journey: lane opens from the keyboard and shows its stages', await jp.$eval('#suite .lane--pm', (e) => e.open) && (await jp.$$eval('#suite .lane--pm .stage-chip', (c) => c.length)) === 5);
+  await jp.goto(B + '/whats-next.html', { waitUntil: 'networkidle' });
+  ok('Mobile journey: lanes and Suite links start collapsed', (await jp.$$eval('#journey details[data-collapsible]', (d) => d.length)) === 4 && (await jp.$$eval('#journey details[data-collapsible]', (d) => d.every((e) => !e.open))));
+  await jp.focus('#journey .lane--pm summary'); await jp.keyboard.press('Enter');
+  ok('Mobile journey: lane opens from the keyboard and shows its stages', await jp.$eval('#journey .lane--pm', (e) => e.open) && (await jp.$$eval('#journey .lane--pm .stage-chip', (c) => c.length)) === 5);
   await jp.$eval('[data-j-next]', (e) => e.scrollIntoView({ block: 'center' }));
   await jp.click('[data-j-next]');
   ok('Mobile journey: Next moves to step 2 and announces it', /Step 2 of 11/.test(await jp.$eval('[data-j-count]', (e) => e.textContent)) && (await jp.getAttribute('[data-j-count]', 'aria-live')) === 'polite');
@@ -131,8 +136,8 @@ ok('Mobile header: Contact button on one line', await mp.$eval('.header-actions 
   ok('Mobile journey: Previous returns to step 1', /Step 1 of 11/.test(await jp.$eval('[data-j-count]', (e) => e.textContent)));
   ok('Mobile journey: Prev/Next targets are at least 44 px', await jp.$$eval('.j-nav .btn', (bs) => bs.every((x) => x.getBoundingClientRect().height >= 44)));
   const dm = await b.newContext({ viewport: { width: 1440, height: 900 } }); const dp = await dm.newPage();
-  await dp.goto(B + '/', { waitUntil: 'networkidle' });
-  ok('Desktop journey: lanes and Suite links open, Prev/Next hidden', (await dp.$$eval('#suite details[data-collapsible]', (d) => d.every((e) => e.open))) && (await dp.$eval('.j-nav', (e) => getComputedStyle(e).display)) === 'none');
+  await dp.goto(B + '/whats-next.html', { waitUntil: 'networkidle' });
+  ok('Desktop journey: lanes and Suite links open, Prev/Next hidden', (await dp.$$eval('#journey details[data-collapsible]', (d) => d.every((e) => e.open))) && (await dp.$eval('.j-nav', (e) => getComputedStyle(e).display)) === 'none');
   await jm.close(); await dm.close();
 }
 
@@ -145,8 +150,9 @@ ok('Reduced motion: animations off, content visible without scrolling', anim.eve
 
 // No-JS fallback
 const nj = await b.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false }); const np = await nj.newPage();
-await np.goto(B + '/suite.html', { waitUntil: 'load' });
+await np.goto(B + '/', { waitUntil: 'load' });
 ok('No-JS: contact form retains normal POST', await np.locator('#contact form').getAttribute('method') === 'post' && await np.locator('#contact form').getAttribute('action') === '/api/contact.php');
+await np.goto(B + '/suite.html', { waitUntil: 'load' });
 ok('No-JS: all 11 journey steps visible, content not hidden', (await np.$$eval('#journey [role=tabpanel]', (p) => p.filter((x) => x.offsetParent !== null).length)) === 11 && (await np.$$eval('.reveal', (r) => r.every((e) => getComputedStyle(e).opacity === '1'))));
 
 // Focus visibility

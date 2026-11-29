@@ -61,11 +61,23 @@ try {
   assert.equal(result.error, 'Please tick the box so we can reply to you.');
   await capture('consent-error-390.png');
   result.pageWidths = {};
-  for (const [url, name] of [['/pm-os.html','pm-os-390.png'], ['/whats-next.html','whats-next-390.png'], ['/404.html','404-390.png'], ['/privacy.html','privacy-390.png'], ['/terms.html','terms-390.png']]) {
+  result.footers = {};
+  result.journey = {};
+  for (const [url, name] of [['/','home-390.png'], ['/pm-os.html','pm-os-390.png'], ['/writer-os.html','writer-os-390.png'], ['/public-os.html','public-os-390.png'], ['/whats-next.html','whats-next-390.png'], ['/suite.html','suite-390.png'], ['/404.html','404-390.png'], ['/privacy.html','privacy-390.png'], ['/terms.html','terms-390.png']]) {
     await navigate(url);
     result.pageWidths[url] = await evaluate('document.documentElement.scrollWidth');
     assert.equal(result.pageWidths[url], 390, `${url} overflows horizontally`);
     await capture(name);
+    result.footers[url] = await evaluate(`Array.from(document.querySelectorAll('footer a, footer button')).map(e => ({label: e.textContent.trim(), width: e.getBoundingClientRect().width, height: e.getBoundingClientRect().height}))`);
+    assert.ok(result.footers[url].length >= (url === '/404.html' ? 3 : 9), `${url}: footer controls missing`);
+    assert.ok(result.footers[url].every(x => x.width >= 44 && x.height >= 44), `${url}: ${JSON.stringify(result.footers[url])}`);
+    if (url === '/whats-next.html' || url === '/suite.html') {
+      result.journey[url] = await evaluate(`(() => { const s = document.querySelector('.j-steps'); const tabs = [...s.querySelectorAll('.j-step')]; return {count: tabs.length, width: s.clientWidth, scrollWidth: s.scrollWidth, allFit: tabs.every(t => t.scrollWidth <= t.clientWidth + 1 && t.querySelector('.j-label').scrollWidth <= t.querySelector('.j-label').clientWidth + 1)}; })()`);
+      assert.ok(result.journey[url].count === 11 && result.journey[url].scrollWidth <= result.journey[url].width + 1 && result.journey[url].allFit, `${url}: ${JSON.stringify(result.journey[url])}`);
+      await evaluate("document.querySelector('.j-steps').scrollIntoView({block:'start'})");
+      await capture(url === '/suite.html' ? 'suite-steps-390.png' : 'whats-next-steps-390.png');
+    }
+    if (url === '/' || url === '/404.html') { await evaluate("document.querySelector('footer').scrollIntoView({block:'end'})"); await capture(url === '/' ? 'footer-390.png' : '404-footer-390.png'); }
   }
   writeFileSync(resolve(shots, 'mobile-metrics.json'), JSON.stringify({ browser: version.Browser, ...result }, null, 2) + '\n');
   console.log(JSON.stringify({ browser: version.Browser, ...result }, null, 2));

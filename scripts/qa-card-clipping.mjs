@@ -8,7 +8,7 @@
 import { chromium } from 'playwright';
 const B = process.env.PREVIEW_URL || 'http://127.0.0.1:4173';
 const b = await chromium.launch({ ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH, args: ['--no-sandbox'] } : {}) });
-const pages=['/','/suite.html','/pm-os.html','/writer-os.html','/public-os.html']; const widths=[1440,1024,768,390,320];
+const pages=['/','/whats-next.html','/suite.html','/pm-os.html','/writer-os.html','/public-os.html']; const widths=[1440,1024,768,390,320];
 const detect = () => { const res=[]; const apps=[...document.querySelectorAll('.app')].filter(a=>a.offsetParent!==null&&a.getBoundingClientRect().width>0);
   const cls = (el) => String(el.className?.baseVal ?? el.className ?? el.tagName);
   for (const app of apps) { const ar=app.getBoundingClientRect(); const bad=[];

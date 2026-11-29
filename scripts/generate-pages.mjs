@@ -1,6 +1,6 @@
 // Generates the five static pages from shared partials so header, footer, form
 // and illustrations stay identical everywhere.  Run:  node scripts/generate-pages.mjs
-import { writeFileSync, readFileSync, existsSync, mkdirSync } from 'node:fs';
+import { writeFileSync, readFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -140,7 +140,7 @@ const accessSection = (heading = 'Get in touch', topic = '') => `
               <label>Message <textarea name="message" maxlength="5000" required></textarea></label>
               <div class="contact-trap" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
               <p>We'll use the details you send only to reply to you, as explained in our <a href="/privacy">Privacy Policy</a>. You can ask us to delete them at any time by emailing info@clarimeld.com.</p>
-              <label class="consent"><input type="checkbox" name="consent" value="yes" required> I agree to Clarimeld using these details to reply to me.</label>
+              <label class="consent"><input type="checkbox" name="consent" value="yes" required> I agree to Clarimeld using these details to reply to me, as explained in the <a href="/privacy">Privacy Policy</a>.</label>
               <button class="btn btn-gradient" type="submit">Send message</button>
               <p class="contact-status" role="status" aria-live="polite"></p>
             </form>
@@ -264,10 +264,10 @@ const JOURNEY = [
   },
   {
     key: 'scope', product: 'pm', tag: 'PM OS', title: 'Scope agreed',
-    text: 'The product lead documents scope in a PRD,.',
+    text: 'The product lead documents scope in a PRD.',
     link: 'Inside PM OS',
     branch: ['Curated roadmap · Public OS', 'Leaders choose which items customers can see. A roadmap card shows intention, not a launch date.'],
-    app: appFrame('PRD-104 · Tax export', 'Illustration of PM OS: a PRD with in-scope and out-of-scope items,.', `
+    app: appFrame('PRD-104 · Tax export', 'Illustration of PM OS: a PRD with in-scope and out-of-scope items.', `
               <div class="item"><div class="who"><span class="check check--on">${icon('check', 10)}</span><span class="item-title">Single-entity export</span></div><span class="tag">In scope</span></div>
               <div class="item item--muted"><div class="who"><span class="check"></span><span class="item-title">Employee payroll</span></div><span class="tag">Out of scope</span></div>
               <div class="item-row"><span class="lock-row">${icon('lock', 14)} PRD-104 · section locked</span><span class="tag tag--amber">Product lead decides</span></div>`),
@@ -448,10 +448,6 @@ ${l.stages.map(([name, step], i) => `                  <li><a class="stage-chip"
 ${SUITE_LINKS.map(([from, to, name, key, step]) => `                <li><a class="suite-link suite-link--${key}" href="#${id}-panel-${step - 1}" data-goto="${step - 1}"><span>${from} <b aria-hidden="true">→</b><span class="sr-only"> to</span> ${to}</span><small>${name}</small></a></li>`).join('\n')}
               </ul>
             </details>
-          </div>
-          <div class="j-intro reveal">
-            <h3 class="h3" id="${id}-example-heading">Follow one example</h3>
-            <p>A fictional feature request, from a customer idea to a customer update. Pick a step, or open the optional branches.</p>
           </div>
           <div class="journey reveal" data-journey data-delay="1">
             <div class="j-steps" role="tablist" aria-label="Steps in the example">
@@ -823,8 +819,8 @@ pages['suite.html'] = () =>
 ` +
   topology() +
   journeySection({
-    heading: 'The journey vision, and where links would be optional.',
-    lead: 'PM OS is the first step. Writer OS, Public OS and Suite are vision, with optional links and a person at every handoff.',
+    heading: 'Follow one example',
+    lead: 'A fictional feature request, from a customer idea to a customer update. Pick a step, or open the optional branches.',
     id: 'journey',
   }) +
   linksBlock +
@@ -835,15 +831,11 @@ pages['suite.html'] = () =>
   footer();
 
 pages['terms.html'] = () => head({ title: 'Website Terms of Use | Clarimeld', description: 'Terms of use for the Clarimeld website.', path: '/terms' }) + header('terms') + readFileSync(resolve(ROOT, 'scripts/terms-body.html'), 'utf8') + footer();
-pages['privacy.html'] = () => readFileSync(resolve(ROOT, 'scripts/privacy-template.html'), 'utf8').replace('<!-- SHARED_HEADER -->', header('privacy').trimEnd()).replace('<!-- SHARED_FOOTER -->', footer());
+pages['privacy.html'] = () => head({ title: 'Privacy Policy | Clarimeld', description: 'How Clarimeld handles personal data on clarimeld.com.', path: '/privacy' }) + header('privacy') + readFileSync(resolve(ROOT, 'scripts/privacy-body.html'), 'utf8') + footer();
 pages['public/404.html'] = () => readFileSync(resolve(ROOT, 'scripts/404-template.html'), 'utf8');
 for (const [file, build] of Object.entries(pages)) {
   mkdirSync(dirname(resolve(OUTPUT, file)), { recursive: true });
-  const source = resolve(ROOT, file);
-  const existing = existsSync(source) ? readFileSync(source, 'utf8') : '';
   const output = build();
-  // Match the checkout's line endings while keeping Git's committed content unchanged.
-  const crlf = existing.includes('\r\n') && !existing.replaceAll('\r\n', '').includes('\n');
-  writeFileSync(resolve(OUTPUT, file), file !== 'privacy.html' && crlf ? output.replaceAll('\n', '\r\n') : output);
+  writeFileSync(resolve(OUTPUT, file), output.replace(/\r\n?/g, '\n'));
   console.log('wrote', file);
 }

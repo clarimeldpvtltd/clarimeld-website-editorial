@@ -19,6 +19,7 @@ function contact_handle(string $method, array $server, array $data, #[\Sensitive
         $values[$field] = trim($data[$field] ?? '');
         if (strlen($values[$field]) > $limit) return contact_response(400, 'Please shorten your details and try again.');
     }
+    // Legacy: 'Pilot' was removed from the form (Sensei's no-outreach hold); old cached pages may still send it, so it's accepted as a blank interest. Remove after 30 Dec 2026 (cleanup card).
     if ($values['interest'] === 'Pilot') $values['interest'] = '';
     if ($values['name'] === '' || $values['message'] === '' || !filter_var($values['email'], FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n\x00-\x1f\x7f]/', $values['email']) || preg_match('/[\r\n\x00-\x1f\x7f]/', $values['name']) || !in_array($values['interest'], ['', 'PM OS', 'Partnership', 'Other'], true)) return contact_response(400, 'Please check your name, email and message.');
     if (!$config || empty($config['password'])) return contact_response(503, 'The form is unavailable. Please email info@clarimeld.com directly.');

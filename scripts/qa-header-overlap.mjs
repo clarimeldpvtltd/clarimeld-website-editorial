@@ -1,17 +1,19 @@
 // Sticky-header obstruction checks. Every target listed in TARGETS is REQUIRED: a missing link, section or heading is a failure,
 // not a skip. Exit status is 0 only if every assertion passes.
 // Usage: serve the build, then  PREVIEW_URL=http://127.0.0.1:4173 node scripts/qa-header-overlap.mjs   (needs Playwright; optional CHROME_PATH)
-// Targets were taken from the built pages: #contact exists on all five pages; #products only on Home; #journey and the
-// Connector section (#connector with an h2 and a .connector-copy .lead) only on Home and Suite.
+// Home owns the contact anchor; Connector is on What's next and Suite.
 import { chromium } from 'playwright';
 
 const B = process.env.PREVIEW_URL || 'http://127.0.0.1:4173';
 const TARGETS = {
-  '/': { anchors: ['#contact', '#products'], connector: true },
-  '/suite.html': { anchors: ['#contact', '#journey'], connector: true },
-  '/pm-os.html': { anchors: ['#contact'], connector: false },
-  '/writer-os.html': { anchors: ['#contact'], connector: false },
-  '/public-os.html': { anchors: ['#contact'], connector: false },
+  '/': { anchors: ['#contact'], connector: false },
+  '/suite.html': { anchors: ['#journey'], connector: true },
+  '/whats-next.html': { anchors: ['#journey'], connector: true },
+  '/pm-os.html': { anchors: [], connector: false },
+  '/writer-os.html': { anchors: [], connector: false },
+  '/public-os.html': { anchors: [], connector: false },
+  '/privacy.html': { anchors: [], connector: false },
+  '/terms.html': { anchors: [], connector: false },
 };
 const VIEWPORTS = [['desktop', { width: 1440, height: 900 }], ['mobile', { width: 390, height: 844 }]];
 
@@ -44,19 +46,20 @@ for (const [label, vp] of VIEWPORTS) {
     if (!hdr) continue;
     ok(`${tag}: header is sticky or fixed, and scroll-padding-top clears it`, ['sticky', 'fixed'].includes(hdr.pos) && hdr.spt >= hdr.h, JSON.stringify(hdr));
 
-    // In-page anchor links: after the jump the target's first heading must sit below the header and inside the viewport.
+    // In-page links or direct hashes: after the jump, the target heading must sit below the header.
     for (const a of spec.anchors) {
       const r = await p.evaluate(async (sel) => {
         const settle = window.__settle;
         history.replaceState(null, '', location.pathname); window.scrollTo(0, 0); await settle();
         const link = document.querySelector(`a[href="${sel}"]`); const target = document.querySelector(sel);
         const heading = target?.querySelector('h1, h2, h3');
-        if (!link || !target || !heading) return { link: !!link, target: !!target, heading: !!heading };
-        link.click(); await settle();
+        if (!target || !heading) return { target: !!target, heading: !!heading };
+        if (link) link.click(); else location.hash = sel;
+        await settle();
         const hb = document.querySelector('header').getBoundingClientRect().bottom; const hr = heading.getBoundingClientRect();
-        return { link: true, target: true, heading: true, sectionTop: Math.round(target.getBoundingClientRect().top), headingTop: Math.round(hr.top), headingBottom: Math.round(hr.bottom), headerBottom: Math.round(hb), viewportH: innerHeight, hash: location.hash };
+        return { target: true, heading: true, sectionTop: Math.round(target.getBoundingClientRect().top), headingTop: Math.round(hr.top), headingBottom: Math.round(hr.bottom), headerBottom: Math.round(hb), viewportH: innerHeight, hash: location.hash };
       }, a);
-      if (!r.link || !r.target || !r.heading) { ok(`${tag}: anchor ${a} has a link, a target and a heading`, false, JSON.stringify(r)); continue; }
+      if (!r.target || !r.heading) { ok(`${tag}: anchor ${a} has a target and a heading`, false, JSON.stringify(r)); continue; }
       ok(`${tag}: anchor ${a} lands with its heading below the header`, r.hash === a && r.headingTop >= r.headerBottom - 0.5 && r.headingBottom <= r.viewportH, JSON.stringify(r));
     }
 

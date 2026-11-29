@@ -18,9 +18,13 @@
 .contact-form textarea { min-height: 130px; resize: vertical; }
 .contact-trap { display: none; }
 
-.contact-form label.consent { display: flex; align-items: start; gap: 10px; }
-.contact-form .consent input { width: 44px; height: 44px; flex: 0 0 44px; margin: 0; accent-color: var(--violet); }
+.contact-form label.consent { display: block; position: relative; min-height: 44px; padding-left: 54px; }
+.contact-form .consent input { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: 0; accent-color: var(--violet); }
 
 .terms-copy { display: grid; gap: 16px; margin-top: 24px; }
 .terms-copy h2 { margin-top: 12px; }
 .terms-copy ul { list-style: disc; padding-left: 1.5em; }
+.privacy-table-wrap { max-width: 100%; overflow-x: auto; }
+.privacy-table-wrap table { width: 100%; min-width: 600px; border-collapse: collapse; }
+.privacy-table-wrap th, .privacy-table-wrap td { padding: 10px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+.privacy-grievance { display: grid; gap: 10px; padding: 18px; border: 1px solid var(--line); border-radius: 12px; }
