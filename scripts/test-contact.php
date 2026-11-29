@@ -14,6 +14,15 @@ expect(contact_handle('POST', $server, $input, null, $allow, $send)[0] === 503, 
 expect(contact_handle('POST', $server, $input, $config, $allow, static function () { throw new RuntimeException('secret'); })[0] === 503, 'SMTP failure');
 expect(contact_handle('POST', ['HTTP_ORIGIN'=>'https://evil.test'], $input, $config, $allow, $send)[0] === 403, 'origin');
 expect(contact_handle('POST', $server, $input, $config, $allow, $send)[0] === 200, 'valid submission');
+foreach (['Pilot'=>'', 'Partnership'=>'Partnership', 'Other'=>'Other', ''=>''] as $submitted=>$expected) {
+    $received = null;
+    $result = contact_handle('POST', $server, array_replace($input, ['interest'=>$submitted]), $config, $allow, static function ($c, $v) use (&$received) { $received = $v['interest']; return true; });
+    expect($result[0] === 200 && $received === $expected, "interest: $submitted reaches send as $expected");
+}
+$called = false;
+$result = contact_handle('POST', $server, array_replace($input, ['interest'=>'Foo']), $config, $allow, static function () use (&$called) { $called = true; return true; });
+expect($result[0] === 400 && !$called, 'unknown interest rejected before send');
+
 $capturedReplyTo = null;
 $capture = static function ($c, $v) use (&$capturedReplyTo) { $capturedReplyTo = $v['email']; return true; };
 expect(contact_handle('POST', $server, array_replace($input, ['email'=>'  person@example.com  ']), $config, $allow, $capture)[0] === 200 && $capturedReplyTo === 'person@example.com', 'validated Reply-To passed to transport');

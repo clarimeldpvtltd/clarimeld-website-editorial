@@ -6,6 +6,9 @@ for (const page of ['index.html', 'pm-os.html', 'writer-os.html', 'public-os.htm
   const html = readFileSync(`dist/${page}`, 'utf8');
   assert.match(html, /<form[^>]*class="contact-form"[^>]*action="\/api\/contact.php"[^>]*method="post"/);
   assert.match(html, /info@clarimeld\.com/);
+  const interest = html.match(/<select\s+name="interest"[^>]*>([\s\S]*?)<\/select>/i);
+  assert.ok(interest, 'interest select present');
+  assert.deepEqual([...interest[1].matchAll(/<option(?:\s+value="([^"]*)")?>([^<]*)<\/option>/gi)].map(m => [m[1] ?? m[2], m[2]]), [['', 'Choose an interest'], ['Partnership', 'Partnership'], ['Other', 'Other']]);
   assert.match(html, /href="\/privacy\.html#grievance-officer"/);
   assert.match(html, /form-action 'self'/);
 }
