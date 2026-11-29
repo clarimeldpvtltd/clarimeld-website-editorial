@@ -92,6 +92,10 @@ initToggles();
 initJourney();
 initCollapsibles();
 
+const consent = document.querySelector<HTMLInputElement>('.contact-form input[name=consent]');
+consent?.addEventListener('invalid', () => consent.setCustomValidity('Please tick the box so we can reply to you.'));
+consent?.addEventListener('change', () => consent.setCustomValidity(''));
+
 // Enhance the ordinary POST; the form remains usable without JavaScript.
 const contactForm = document.querySelector<HTMLFormElement>('.contact-form');
 contactForm?.addEventListener('submit', async (event) => {
@@ -105,8 +109,8 @@ contactForm?.addEventListener('submit', async (event) => {
     const response = await fetch(contactForm.action, { method: 'POST', body: new FormData(contactForm), headers: { Accept: 'application/json' } });
     const result: unknown = await response.json();
     if (typeof result !== 'object' || result === null || !('message' in result) || typeof result.message !== 'string') throw new Error();
-    status.textContent = result.message;
+    status.textContent = response.ok ? "Thanks. We've got your message and will reply by email." : result.message === 'Please tick the box so we can reply to you.' ? result.message : "Something went wrong and your message wasn't sent. Please email info@clarimeld.com.";
     if (response.ok) contactForm.reset();
-  } catch { status.textContent = 'The form could not send. Please email info@clarimeld.com directly.'; }
+  } catch { status.textContent = "Something went wrong and your message wasn't sent. Please email info@clarimeld.com."; }
   finally { button.disabled = false; }
 });

@@ -35,17 +35,12 @@ const icon = (name, size = 24) =>
 const voteIcon = `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2l5 7H1z" fill="currentColor"/></svg>`;
 
 /* ----------------------------------------------------------------- shared */
-const NAV = [
-  ['PM OS', '/pm-os.html', 'pm-os'],
-  ['Writer OS (Vision)', '/writer-os.html', 'writer-os'],
-  ['Public OS (Vision)', '/public-os.html', 'public-os'],
-  ['Suite (Vision)', '/suite.html', 'suite'],
-];
+const NAV = [ ['PM OS', '/pm-os.html', 'pm-os'], ["What's next (Vision)", '/whats-next', 'whats-next'], ['About', '/#about', 'about'] ];
 
 const SITE = 'https://clarimeld.com';
 const OG_IMAGE = `${SITE}/brand/og-image-1200x630.png`;
-const OG_IMAGE_ALT = 'Clarimeld — AI product lifecycle';
-const SITE_TAGLINE = 'AI product lifecycle';
+const OG_IMAGE_ALT = 'Clarimeld: product decisions in one place.';
+const SITE_TAGLINE = 'AI Product Lifecycle';
 const BRAND_MARK_IMG =
   '<img src="/brand/clarimeld-mark.svg" srcset="/brand/clarimeld-mark-512.png 1x, /brand/clarimeld-mark-1024.png 2x" alt="" width="32" height="32" decoding="async" />';
 const BRAND_MARK_IMG_FOOTER =
@@ -94,13 +89,14 @@ const header = (page) => `    <header class="site-header">
 ${NAV.map(([label, href, id]) => `          <a href="${href}"${page === id ? ' aria-current="page"' : ''}>${label}</a>`).join('\n')}
         </nav>
         <div class="header-actions">
-          <a class="btn btn-primary btn-sm" href="#contact">Contact</a>
+          <a class="btn btn-primary btn-sm" href="/#contact">Contact us</a>
           <button type="button" id="menu-btn" class="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Menu">${icon('menu', 20)}</button>
         </div>
       </div>
       <nav id="mobile-drawer" class="mobile-drawer" data-open="false" aria-label="Mobile">
         <a href="/">Home</a>
 ${NAV.map(([label, href, id]) => `        <a href="${href}"${page === id ? ' aria-current="page"' : ''}>${label}</a>`).join('\n')}
+        <a href="/#contact">Contact</a>
       </nav>
     </header>
 `;
@@ -112,16 +108,10 @@ const footer = () => `    <footer class="site-footer">
             <a class="brand-lockup" href="/">${BRAND_MARK_IMG_FOOTER}<span>Clarimeld</span></a>
             <p class="brand-tagline">${SITE_TAGLINE}</p>
           </div>
-          <nav class="footer-nav" aria-label="Footer">
-            <a href="/pm-os.html">PM OS</a>
-            <a href="/writer-os.html">Writer OS (Vision)</a>
-            <a href="/public-os.html">Public OS (Vision)</a>
-            <a href="/suite.html">Suite (Vision)</a>
-            <a href="#contact">Contact</a>
-          </nav>
-        </div>
-        <div class="footer-base">
-          <p>© 2026 Clarimeld Private Limited · <a href="mailto:info@clarimeld.com">info@clarimeld.com</a></p>
+          <nav class="footer-nav" aria-label="Footer"><a href="/pm-os.html">PM OS</a><a href="/whats-next">What's next (Vision)</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
+        </div><div class="footer-base">
+          <p>Clarimeld Private Limited · CIN U58201KA2026PTC224510 · Registered office: 22, 1st floor, First cross, Shamanna Garden road, Konanakunte, Bengaluru, Karnataka 560062, India · <a href="mailto:info@clarimeld.com">info@clarimeld.com</a> · <a href="/privacy">Privacy</a></p>
+          <p>© 2026 Clarimeld Private Limited. Clarimeld™ is a trademark of Clarimeld Private Limited.</p>
           <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false"><span data-motion-label>Pause motion</span></button>
         </div>
       </div>
@@ -137,12 +127,7 @@ const accessSection = (heading = 'Get in touch', topic = '') => `
           <div class="access-copy reveal">
             <span class="kicker">Contact</span>
             <h2 class="h2" id="access-heading">${heading}</h2>
-            <p class="lead">Tell us who you are and whether PM OS could fit your team.</p>
-            <ul class="access-points">
-              <li>${icon('check', 18)} Starting with PM OS</li>
-              <li>${icon('check', 18)} Writer OS, Public OS and Suite are vision</li>
-              <li>${icon('check', 18)} PM OS is meant to work on its own</li>
-            </ul>
+            <p class="lead">Tell us who you are and what you'd like to talk about. We'll reply by email. Or write to info@clarimeld.com.</p>
           </div>
           <div class="form-card contact-card reveal" data-delay="1">
             <h3 class="h3">Write to us</h3>
@@ -151,15 +136,14 @@ const accessSection = (heading = 'Get in touch', topic = '') => `
               <label>Name <input name="name" autocomplete="name" maxlength="120" required></label>
               <label>Work email <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
               <label>Company <input name="company" autocomplete="organization" maxlength="160"></label>
-              <label>Role <input name="role" autocomplete="organization-title" maxlength="120"></label>
-              <label>Interest <select name="interest"><option value="">Choose an interest</option><option>Partnership</option><option>Other</option></select></label>
+              <label>What's this about? <select name="interest"><option value="">Choose an option</option><option>PM OS</option><option>Partnership</option><option>Other</option></select></label>
               <label>Message <textarea name="message" maxlength="5000" required></textarea></label>
               <div class="contact-trap" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+              <p>We'll use the details you send only to reply to you, as explained in our <a href="/privacy">Privacy Policy</a>. You can ask us to delete them at any time by emailing info@clarimeld.com.</p>
+              <label class="consent"><input type="checkbox" name="consent" value="yes" required> I agree to Clarimeld using these details to reply to me.</label>
               <button class="btn btn-gradient" type="submit">Send message</button>
               <p class="contact-status" role="status" aria-live="polite"></p>
             </form>
-            <p>We use your details to reply to your message; email is processed by Google Workspace.</p>
-            <p><a href="/privacy.html#grievance-officer">Grievance officer</a></p>
           </div>
         </div>
       </section>
@@ -169,7 +153,7 @@ const accessSection = (heading = 'Get in touch', topic = '') => `
 const FICTION = 'Illustration. Northstar Ledger is a fictional company.';
 
 const pmApp = (extra = '') => `
-        <figure class="app app--pm ${extra}" role="img" aria-label="Illustration of PM OS. Customer signals on the left. Two options in the middle: one chosen, one not chosen with a reason recorded. A PRD on the right listing what is in and out of scope, with section locking and revision history.">
+        <figure class="app app--pm ${extra}" role="img" aria-label="Illustration of PM OS. Customer signals on the left. Two options in the middle: one chosen, one not chosen with a reason recorded. A PRD on the right listing what is in and out of scope,.">
           <div class="app-bar"><span class="app-dots"><i></i><i></i><i></i></span><span class="app-title">Northstar Ledger · Tax export</span><span class="app-tag">Illustration</span></div>
           <div class="app-body pm-body" aria-hidden="true">
             <div class="pane">
@@ -185,7 +169,6 @@ const pmApp = (extra = '') => `
             </div>
             <div class="pane">
               <h4>PRD-104</h4>
-              <div class="lock-row">${icon('lock', 14)} Section locked</div>
               <ul class="scope-list"><li>Tax export</li><li>Accountant access</li></ul>
               <ul class="scope-list scope-list--out"><li>Employee payroll</li><li>Multi-entity</li></ul>
               <span class="tag tag--amber">Product lead decides</span>
@@ -281,10 +264,10 @@ const JOURNEY = [
   },
   {
     key: 'scope', product: 'pm', tag: 'PM OS', title: 'Scope agreed',
-    text: 'The product lead documents scope in a PRD, with section locking and revision history.',
+    text: 'The product lead documents scope in a PRD,.',
     link: 'Inside PM OS',
     branch: ['Curated roadmap · Public OS', 'Leaders choose which items customers can see. A roadmap card shows intention, not a launch date.'],
-    app: appFrame('PRD-104 · Tax export', 'Illustration of PM OS: a PRD with in-scope and out-of-scope items, with section locking and revision history.', `
+    app: appFrame('PRD-104 · Tax export', 'Illustration of PM OS: a PRD with in-scope and out-of-scope items,.', `
               <div class="item"><div class="who"><span class="check check--on">${icon('check', 10)}</span><span class="item-title">Single-entity export</span></div><span class="tag">In scope</span></div>
               <div class="item item--muted"><div class="who"><span class="check"></span><span class="item-title">Employee payroll</span></div><span class="tag">Out of scope</span></div>
               <div class="item-row"><span class="lock-row">${icon('lock', 14)} PRD-104 · section locked</span><span class="tag tag--amber">Product lead decides</span></div>`),
@@ -551,8 +534,8 @@ const pages = {};
 /* ---------- Home ---------- */
 pages['index.html'] = () =>
   head({
-    title: `Clarimeld: ${SITE_TAGLINE.charAt(0).toUpperCase()}${SITE_TAGLINE.slice(1)}.`,
-    description: 'Starting with PM OS, a workspace for product teams. Writer OS, Public OS and Suite are vision.',
+    title: 'Clarimeld: product decisions in one place',
+    description: "PM OS keeps your product team's signals, options, decisions and scope in one place. PM OS is in development.",
     path: '/',
   }) +
   header('home') +
@@ -561,24 +544,19 @@ pages['index.html'] = () =>
       <section class="hero" aria-labelledby="hero-heading">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <h1 class="display" id="hero-heading">AI <span class="gradient-text">product lifecycle</span></h1>
-            <p class="lead">Starting with PM OS, a workspace for product teams. Writer OS, Public OS and Suite are vision.</p>
-            <div class="hero-actions">
-              <a class="btn btn-gradient" href="#contact">Contact us</a>
-              <a class="btn btn-ghost" href="#products">See PM OS</a>
-            </div>
-          </div>
-          <div class="hero-visual">${heroStory()}
-          </div>
+            <span class="kicker">For product teams with 3 or more PMs</span><h1 class="display" id="hero-heading">Product decisions and scope, in one place.</h1>
+            <p class="lead">PM OS gives your product team one place to gather signals, compare options, record why you chose, and agree scope, so the reason behind each decision survives the handoff.</p>
+            <div class="hero-actions"><a class="btn btn-gradient" href="#contact">Contact us</a><a href="/pm-os.html">See how PM OS works</a></div><p>PM OS is in development.</p>
+          </div><div class="hero-visual">${pmApp()}<span class="caption-illustrative">${FICTION}</span></div>
         </div>
       </section>
 
       <section id="why" class="section why on-ink" aria-labelledby="why-heading">
         <div class="container">
           <div class="section-head reveal">
-            <span class="kicker">Why Clarimeld</span>
+            <span class="kicker">Why PM OS</span>
             <h2 class="h2" id="why-heading">Context gets lost between teams.</h2>
-            <p class="lead">Customers ask. Product decides. Content explains. Each team ends up with a different version of the story.</p>
+            <p class="lead">Customers ask. Product decides. Content explains. Each team ends up with a different version of the story. PM OS starts where the decision is made: it keeps the options, the reason and the agreed scope together.</p>
           </div>
           <div class="reveal" data-delay="1">
             <div class="mode-switch" role="group" aria-label="Show the story">
@@ -607,72 +585,15 @@ pages['index.html'] = () =>
         </div>
       </section>
 
-      <section id="products" class="section" aria-labelledby="products-heading">
-        <div class="container">
-          <div class="section-head section-head--center reveal">
-            <span class="kicker">AI product lifecycle</span>
-            <h2 class="h2" id="products-heading">Starting with PM OS.</h2>
-          </div>
-          <div class="features">
-            <article class="feature">
-              <div class="feature-copy reveal">
-                <span class="kicker kicker--pm">For product teams</span>
-                <h3 class="h2">PM OS</h3>
-                <p class="lead">Turn signals into decisions, and decisions into clear scope.</p>
-                <div class="chip-row"><span class="chip chip--pm"><i></i>Signals</span><span class="chip chip--pm"><i></i>Options</span><span class="chip chip--pm"><i></i>PRDs</span><span class="chip chip--pm"><i></i>Outcomes</span></div>
-                <a class="link-arrow link-arrow--pm" href="/pm-os.html">Explore PM OS ${icon('arrow', 18)}</a>
-              </div>
-              <div class="feature-stage feature-stage--pm reveal" data-delay="1">${pmApp()}
-                <span class="caption-illustrative">${FICTION}</span>
-              </div>
-            </article>
-            <article class="feature feature--flip">
-              <div class="feature-copy reveal">
-                <span class="kicker kicker--writer">Vision</span>
-                <h3 class="h2">Writer OS (Vision)</h3>
-                <p class="lead">Draft with your sources beside you. No PRD required.</p>
-                <div class="chip-row"><span class="chip chip--writer"><i></i>Briefs</span><span class="chip chip--writer"><i></i>Sources</span><span class="chip chip--writer"><i></i>Checks</span><span class="chip chip--writer"><i></i>Formats</span></div>
-                <a class="link-arrow link-arrow--writer" href="/writer-os.html">Explore Writer OS (Vision) ${icon('arrow', 18)}</a>
-              </div>
-              <div class="feature-stage feature-stage--writer reveal" data-delay="1">${writerApp()}
-                <span class="caption-illustrative">${FICTION}</span>
-              </div>
-            </article>
-            <article class="feature">
-              <div class="feature-copy reveal">
-                <span class="kicker kicker--public">Vision</span>
-                <h3 class="h2">Public OS (Vision)</h3>
-                <p class="lead">Hear customers. Share what is next. Choose who gets each update.</p>
-                <div class="chip-row"><span class="chip chip--public"><i></i>Ideas</span><span class="chip chip--public"><i></i>Roadmap</span><span class="chip chip--public"><i></i>Changelog</span><span class="chip chip--public"><i></i>Sends</span></div>
-                <a class="link-arrow link-arrow--public" href="/public-os.html">Explore Public OS (Vision) ${icon('arrow', 18)}</a>
-              </div>
-              <div class="feature-stage feature-stage--public reveal" data-delay="1">${publicApp()}
-                <span class="caption-illustrative">${FICTION}</span>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-` +
-  journeySection({
-    heading: 'Every stage, starting with PM OS.',
-    lead: 'PM OS is the first step. Writer OS, Public OS and Suite are vision.',
-    id: 'suite',
-  }) +
-  `      <section class="section" aria-labelledby="suite-cta-heading">
-        <div class="container">
-          <div class="band reveal">
-            <div><h2 class="h2" id="suite-cta-heading">Suite is vision.</h2><p>Start with PM OS.</p></div>
-            <a class="btn" href="/suite.html">How Suite works (Vision) ${icon('arrow', 18)}</a>
-          </div>
-        </div>
-      </section>
-` +
-  connectorSection() +
-  accessSection() +
-  `    </main>
-` +
-  footer();
+      <section class="section" aria-labelledby="home-flow-heading"><div class="container"><span class="kicker">How PM OS works</span><h2 class="h2" id="home-flow-heading">Four steps, one thread.</h2><ol class="pipeline">
+<li><strong>1 · Signals come together.</strong><span>Bring feedback, support notes and requests into one place. A product manager judges what matters.</span></li>
+<li><strong>2 · Options weighed.</strong><span>Compare approaches on a decision and record the reason for your choice.</span></li>
+<li><strong>3 · Scope agreed.</strong><span>Write the PRD with what is in and what is out, linked to the decision behind it.</span></li>
+<li><strong>4 · Outcomes reviewed <span class="tag">Planned</span>.</strong><span>After release, your team reviews what happened against what it expected. It's a review practice, not an automatic report.</span></li></ol><p>Amber marks where a person decides. · Northstar Ledger is a fictional company.</p><a href="/whats-next.html#journey">See the full example across all products (Vision)</a></div></section>
+` + accessSection() + `
+<section id="about" class="section"><div class="container"><h2 class="h2">About Clarimeld</h2><p>Clarimeld Private Limited is a Bengaluru company, incorporated in India on 20 July 2026 (CIN U58201KA2026PTC224510). We build software for product teams, starting with PM OS. Write to us at info@clarimeld.com.</p></div></section>
+<section class="section"><div class="container"><span class="kicker">Vision</span><h3 class="h3">What's next</h3><p>PM OS is the first step. Writer OS, Public OS and Suite are vision.</p><a href="/whats-next.html">See what's next (Vision)</a></div></section></main>
+` + footer();
 
 /* ---------- Product page template ---------- */
 const productPage = (cfg) =>
