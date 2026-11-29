@@ -7,6 +7,7 @@ const messages = {
   method: 'Please use the contact form.',
   field: 'Please check your name, email and message.',
   honeypot: 'Unable to submit.',
+  consent: 'Please tick the box so we can reply to you.',
   sent: 'Thank you. Your message has been sent.',
   rate: 'Too many requests. Please try again later or email info@clarimeld.com.',
 };
@@ -34,6 +35,7 @@ export async function run(args, { siteUrl, isTTY, ask, log }) {
   } catch { refuse('SITE_URL must be an HTTP(S) site origin'); }
 
   async function request(label, method, data, expectedStatus, expectedMessage) {
+    if (method === 'POST') data = { ...data, consent: 'yes' };
     const response = await fetch(endpoint, { method, redirect: 'manual', headers: { Origin: 'https://clarimeld.com', Accept: 'application/json', ...(data ? { 'Content-Type': 'application/x-www-form-urlencoded' } : {}) }, ...(data ? { body: new URLSearchParams(data) } : {}), signal: AbortSignal.timeout(30000) });
     let body;
     try { body = await response.json(); }
@@ -43,6 +45,7 @@ export async function run(args, { siteUrl, isTTY, ask, log }) {
     }
     const message = body && typeof body.message === 'string' ? body.message : undefined;
     log(`${label}: HTTP ${response.status} — ${message === undefined ? 'missing message' : JSON.stringify(message)}`);
+    if (response.status === 400 && message === messages.consent) throw new Error('UNKNOWN: server requires consent; script did not send consent=yes');
     if (response.status !== expectedStatus || message !== expectedMessage) throw new Error('UNKNOWN: unexpected status or message; stopped. Check mailbox and rate window before retrying.');
   }
 

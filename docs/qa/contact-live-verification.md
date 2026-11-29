@@ -6,6 +6,8 @@ Neji executes this plan only after Sensei explicitly approves the live requests 
 
 At main `20a91c0`, the handler checks method, origin, honeypot, fields and configuration before the limiter. `Pilot` is mapped to an empty interest. Rejected requests at those earlier checks do not consume a rate slot. An allowed limiter call immediately invokes the sender; a sender failure can consume a slot without producing mail, so count **allowed attempts**, not just delivered messages. There is no request that deliberately consumes an allowed slot without invoking the sender. The rate file retains timestamps strictly newer than one hour; each IP has its own window.
 
+The script includes `consent=yes` in every POST, so it is compatible with the pre-#17 handler and the proposed #17 consent-first handler. Neji's rate test is planned before #17 deploys. If the server returns the consent-required message, the script stops with UNKNOWN; investigate before retrying.
+
 The sender hard-codes the subject `Website contact`; the form cannot set a subject. Each test body contains `[QA rate test n/5, Neji]` (the probe has `6/5` if it unexpectedly sends). Filter by the fixed subject and body marker. A subject marker would require a production code change and is not available here.
 
 ## Preconditions and no-mail checks
