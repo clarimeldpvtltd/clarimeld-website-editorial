@@ -26,6 +26,17 @@ function contact_handle(string $method, array $server, array $data, ?array $conf
     return contact_response(200, 'Thank you. Your message has been sent.');
 }
 
+/**
+ * SMTP app password: the CLARIMELD_SMTP_APP_PASSWORD environment variable first; only when that is
+ * unset or empty, the 'smtp_app_password' key of the out-of-webroot config file. Returns '' when
+ * neither is set (the caller then answers 503). The value is never logged or echoed.
+ */
+function contact_resolve_password(array $config, $envValue): string {
+    if (is_string($envValue) && $envValue !== '') return $envValue;
+    $fileValue = $config['smtp_app_password'] ?? null;
+    return is_string($fileValue) && $fileValue !== '' ? $fileValue : '';
+}
+
 function contact_valid_smtp_config(array $config): bool {
     foreach (['host', 'port', 'encryption', 'username', 'password', 'from', 'to'] as $key) {
         if (empty($config[$key]) || !is_string($config[$key])) return false;
