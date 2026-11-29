@@ -169,3 +169,7 @@ The form requires PHP 8.0 or later with OpenSSL and outbound SMTP access. The bu
 Once separately authorized to deploy, confirm Hostinger supports PHP, outbound SMTP, and passing the environment to PHP, then submit a real form and verify inbox delivery, Reply-To, and visible success. Test missing configuration and errors in an isolated environment and confirm the fallback address appears. PHP uses REMOTE_ADDR for rate limiting; verify the CDN supplies each visitor's real IP to PHP before release, since an edge IP could otherwise share a limit among visitors. No live submission or delivery is established by local tests.
 
 HTTP WEB-8: the earlier Pingora HTTP 500 on `http://` came from the build box's egress proxy, not the live site (QA finding recorded in PR #10 and in the QA re-verify at `0e3ad5f5`). No repository redirect change is needed. In the 19:30 IST probe, both HTTP hosts returned 301 and led to the HTTPS apex (200). Probes for this check must run from outside the build box, because the box's egress proxy can return its own 500.
+
+### 404 server configuration
+
+At the next authorized deploy, append exactly `ErrorDocument 404 /404.html` to the deploy branch's site-root `.htaccess` as a reviewed deploy-commit change. Review `deploy/root.htaccess.proposed` against the then-current deploy root first. The build does not supply this root file because publishing retains the deploy branch's server configuration; do not put it in `public/`. Roll back to the previous deploy commit if needed.
