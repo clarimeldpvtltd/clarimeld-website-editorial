@@ -173,3 +173,7 @@ HTTP WEB-8: the earlier Pingora HTTP 500 on `http://` came from the build box's 
 ### 404 server configuration
 
 At the next authorized deploy, append exactly `ErrorDocument 404 /404.html` to the deploy branch's site-root `.htaccess` as a reviewed deploy-commit change. Review `deploy/root.htaccess.proposed` against the then-current deploy root first. The build does not supply this root file because publishing retains the deploy branch's server configuration; do not put it in `public/`. Roll back to the previous deploy commit if needed.
+
+### Clean routes at an authorized deployment
+
+Review and apply the proposed root rewrite rules from `deploy/root.htaccess.proposed` to the deploy-only root `.htaccess`, preserving the existing headers, API lockdown and ErrorDocument. Run `npm run check:routes` before handoff and verify redirects and 404 on the deployed host. `/terms` remains a branded 404 until an approved `terms.html` is published.

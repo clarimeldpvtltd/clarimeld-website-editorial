@@ -16,5 +16,14 @@ Header always set Strict-Transport-Security "max-age=300"
 RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.clarimeld\.com$ [NC]
 RewriteRule ^(.*)$ https://clarimeld.com/$1 [R=301,L]
+RewriteCond %{THE_REQUEST} "\s/+privacy\.html[\s?]" [NC]
+RewriteRule ^privacy\.html$ /privacy [R=301,L]
+RewriteRule ^privacy$ /privacy.html [END]
+RewriteCond %{THE_REQUEST} "\s/+terms\.html[\s?]" [NC]
+RewriteRule ^terms\.html$ /terms [R=301,L]
+RewriteRule ^terms$ /terms.html [END]
+RewriteCond %{THE_REQUEST} "\s/+whats-next\.html[\s?]" [NC]
+RewriteRule ^whats-next\.html$ /whats-next [R=301,L]
+RewriteRule ^whats-next$ /whats-next.html [END]
 </IfModule>
 ErrorDocument 404 /404.html
