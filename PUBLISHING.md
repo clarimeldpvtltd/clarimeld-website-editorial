@@ -154,6 +154,10 @@ Tell Growth the site is ready to review.
 
 The rollback point for the current live tree is `7e392cdb69c60a4829b18c998ebb84764b551aba`. Prefer a new `deploy` commit that restores those files (keeping `.htaccess` and `robots.txt`) over a force-push, then push. That push also goes live and needs Sensei's go. PR #7 is on `main` and is not live; rolling back the current `14723fe` tree does not involve PR #7.
 
+## Monitoring
+
+The live security headers workflow runs daily and can be started manually. It uses read-only GET requests and is non-blocking. A red run can mean live headers have drifted; inspect its summary and check the CDN/edge. The deploy push trigger requires the workflow file on the deploy branch, so it will not run on deploy pushes until that separate prerequisite is met.
+
 ## Do not
 
 - Do not treat a merge to `main`, or a green Action run, as a publish. Neither updates the live site.
