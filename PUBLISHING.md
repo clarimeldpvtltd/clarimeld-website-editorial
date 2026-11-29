@@ -15,22 +15,23 @@ The Action comment in `.github/workflows/build-release.yml` is accurate: it "pub
 
 ## What is live today
 
-Checked 28 Nov 2026, 3:48:45 PM IST, after the publish of PRs #3 and #4.
+Re-checked 29 Nov 2026, 7:03 PM IST. This file was first added on `main` by PR #5 (`a1f27150`, 28 Nov 2026, 3:53 PM IST). The facts below replace the previous “live today” snapshot, which described the 3:47 PM IST publish of PRs #3 and #4.
 
-The live site is the verified build of `main` at `aceb683d` (PR #3 PQ-3 PM OS copy fixes, and PR #4 Writer OS / Public OS / Suite labelled `(Vision)`).
+The live site is the verified build of `main` at `77f4fe8ea598f049aca0b005811a5739f4f13678` (PR #6, leftover PQ-3 wording on `suite.html`).
+
+`deploy` commit: `14723fe2e6d9f746b1d2798a17badf96f220fab9` (“Deploy: verified build of 77f4fe8e (build-output 9fb7cd4, run 46135620562)”), pushed 28 Nov 2026, 4:03:04 PM IST. Live `Last-Modified` is 28 Nov 2026, 4:03:22 PM IST (`Sat, 28 Nov 2026 10:33:22 GMT`).
 
 | Check | Result |
 |---|---|
-| `https://clarimeld.com/index.html` SHA-256 | `ab64de15fbc44581d1d60e0a1038f3d91430123aef5174507297ffe49f8c91e9` |
-| `https://www.clarimeld.com/index.html` | identical |
-| `deploy` commit `7e392cdb69c60a4829b18c998ebb84764b551aba` `index.html` | identical |
-| run 46134359129 manifest `./index.html` | identical |
-| `pm-os.html` (apex and www) | `59e65291e3abc6f571b2dacb4df3b485628801fad66ec2a3e412aaf7b61cadc3`, matches the same commit and manifest |
-| Live `Last-Modified` | 28 Nov 2026 3:47:18 PM IST (`10:17:18 GMT`) |
-| `7e392cd` pushed to `origin/deploy` | 28 Nov 2026 3:47:14 PM IST — 4 seconds earlier |
-| PR #4 `(Vision)` labels | present on live `pm-os.html`, `writer-os.html`, `public-os.html` and `suite.html` (apex) |
+| `https://clarimeld.com/suite.html` SHA-256 | `ab991c75e07be2be437b8e3541d5d1c7bdc5b88c6370fb8cd9a7984618efa488` |
+| `deploy` `14723fe` `suite.html` | identical |
+| Previous publish `7e392cd` `suite.html` | different (`d70fc4a4976dcb14127461c929c46d0d3d48c436f2253c24bb38caf3127042f5`) |
+| `https://clarimeld.com/index.html` and `https://www.clarimeld.com/index.html` SHA-256 | `ab64de15fbc44581d1d60e0a1038f3d91430123aef5174507297ffe49f8c91e9` (unchanged from the 3:47 PM IST publish; PR #6 did not change `index.html`) |
+| `pm-os.html` (apex) | `59e65291e3abc6f571b2dacb4df3b485628801fad66ec2a3e412aaf7b61cadc3` (also unchanged; PR #6 was `suite.html` only) |
+| PR #4 `(Vision)` labels | still present on the live product pages |
+| PR #7 (`ce3bc09d97cd29a602d6fec2cea0043427f4d1a0`, 29 Nov 2026, 7:00 PM IST) | merged to `main`, **not deployed**. Live `/site.webmanifest` still has the pre-PR #7 description and is served as `content-type: text/plain` |
 
-Rollback point for this live tree: `71c29acee555600150885e12870fc4fbf03f55c1` (the previous live publish, PR #2 brand rollout).
+Rollback point for this live tree: `7e392cdb69c60a4829b18c998ebb84764b551aba` (the previous live publish, PRs #3 and #4).
 
 ## Confirmed publish path
 
@@ -132,7 +133,7 @@ Fill in the placeholders from step 2. The rollback point is the `deploy` tip bef
 git push origin deploy
 ```
 
-This is the step that updates clarimeld.com (4 seconds after `7e392cd`; 36 seconds after `71c29ace`). Do not push without Sensei's go. Do not force-push unless Sensei has approved a recovery that needs it.
+This is the step that updates clarimeld.com (observed delays on 28 Nov: 18 seconds after `14723fe`, 4 seconds after `7e392cd`, 36 seconds after `71c29ace`). Do not push without Sensei's go. Do not force-push unless Sensei has approved a recovery that needs it.
 
 ### 5. Confirm live, then Growth checks the pages
 
@@ -151,7 +152,7 @@ Tell Growth the site is ready to review.
 
 ## Rollback **[Sensei]**
 
-The rollback point for the current live tree is `71c29acee555600150885e12870fc4fbf03f55c1`. Prefer a new `deploy` commit that restores those files (keeping `.htaccess` and `robots.txt`) over a force-push, then push. That push also goes live and needs Sensei's go.
+The rollback point for the current live tree is `7e392cdb69c60a4829b18c998ebb84764b551aba`. Prefer a new `deploy` commit that restores those files (keeping `.htaccess` and `robots.txt`) over a force-push, then push. That push also goes live and needs Sensei's go. PR #7 is on `main` and is not live; rolling back the current `14723fe` tree does not involve PR #7.
 
 ## Do not
 
