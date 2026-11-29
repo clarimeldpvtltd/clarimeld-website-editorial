@@ -12,6 +12,7 @@
     "check:licenses": "node scripts/check-licenses.mjs",
     "test:browser": "node scripts/run-qa.mjs",
     "generate:pages": "node scripts/generate-pages.mjs",
+    "check:generated": "node scripts/check-generated-pages.mjs",
     "check:contact-dist": "node scripts/check-contact-dist.mjs",
     "check:api-lockdown": "node scripts/check-api-lockdown.mjs",
     "check:404": "node scripts/check-404.mjs"

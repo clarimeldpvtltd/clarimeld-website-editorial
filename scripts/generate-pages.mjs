@@ -5,6 +5,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const OUTPUT = process.argv[2] ? resolve(process.argv[2]) : ROOT;
 
 /* ------------------------------------------------------------------ icons */
 const ICON_PATHS = {
@@ -906,6 +907,6 @@ pages['suite.html'] = () =>
   footer();
 
 for (const [file, build] of Object.entries(pages)) {
-  writeFileSync(resolve(ROOT, file), build());
+  writeFileSync(resolve(OUTPUT, file), build());
   console.log('wrote', file);
 }
