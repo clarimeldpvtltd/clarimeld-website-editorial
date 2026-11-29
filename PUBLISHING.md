@@ -159,6 +159,7 @@ The rollback point for the current live tree is `7e392cdb69c60a4829b18c998ebb847
 - Do not treat a merge to `main`, or a green Action run, as a publish. Neither updates the live site.
 - Do not run the Action on a branch other than the intended release SHA. Historical publishes used `workflow_dispatch` on the source branch (`main` for both 28 Nov publishes; earlier, `review/approval-paths-value-story` or `release-candidate`).
 - Do not overwrite `.htaccess` or `robots.txt` from the Vite build. They are Hostinger/Apache server files and are not in the manifest.
+- `api/.htaccess` is different: it comes from `public/api/.htaccess`, ships in the build (`dist/api/.htaccess`, in the manifest) and is copied to `deploy` with the other built files. It denies everything under `/api/` except `contact.php`. Only the root `.htaccess` stays a deploy-branch file.
 - Do not deploy the platform, change DNS, or sign in to a guessed Hostinger account to "fix" a publish.
 
 ## WEB-8 contact form setup (before authorized deployment)
@@ -167,4 +168,4 @@ The form requires PHP 8.0 or later with OpenSSL and outbound SMTP access. The bu
 
 Once separately authorized to deploy, confirm Hostinger supports PHP, outbound SMTP, and passing the environment to PHP, then submit a real form and verify inbox delivery, Reply-To, and visible success. Test missing configuration and errors in an isolated environment and confirm the fallback address appears. PHP uses REMOTE_ADDR for rate limiting; verify the CDN supplies each visitor's real IP to PHP before release, since an edge IP could otherwise share a limit among visitors. No live submission or delivery is established by local tests.
 
-HTTP WEB-8: original Pingora 500 root cause remains unknown; two HTTP hosts returned 301 and led to HTTPS apex 200 in the 19:30 IST probe. Ask Hostinger for edge/upstream logs if it recurs.
+HTTP WEB-8: the earlier Pingora HTTP 500 on `http://` came from the build box's egress proxy, not the live site (QA finding recorded in PR #10 and in the QA re-verify at `0e3ad5f5`). No repository redirect change is needed. In the 19:30 IST probe, both HTTP hosts returned 301 and led to the HTTPS apex (200). Probes for this check must run from outside the build box, because the box's egress proxy can return its own 500.
