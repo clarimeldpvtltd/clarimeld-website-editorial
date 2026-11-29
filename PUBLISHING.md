@@ -21,23 +21,21 @@ The Action comment in `.github/workflows/build-release.yml` is accurate: it "pub
 
 ## What is live today
 
-Re-checked 29 Nov 2026, 7:03 PM IST. This file was first added on `main` by PR #5 (`a1f27150`, 28 Nov 2026, 3:53 PM IST). The facts below replace the previous “live today” snapshot, which described the 3:47 PM IST publish of PRs #3 and #4.
+Re-checked 30 Nov 2026, 02:00 IST. The live files below match `deploy` commit `782387fd37ad5f0ef4e90caafc981e633a169f5b`. Its commit message identifies the build of `main` at `14561dc0753cc499133f9402019f4a4aa79e8514` (build-output `df60714`, run `46306157756`) plus the #17 root `.htaccess` clean-URL rewrites. The build run completed successfully at that source SHA. That source includes #17, #16, #15, #14, #13, #12, #11 and #10. Main has since moved to `5c761105` (#20, CI-only header check), which is not a site change.
 
-The live site is the verified build of `main` at `77f4fe8ea598f049aca0b005811a5739f4f13678` (PR #6, leftover PQ-3 wording on `suite.html`).
+The live root response reports `Last-Modified: Sun, 29 Nov 2026 20:23:28 GMT` (30 Nov, 01:53:28 IST).
 
-`deploy` commit: `14723fe2e6d9f746b1d2798a17badf96f220fab9` (“Deploy: verified build of 77f4fe8e (build-output 9fb7cd4, run 46135620562)”), pushed 28 Nov 2026, 4:03:04 PM IST. Live `Last-Modified` is 28 Nov 2026, 4:03:22 PM IST (`Sat, 28 Nov 2026 10:33:22 GMT`).
+| File | Live SHA-256 | `782387f` SHA-256 |
+|---|---|---|
+| `index.html` | `13bc0a080c1f1d2e3b5e580bd76c997511a6713efa109d1d4537ba3e7fcf09b4` | `13bc0a080c1f1d2e3b5e580bd76c997511a6713efa109d1d4537ba3e7fcf09b4` |
+| `privacy.html` (served at `/privacy`) | `80d2b68e4d755778db19966fb85bbffe8d87631044afbcca4cf7dbcdc9864fe5` | `80d2b68e4d755778db19966fb85bbffe8d87631044afbcca4cf7dbcdc9864fe5` |
+| `terms.html` (served at `/terms`) | `ff7a8405fc9e878bfa7dc69a8404a920ac72ef4c20c4f9d090a889aae7656ff3` | `ff7a8405fc9e878bfa7dc69a8404a920ac72ef4c20c4f9d090a889aae7656ff3` |
+| `whats-next.html` (served at `/whats-next`) | `4f153d53ade29a18817129eb25298e94bf8c73bb1dd510fd8123e3ae9bb57c39` | `4f153d53ade29a18817129eb25298e94bf8c73bb1dd510fd8123e3ae9bb57c39` |
+| `404.html` | `73ab0c41fe232c795cbedb5bc1f993c886e70e47ae5869c280c60000a9f96623` | `73ab0c41fe232c795cbedb5bc1f993c886e70e47ae5869c280c60000a9f96623` |
 
-| Check | Result |
-|---|---|
-| `https://clarimeld.com/suite.html` SHA-256 | `ab991c75e07be2be437b8e3541d5d1c7bdc5b88c6370fb8cd9a7984618efa488` |
-| `deploy` `14723fe` `suite.html` | identical |
-| Previous publish `7e392cd` `suite.html` | different (`d70fc4a4976dcb14127461c929c46d0d3d48c436f2253c24bb38caf3127042f5`) |
-| `https://clarimeld.com/index.html` and `https://www.clarimeld.com/index.html` SHA-256 | `ab64de15fbc44581d1d60e0a1038f3d91430123aef5174507297ffe49f8c91e9` (unchanged from the 3:47 PM IST publish; PR #6 did not change `index.html`) |
-| `pm-os.html` (apex) | `59e65291e3abc6f571b2dacb4df3b485628801fad66ec2a3e412aaf7b61cadc3` (also unchanged; PR #6 was `suite.html` only) |
-| PR #4 `(Vision)` labels | still present on the live product pages |
-| PR #7 (`ce3bc09d97cd29a602d6fec2cea0043427f4d1a0`, 29 Nov 2026, 7:00 PM IST) | merged to `main`, **not deployed**. Live `/site.webmanifest` still has the pre-PR #7 description and is served as `content-type: text/plain` |
+The deploy root `.htaccess` matches `deploy/root.htaccess.proposed` on main byte for byte: one-year HSTS, the #14 security headers with the WEB-SEC1b fix (the junk `ss:` header is gone and `X-Content-Type-Options: nosniff` is sent), `ErrorDocument 404 /404.html`, the www-to-apex 301, and the #17 rewrites. Requests for `/privacy.html`, `/terms.html` and `/whats-next.html` return 301 to the clean URL, which returns 200 with no loop. `/site.webmanifest` returns `Content-Type: application/manifest+json`. Neji's live check passed (`qa-security/live-check-pr17-782387fd-20261130.md`).
 
-Rollback point for this live tree: `7e392cdb69c60a4829b18c998ebb84764b551aba` (the previous live publish, PRs #3 and #4).
+Recent deploy history, oldest first: `d841a89`, `88606cd` (host fixes), `04e2374`, `dd0f5f6`, `ad4dea2`, `ae08fc1`, `7dceaf5`, `782387f`. The rollback point is `7dceaf5ed5cd3ac0c366b6482296ac78b4baa7c9`, the deploy of `426bdbbd` (WEB-SEC1b). Rolling back to it also drops the #17 rewrites, so the clean URLs stop resolving.
 
 ## Confirmed publish path
 
@@ -47,7 +45,8 @@ main (source)
   -> Action runs npm ci, typecheck, vite build, licence check
   -> on completion, Action force-pushes dist/ + ci-logs/ to branch build-output
   -> a person copies the verified dist files onto branch deploy,
-     leaving .htaccess and robots.txt unchanged,
+     leaving robots.txt unchanged and taking the root .htaccess
+     from deploy/root.htaccess.proposed on main,
      after checking each file against ci-logs/dist-sha256.txt
   -> git push of that deploy commit
   -> Hostinger serves the new files at clarimeld.com / www.clarimeld.com
@@ -158,7 +157,7 @@ Tell Growth the site is ready to review.
 
 ## Rollback **[Sensei]**
 
-The rollback point for the current live tree is `7e392cdb69c60a4829b18c998ebb84764b551aba`. Prefer a new `deploy` commit that restores those files (keeping `.htaccess` and `robots.txt`) over a force-push, then push. That push also goes live and needs Sensei's go. PR #7 is on `main` and is not live; rolling back the current `14723fe` tree does not involve PR #7.
+The rollback point for the current live tree is `7dceaf5ed5cd3ac0c366b6482296ac78b4baa7c9` (the deploy of `426bdbbd`, WEB-SEC1b). Prefer a new `deploy` commit that restores that commit's whole tree, including the root `.htaccess`, over a force-push, then push. Keep only `robots.txt` as it is. The root `.htaccess` must roll back too: at `7dceaf5e` it carries the #14 headers with the WEB-SEC1b fix and none of the #17 rewrites, so keeping today's file would leave the #17 rewrites pointing at the restored pages. After rollback the clean URLs `/privacy`, `/terms` and `/whats-next` stop resolving and the `.html` pages serve directly. That push also goes live and needs Sensei's go.
 
 ## Monitoring
 
