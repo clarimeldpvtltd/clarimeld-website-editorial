@@ -7,6 +7,7 @@ $home = getenv('HOME');
 $configPath = $home ? $home . '/clarimeld-config/contact-mail.php' : '';
 $config = is_file($configPath) ? (static function ($path) { try { return require $path; } catch (Throwable $e) { return null; } })($configPath) : null;
 $config = is_array($config) ? $config : null;
+if ($config !== null) $config['password'] = getenv('CLARIMELD_SMTP_APP_PASSWORD');
 [$status, $message] = contact_handle($_SERVER['REQUEST_METHOD'] ?? '', $_SERVER, $_POST, $config,
     static fn($ip) => $home && contact_rate_limit($ip, $home . '/clarimeld-config/contact-rate'),
     static function ($config, $v) {

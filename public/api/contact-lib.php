@@ -9,6 +9,10 @@ function contact_handle(string $method, array $server, array $data, ?array $conf
     if (!is_array($parts) || strtolower($parts['scheme'] ?? '') !== 'https' || strtolower($parts['host'] ?? '') !== 'clarimeld.com' || isset($parts['user']) || isset($parts['pass']) || (isset($parts['port']) && $parts['port'] !== 443)) return contact_response(403, 'Please submit the form from clarimeld.com.');
     if (!empty($data['website'])) return contact_response(400, 'Unable to submit.');
     foreach (['name', 'email', 'company', 'role', 'interest', 'message'] as $field) if (isset($data[$field]) && !is_string($data[$field])) return contact_response(400, 'Please check your details.');
+    $rawEmail = $data['email'] ?? '';
+    $cleanEmail = str_replace(["\r", "\n"], '', $rawEmail);
+    if ($cleanEmail !== $rawEmail) return contact_response(400, 'Please check your name, email and message.');
+    $data['email'] = $cleanEmail;
     $values = [];
     foreach (['name'=>120, 'email'=>254, 'company'=>160, 'role'=>120, 'interest'=>20, 'message'=>5000] as $field=>$limit) {
         $values[$field] = trim($data[$field] ?? '');
@@ -26,8 +30,10 @@ function contact_valid_smtp_config(array $config): bool {
     foreach (['host', 'port', 'encryption', 'username', 'password', 'from', 'to'] as $key) {
         if (empty($config[$key]) || !is_string($config[$key])) return false;
     }
-    return $config['host'] === 'smtp.gmail.com' && $config['port'] === '587' && $config['encryption'] === 'tls'
-        && $config['username'] === 'info@clarimeld.com' && $config['from'] === 'info@clarimeld.com' && $config['to'] === 'info@clarimeld.com';
+    foreach (['username', 'from', 'to'] as $key) {
+        if (preg_match('/[\r\n\x00-\x1f\x7f]/', $config[$key]) || !filter_var($config[$key], FILTER_VALIDATE_EMAIL)) return false;
+    }
+    return $config['host'] === 'smtp.gmail.com' && $config['port'] === '587' && $config['encryption'] === 'tls';
 }
 
 function contact_rate_limit(string $ip, string $directory): bool {
