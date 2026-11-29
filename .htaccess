@@ -17,3 +17,4 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.clarimeld\.com$ [NC]
 RewriteRule ^(.*)$ https://clarimeld.com/$1 [R=301,L]
 </IfModule>
+ErrorDocument 404 /404.html
