@@ -1,0 +1,19 @@
+# Hostinger (LiteSpeed/Apache) — /api/ lockdown (WEB-8 follow-up).
+# Only the form endpoint contact.php is reachable over HTTP. Everything else in
+# /api/ and below (contact-lib.php, vendor/) is denied with 403. contact.php
+# still handles its own methods (POST accepted, GET answered with 405).
+# Directory listing behaviour is left to the server default (already 403).
+<IfModule mod_authz_core.c>
+  Require all denied
+  <Files "contact.php">
+    Require all granted
+  </Files>
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+  <Files "contact.php">
+    Order deny,allow
+    Allow from all
+  </Files>
+</IfModule>

@@ -1,0 +1,4 @@
+typecheck: success
+vite build: success
+licence check: success
+contact check: success

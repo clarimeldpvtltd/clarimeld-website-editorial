@@ -1,0 +1,83 @@
+No syntax errors detected in public/api/contact.php
+No syntax errors detected in public/api/contact-lib.php
+PASS non-POST
+PASS honeypot
+PASS header injection
+PASS bad email
+PASS missing config
+PASS SMTP failure
+PASS origin
+PASS valid submission
+PASS interest: PM OS reaches send as PM OS
+PASS interest: Pilot reaches send as 
+PASS interest: Partnership reaches send as Partnership
+PASS interest: Other reaches send as Other
+PASS interest:  reaches send as 
+PASS consent required
+PASS invalid consent rejected
+PASS invalid consent rejected
+PASS invalid consent rejected
+PASS role ignored
+PASS unknown interest rejected before send
+PASS validated Reply-To passed to transport
+PASS Reply-To injection refused before transport
+PASS trailing CRLF refused before transport
+PASS SMTP address defaults
+PASS SMTP address environment overrides
+PASS SMTP default configuration accepted
+PASS unexpected username rejected
+PASS invalid username rejected
+PASS unexpected from rejected
+PASS invalid from rejected
+PASS unexpected to rejected
+PASS invalid to rejected
+PASS empty SMTP password rejected
+PASS password: environment variable wins
+PASS password: environment variable only
+PASS password: config fallback when env unset
+PASS password: config fallback when env empty
+PASS password: config wins over whitespace-only env
+PASS password: config wins over newline-only env
+PASS password: env value trimmed
+PASS password: config value trimmed
+PASS password: neither source gives empty
+PASS password: whitespace-only config is unset
+PASS password: non-string config value ignored
+PASS password: raw config key removed after resolving
+PASS example config has an empty password placeholder
+PASS handler: config only (status, source, no leak)
+PASS handler: config only send exception does not leak
+PASS handler: env only (status, source, no leak)
+PASS handler: env only send exception does not leak
+PASS handler: env and config (env wins) (status, source, no leak)
+PASS handler: env and config (env wins) send exception does not leak
+PASS handler: whitespace env, config (status, source, no leak)
+PASS handler: whitespace env, config send exception does not leak
+PASS handler: newline env, config (status, source, no leak)
+PASS handler: newline env, config send exception does not leak
+PASS handler: whitespace config only (status, source, no leak)
+PASS handler: neither (status, source, no leak)
+PASS purge: removes limiter file older than 24 h
+PASS purge: keeps limiter file younger than 24 h
+PASS purge: ignores files not named like limiter files
+PASS purge: never follows or removes symlinks
+PASS purge: marker mtime records the run
+PASS purge: runs at most once per day
+PASS purge: runs again after a day
+PASS purge: missing or empty directory fails quietly
+PASS purge: refuses a symlinked directory
+PASS home: posix fallback when HOME is empty
+PASS home: HOME used when set
+PASS rate allows
+PASS rate allows
+PASS rate allows
+PASS rate allows
+PASS rate allows
+PASS rate rejects sixth
+PASS rate returns 429
+
+> clarimeld-website-preview@0.1.0 check:contact-dist
+> node scripts/check-contact-dist.mjs
+
+Built contact markup, CSP, endpoint files and /api/ lockdown verified.
+Bounded secret-pattern scan passed.

@@ -1,0 +1,126 @@
+<?php
+declare(strict_types=1);
+
+function contact_response(int $status, string $message): array { return [$status, $message]; }
+function contact_handle(string $method, array $server, array $data, #[\SensitiveParameter] ?array $config, callable $rateLimit, callable $send): array {
+    if ($method !== 'POST') return contact_response(405, 'Please use the contact form.');
+    $origin = $server['HTTP_ORIGIN'] ?? ($server['HTTP_REFERER'] ?? '');
+    $parts = parse_url($origin);
+    if (!is_array($parts) || strtolower($parts['scheme'] ?? '') !== 'https' || strtolower($parts['host'] ?? '') !== 'clarimeld.com' || isset($parts['user']) || isset($parts['pass']) || (isset($parts['port']) && $parts['port'] !== 443)) return contact_response(403, 'Please submit the form from clarimeld.com.');
+    if (!empty($data['website'])) return contact_response(400, 'Unable to submit.');
+    if (($data['consent'] ?? null) !== 'yes') return contact_response(400, 'Please tick the box so we can reply to you.');
+    foreach (['name', 'email', 'company', 'interest', 'message'] as $field) if (isset($data[$field]) && !is_string($data[$field])) return contact_response(400, 'Please check your details.');
+    $rawEmail = $data['email'] ?? '';
+    $cleanEmail = str_replace(["\r", "\n"], '', $rawEmail);
+    if ($cleanEmail !== $rawEmail) return contact_response(400, 'Please check your name, email and message.');
+    $data['email'] = $cleanEmail;
+    $values = [];
+    foreach (['name'=>120, 'email'=>254, 'company'=>160, 'interest'=>20, 'message'=>5000] as $field=>$limit) {
+        $values[$field] = trim($data[$field] ?? '');
+        if (strlen($values[$field]) > $limit) return contact_response(400, 'Please shorten your details and try again.');
+    }
+    // Legacy: 'Pilot' was removed from the form (Sensei's no-outreach hold); old cached pages may still send it, so it's accepted as a blank interest. Remove after 30 Dec 2026 (cleanup card).
+    if ($values['interest'] === 'Pilot') $values['interest'] = '';
+    if ($values['name'] === '' || $values['message'] === '' || !filter_var($values['email'], FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n\x00-\x1f\x7f]/', $values['email']) || preg_match('/[\r\n\x00-\x1f\x7f]/', $values['name']) || !in_array($values['interest'], ['', 'PM OS', 'Partnership', 'Other'], true)) return contact_response(400, 'Please check your name, email and message.');
+    if (!$config || empty($config['password'])) return contact_response(503, 'The form is unavailable. Please email info@clarimeld.com directly.');
+    if (!$rateLimit($server['REMOTE_ADDR'] ?? '')) return contact_response(429, 'Too many requests. Please try again later or email info@clarimeld.com.');
+    try { if (!$send($config, $values)) throw new RuntimeException(); }
+    catch (Throwable $e) { return contact_response(503, 'The form could not send. Please email info@clarimeld.com directly.'); }
+    return contact_response(200, 'Thank you. Your message has been sent.');
+}
+
+/**
+ * SMTP app password: the CLARIMELD_SMTP_APP_PASSWORD environment variable first; only when that is
+ * unset, empty or whitespace-only, the 'smtp_app_password' key of the out-of-webroot config file.
+ * The chosen value is trimmed. Returns '' when neither is usable (the caller then answers 503).
+ * The value is never logged or echoed.
+ */
+function contact_resolve_password(#[\SensitiveParameter] array $config, #[\SensitiveParameter] $envValue): string {
+    foreach ([$envValue, $config['smtp_app_password'] ?? null] as $value) {
+        if (is_string($value) && trim($value) !== '') return trim($value);
+    }
+    return '';
+}
+
+/** Sets $config['password'] from the resolver and drops the raw file key before the config is used. */
+function contact_apply_password(#[\SensitiveParameter] array $config, #[\SensitiveParameter] $envValue): array {
+    $config['password'] = contact_resolve_password($config, $envValue);
+    unset($config['smtp_app_password']);
+    return $config;
+}
+
+/** Home directory: HOME, or the effective user's home from posix when HOME is empty. */
+function contact_home(): string {
+    $home = getenv('HOME');
+    if (is_string($home) && $home !== '') return $home;
+    if (function_exists('posix_getpwuid') && function_exists('posix_geteuid')) {
+        $entry = posix_getpwuid(posix_geteuid());
+        if (is_array($entry) && is_string($entry['dir'] ?? null) && $entry['dir'] !== '') return $entry['dir'];
+    }
+    return '';
+}
+
+/** Response body for the handler message (JSON or a minimal HTML page). */
+function contact_render_body(string $message, bool $json): string {
+    if ($json) return (string) json_encode(['message' => $message]);
+    return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contact Clarimeld</title><main><h1>Contact Clarimeld</h1><p>' . htmlspecialchars($message, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</p><p><a href="/#contact">Back to contact</a></p></main></html>';
+}
+
+/**
+ * Deletes the rate limiter's hashed-IP files older than $maxAge seconds, at most once per $interval
+ * (tracked by the mtime of a marker file in the same folder). Only regular files named like the
+ * limiter's own files (64 hex chars + .json) directly in $directory are touched; symlinks are never
+ * followed or removed. Fails quietly and returns the number of files removed.
+ */
+function contact_rate_purge(string $directory, int $now, int $maxAge = 86400, int $interval = 86400): int {
+    try {
+        if ($directory === '' || is_link($directory) || !is_dir($directory) || !is_writable($directory)) return 0;
+        $marker = $directory . '/.purge-marker';
+        if (is_link($marker)) return 0;
+        clearstatcache(true, $marker);
+        $last = @filemtime($marker);
+        if ($last !== false && $last > $now - $interval) return 0;
+        if (!@touch($marker, $now)) return 0;
+        $entries = @scandir($directory);
+        if (!is_array($entries)) return 0;
+        $removed = 0;
+        foreach ($entries as $name) {
+            if (!preg_match('/^[0-9a-f]{64}\.json$/D', $name)) continue;
+            $path = $directory . '/' . $name;
+            if (is_link($path) || !is_file($path)) continue;
+            $mtime = @filemtime($path);
+            if ($mtime !== false && $mtime < $now - $maxAge && @unlink($path)) $removed++;
+        }
+        return $removed;
+    } catch (Throwable $e) {
+        return 0;
+    }
+}
+
+function contact_valid_smtp_config(#[\SensitiveParameter] array $config): bool {
+    foreach (['host', 'port', 'encryption', 'username', 'password', 'from', 'to'] as $key) {
+        if (empty($config[$key]) || !is_string($config[$key])) return false;
+    }
+    foreach (['username', 'from', 'to'] as $key) {
+        if (preg_match('/[\r\n\x00-\x1f\x7f]/', $config[$key]) || !filter_var($config[$key], FILTER_VALIDATE_EMAIL)) return false;
+    }
+    return $config['host'] === 'smtp.gmail.com' && $config['port'] === '587' && $config['encryption'] === 'tls'
+        && $config['username'] === 'info@clarimeld.com' && $config['from'] === 'info@clarimeld.com' && $config['to'] === 'info@clarimeld.com';
+}
+
+function contact_rate_limit(string $ip, string $directory): bool {
+    if (!filter_var($ip, FILTER_VALIDATE_IP) || !is_dir($directory) || !is_writable($directory)) return false;
+    $file = @fopen($directory . '/' . hash('sha256', $ip) . '.json', 'c+');
+    if (!$file) return false;
+    if (!flock($file, LOCK_EX)) { fclose($file); return false; }
+    $raw = stream_get_contents($file);
+    $times = json_decode($raw ?: '[]', true);
+    if (!is_array($times)) { flock($file, LOCK_UN); fclose($file); return false; }
+    $now = time();
+    $times = array_values(array_filter($times, static fn($t) => is_int($t) && $t > $now - 3600 && $t <= $now));
+    $allowed = count($times) < 5;
+    if ($allowed) $times[] = $now;
+    rewind($file); $ok = ftruncate($file, 0) && fwrite($file, json_encode($times)) !== false && fflush($file);
+    flock($file, LOCK_UN); fclose($file);
+    return $allowed && $ok;
+}

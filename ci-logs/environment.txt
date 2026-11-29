@@ -1,0 +1,7 @@
+source branch: main
+workflow commit: 14561dc0753cc499133f9402019f4a4aa79e8514
+runner: Linux runnervm3lb7s 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux
+node: v22.23.5  npm: 10.9.9
+source project commit: fd2a8e41a2c1296fba3ac634ebc55f5c1b974a41 (publish/contact-link-replacement)
+included: pages, src, public (without connectors README), vite/ts config, package files, scripts/check-licenses.mjs
+excluded: docs, QA and generator scripts, private notes

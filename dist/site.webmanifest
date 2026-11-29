@@ -1,0 +1,20 @@
+{
+  "name": "Clarimeld",
+  "short_name": "Clarimeld",
+  "description": "Starting with PM OS, a workspace for product teams. Writer OS, Public OS and Suite are vision.",
+  "icons": [
+    {
+      "src": "/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#f8f7fc",
+  "background_color": "#f8f7fc",
+  "display": "standalone"
+}
