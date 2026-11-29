@@ -28,6 +28,10 @@ for (const p of pages) {
 }
 ok('Internal links, anchors and images resolve on all 5 pages', broken.length === 0, broken.join('; '));
 
+// Privacy page and contact link work without scripting.
+await page.goto(B + '/privacy.html#grievance-officer', { waitUntil: 'networkidle' });
+ok('Privacy: grievance officer details are visible', await page.locator('#grievance-officer').isVisible() && (await page.locator('main').innerText()).includes('Grievance Officer: Kumar Bhavana, Director, Clarimeld Private Limited. Contact: info@clarimeld.com.'));
+
 // Direct loads + Back/Forward
 await page.goto(B + '/writer-os.html'); ok('Direct load of /writer-os.html', (await page.title()).includes('Writer OS'));
 await page.click('.primary-nav >> text=Suite'); await page.waitForURL('**/suite.html');

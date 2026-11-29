@@ -6,8 +6,12 @@ for (const page of ['index.html', 'pm-os.html', 'writer-os.html', 'public-os.htm
   const html = readFileSync(`dist/${page}`, 'utf8');
   assert.match(html, /<form[^>]*class="contact-form"[^>]*action="\/api\/contact.php"[^>]*method="post"/);
   assert.match(html, /info@clarimeld\.com/);
+  assert.match(html, /href="\/privacy\.html#grievance-officer"/);
   assert.match(html, /form-action 'self'/);
 }
+const privacy = readFileSync('dist/privacy.html', 'utf8');
+assert.match(privacy, /id="grievance-officer"/);
+assert.ok(privacy.includes('Grievance Officer: Kumar Bhavana, Director, Clarimeld Private Limited. Contact: info@clarimeld.com.'));
 for (const file of ['contact.php', 'contact-lib.php', 'vendor/phpmailer/src/SMTP.php', 'vendor/phpmailer/LICENSE']) assert.ok(existsSync(`dist/api/${file}`), file);
 console.log('Built contact markup, CSP and endpoint files verified.');
 
