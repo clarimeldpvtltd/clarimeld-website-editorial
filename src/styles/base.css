@@ -96,6 +96,7 @@ main:focus { outline: none; }
 .primary-nav a:hover { color: var(--text); background: rgba(149, 96, 167, 0.08); }
 .primary-nav a[aria-current='page'] { color: var(--text); background: rgba(149, 96, 167, 0.12); }
 .header-actions { display: flex; align-items: center; gap: 10px; }
+.header-actions .btn { min-height: 44px; }
 .menu-toggle { display: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--white); cursor: pointer; align-items: center; justify-content: center; }
 .mobile-drawer { display: none; }
 

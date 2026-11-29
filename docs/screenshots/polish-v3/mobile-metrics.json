@@ -1,0 +1,93 @@
+{
+  "browser": "Chrome/158.0.8127.88",
+  "emulation": {
+    "width": 390,
+    "height": 844,
+    "dpr": 2,
+    "touch": 1,
+    "reducedMotion": true,
+    "scrollWidth": 390
+  },
+  "nav": [
+    {
+      "label": "Contact us",
+      "width": 109.0625,
+      "height": 44
+    },
+    {
+      "label": "Menu",
+      "width": 44,
+      "height": 44
+    },
+    {
+      "label": "Home",
+      "width": 350,
+      "height": 56.1875
+    },
+    {
+      "label": "PM OS",
+      "width": 350,
+      "height": 56.1875
+    },
+    {
+      "label": "What's next (Vision)",
+      "width": 350,
+      "height": 56.1875
+    },
+    {
+      "label": "About",
+      "width": 350,
+      "height": 56.1875
+    },
+    {
+      "label": "Contact",
+      "width": 350,
+      "height": 55.1875
+    }
+  ],
+  "form": [
+    {
+      "name": "name",
+      "width": 304,
+      "height": 49.1875
+    },
+    {
+      "name": "email",
+      "width": 304,
+      "height": 49.1875
+    },
+    {
+      "name": "company",
+      "width": 304,
+      "height": 49.1875
+    },
+    {
+      "name": "interest",
+      "width": 304,
+      "height": 44
+    },
+    {
+      "name": "message",
+      "width": 304,
+      "height": 130
+    },
+    {
+      "name": "consent",
+      "width": 44,
+      "height": 44
+    },
+    {
+      "name": "Send message",
+      "width": 304,
+      "height": 48
+    }
+  ],
+  "error": "Please tick the box so we can reply to you.",
+  "pageWidths": {
+    "/pm-os.html": 390,
+    "/whats-next.html": 390,
+    "/404.html": 390,
+    "/privacy.html": 390,
+    "/terms.html": 390
+  }
+}

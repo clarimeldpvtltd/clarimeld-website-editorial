@@ -31,6 +31,7 @@ export default defineConfig(({ command }) => {
           main: resolve(__dirname, 'index.html'),
           whatsNext: resolve(__dirname, 'whats-next.html'),
           privacy: resolve(__dirname, 'privacy.html'),
+          terms: resolve(__dirname, 'terms.html'),
           pmOs: resolve(__dirname, 'pm-os.html'),
           writerOs: resolve(__dirname, 'writer-os.html'),
           publicOs: resolve(__dirname, 'public-os.html'),

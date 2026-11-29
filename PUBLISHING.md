@@ -6,7 +6,7 @@ The site is static HTML/CSS/JS only. Nothing here deploys the Clarimeld platform
 
 ### Clean routes at an authorized deployment
 
-Review and apply the proposed root rewrite rules from `deploy/root.htaccess.proposed` to the deploy-only root `.htaccess`, preserving the existing headers, API lockdown and ErrorDocument. Run `npm run check:routes` before handoff and verify redirects and 404 on the deployed host. `/terms` remains a branded 404 until an approved `terms.html` is published.
+Review and apply the proposed root rewrite rules from `deploy/root.htaccess.proposed` to the deploy-only root `.htaccess`, preserving the existing headers, API lockdown and ErrorDocument. Run `npm run check:routes` before handoff and verify redirects and 404 on the deployed host. `/terms` internally serves the built `terms.html`; verify both clean and .html routes after an authorized deployment.
 
 ## Repository and branches
 

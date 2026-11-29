@@ -110,7 +110,7 @@ const footer = () => `    <footer class="site-footer">
           </div>
           <nav class="footer-nav" aria-label="Footer"><a href="/pm-os.html">PM OS</a><a href="/whats-next">What's next (Vision)</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
         </div><div class="footer-base">
-          <p>Clarimeld Private Limited · CIN U58201KA2026PTC224510 · Registered office: 22, 1st floor, First cross, Shamanna Garden road, Konanakunte, Bengaluru, Karnataka 560062, India · <a href="mailto:info@clarimeld.com">info@clarimeld.com</a> · <a href="/privacy">Privacy</a></p>
+          <p>Clarimeld Private Limited · CIN U58201KA2026PTC224510 · Registered office: 22, 1st floor, First cross, Shamanna Garden road, Konanakunte, Bengaluru, Karnataka 560062, India · <a href="mailto:info@clarimeld.com">info@clarimeld.com</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
           <p>© 2026 Clarimeld Private Limited. Clarimeld™ is a trademark of Clarimeld Private Limited.</p>
           <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false"><span data-motion-label>Pause motion</span></button>
         </div>
@@ -834,7 +834,8 @@ pages['suite.html'] = () =>
 ` +
   footer();
 
-pages['privacy.html'] = () => readFileSync(resolve(ROOT, 'scripts/privacy-template.html'), 'utf8');
+pages['terms.html'] = () => head({ title: 'Website Terms of Use | Clarimeld', description: 'Terms of use for the Clarimeld website.', path: '/terms' }) + header('terms') + readFileSync(resolve(ROOT, 'scripts/terms-body.html'), 'utf8') + footer();
+pages['privacy.html'] = () => readFileSync(resolve(ROOT, 'scripts/privacy-template.html'), 'utf8').replace('<!-- SHARED_HEADER -->', header('privacy').trimEnd()).replace('<!-- SHARED_FOOTER -->', footer());
 pages['public/404.html'] = () => readFileSync(resolve(ROOT, 'scripts/404-template.html'), 'utf8');
 for (const [file, build] of Object.entries(pages)) {
   mkdirSync(dirname(resolve(OUTPUT, file)), { recursive: true });
@@ -843,6 +844,6 @@ for (const [file, build] of Object.entries(pages)) {
   const output = build();
   // Match the checkout's line endings while keeping Git's committed content unchanged.
   const crlf = existing.includes('\r\n') && !existing.replaceAll('\r\n', '').includes('\n');
-  writeFileSync(resolve(OUTPUT, file), crlf ? output.replaceAll('\n', '\r\n') : output);
+  writeFileSync(resolve(OUTPUT, file), file !== 'privacy.html' && crlf ? output.replaceAll('\n', '\r\n') : output);
   console.log('wrote', file);
 }

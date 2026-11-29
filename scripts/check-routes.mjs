@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { resolve, relative, sep } from 'node:path';
 import assert from 'node:assert/strict';
 function check(s) {
   assert.match(s, /RewriteCond %\{HTTP_HOST\} \^www\\\.clarimeld\\\.com\$ \[NC\]\s+RewriteRule \^\(\.\*\)\$ https:\/\/clarimeld\.com\/\$1 \[R=301,L\]/);
@@ -13,3 +14,24 @@ const config = readFileSync('deploy/root.htaccess.proposed', 'utf8').replace(/\r
 check(config);
 for (const bad of [config.replace('RewriteCond %{THE_REQUEST}', '# missing'), config.replace('RewriteRule ^terms$ /terms.html [END]', ''), config.replace('ErrorDocument 404 /404.html', ''), config + '\nRewriteRule ^api/ - [L]', config.replace('https://clarimeld.com/$1', 'https://example.com/$1')]) assert.throws(() => check(bad));
 console.log('Route checks and negative fixtures passed');
+
+// Check every built HTML href, including same-origin canonical links and static assets.
+const dist = resolve('dist');
+function checkLinks(html, page, fileExists = existsSync) {
+  for (const match of html.matchAll(/\bhref\s*=\s*["']([^"']+)["']/gi)) {
+    const url = new URL(match[1], `https://clarimeld.com/${page}`);
+    if (url.origin !== 'https://clarimeld.com') continue;
+    const clean = { '/privacy': '/privacy.html', '/terms': '/terms.html', '/whats-next': '/whats-next.html' };
+    const path = clean[url.pathname] ?? (url.pathname === '/' ? '/index.html' : url.pathname);
+    const file = resolve(dist, `.${decodeURIComponent(path)}`);
+    const rel = relative(dist, file);
+    assert.ok(rel && !rel.startsWith(`..${sep}`) && rel !== '..' && fileExists(file), `${page}: unresolved href ${match[1]}`);
+  }
+}
+function htmlFiles(dir) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? htmlFiles(resolve(dir, entry.name)) : entry.name.endsWith('.html') ? [resolve(dir, entry.name)] : []);
+}
+for (const file of htmlFiles(dist)) checkLinks(readFileSync(file, 'utf8'), relative(dist, file).replaceAll('\\', '/'));
+assert.throws(() => checkLinks('<a href="/missing-page">missing</a>', 'index.html', () => false));
+assert.throws(() => checkLinks('<a href="/terms">terms</a>', 'index.html', () => false));
+console.log('Built internal hrefs resolve, including /terms → terms.html; negative fixtures passed');
