@@ -245,7 +245,7 @@ const JOURNEY = [
   },
   {
     key: 'signals', product: 'pm', tag: 'PM OS', title: 'Signals come together',
-    text: 'A product manager groups feedback, support tickets and customer notes, then judges what matters. Tools can help organise. A person decides.',
+    text: 'A product manager groups feedback, support tickets and customer notes, then judges what matters. A person decides.',
     alone: 'PM OS works from your own notes and tickets too. It does not need Public OS.',
     link: 'Optional link: Public OS → PM OS',
     app: appFrame('Northstar Ledger · Signals', 'Illustration of PM OS: feedback, support tickets and customer notes grouped under one theme for a product manager to review.', `
@@ -274,12 +274,12 @@ const JOURNEY = [
   },
   {
     key: 'delivery', product: 'pm', tag: 'PM OS', title: 'Delivery coordinated',
-    text: 'Teams track dependencies so people can coordinate. Clarimeld does not build or deploy anything.',
+    text: 'Teams coordinate the work toward a release. Clarimeld does not build or deploy anything.',
     link: 'Inside PM OS',
-    app: appFrame('Northstar Ledger · Delivery', 'Illustration of PM OS: a list of dependencies tracked by people.', `
+    app: appFrame('Northstar Ledger · Delivery', 'Illustration of PM OS: work toward a release coordinated by people.', `
               <div class="item"><div class="item-row"><span class="item-title">Accountant access</span><span class="tag">Ready</span></div></div>
               <div class="item"><div class="item-row"><span class="item-title">Export format</span><span class="tag tag--pm">In progress</span></div></div>
-              <div class="item-row"><span class="lock-row">${icon('flag', 14)} Dependency</span><span class="tag tag--amber">Team coordinates</span></div>`),
+              <div class="item-row"><span class="lock-row">${icon('flag', 14)} Release</span><span class="tag tag--amber">Team coordinates</span></div>`),
   },
   {
     key: 'brief', product: 'writer', tag: 'Writer OS', title: 'Brief and sources',
@@ -455,12 +455,12 @@ ${SUITE_LINKS.map(([from, to, name, key, step]) => `                <li><a class
           </div>
           <div class="journey reveal" data-journey data-delay="1">
             <div class="j-steps" role="tablist" aria-label="Steps in the example">
-${JOURNEY.map((s, i) => `              <button type="button" class="j-step" role="tab" id="${id}-tab-${i}" aria-controls="${id}-panel-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-product="${s.product}"><span class="j-num">${i + 1}</span><span class="j-label"><strong>${s.title}</strong><small>${s.tag}</small></span></button>`).join('\n')}
+${JOURNEY.map((s, i) => `              <button type="button" class="j-step" role="tab" id="${id}-tab-${i}" aria-controls="${id}-panel-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-product="${s.product}"><span class="j-num">${i + 1}</span><span class="j-label"><strong>${s.title}${i === 4 || i === 10 ? ' · Planned' : ''}</strong><small>${s.tag}</small></span></button>`).join('\n')}
             </div>
             <div class="j-stage" data-product="${JOURNEY[0].product}" data-journey-stage>
 ${JOURNEY.map((s, i) => `              <div class="j-panel" role="tabpanel" id="${id}-panel-${i}" aria-labelledby="${id}-tab-${i}" data-product="${s.product}"${i === 0 ? '' : ' data-initially-hidden'} tabindex="0">
                 <div class="j-progress" aria-hidden="true"><i class="p${i + 1}"></i></div>
-                <div class="j-panel-head"><h3>${i + 1}. ${s.title}</h3><p>${s.text}</p></div>
+                <div class="j-panel-head"><h3>${i + 1}. ${s.title}${i === 4 || i === 10 ? ' · Planned' : ''}</h3><p>${s.text}</p></div>
                 ${typeof s.app === 'function' ? s.app(id) : s.app}
                 <div class="j-meta">
                   <p class="j-handoff">${s.link}</p>
@@ -594,6 +594,13 @@ pages['index.html'] = () =>
 <section id="about" class="section"><div class="container"><h2 class="h2">About Clarimeld</h2><p>Clarimeld Private Limited is a Bengaluru company, incorporated in India on 20 July 2026 (CIN U58201KA2026PTC224510). We build software for product teams, starting with PM OS. Write to us at info@clarimeld.com.</p></div></section>
 <section class="section"><div class="container"><span class="kicker">Vision</span><h3 class="h3">What's next</h3><p>PM OS is the first step. Writer OS, Public OS and Suite are vision.</p><a href="/whats-next.html">See what's next (Vision)</a></div></section></main>
 ` + footer();
+
+pages['whats-next.html'] = () => head({ title: "What's next (Vision) | Clarimeld", description: 'Writer OS, Public OS, Suite and Connector are our vision. PM OS is the first step.', path: '/whats-next' }) + header('whats-next') + `
+<main id="main-content" tabindex="-1"><section class="section"><div class="container"><span class="kicker">Vision</span><h1 class="display">What's next.</h1><p class="lead">PM OS is the first step. Writer OS, Public OS and Suite are vision. PM OS is meant to work on its own. Nothing on this page is available today.</p><a class="btn btn-gradient" href="/#contact">Contact us</a></div></section>
+<section class="section"><div class="container features"><article class="feature"><div class="feature-copy"><span class="kicker">Vision</span><h2>Writer OS (Vision)</h2><p>Draft with your sources beside you. No PRD required.</p><p>Briefs · Sources · Checks · Formats</p><a href="/writer-os.html">Explore Writer OS (Vision)</a></div><div class="feature-stage">${writerApp()}<span class="caption-illustrative">${FICTION}</span></div></article>
+<article class="feature"><div class="feature-copy"><span class="kicker">Vision</span><h2>Public OS (Vision)</h2><p>Hear customers. Share what is next. Choose who gets each update.</p><p>Ideas · Roadmap · Changelog · Sends</p><a href="/public-os.html">Explore Public OS (Vision)</a></div><div class="feature-stage">${publicApp()}<span class="caption-illustrative">${FICTION}</span></div></article>
+<article><span class="kicker">Vision</span><h2>Suite (Vision)</h2><p>Every stage, starting with PM OS. Links between products are optional, with a person at every handoff.</p><a href="/suite.html">How Suite works (Vision)</a></article></div></section>
+` + journeySection({heading: 'Follow one example', lead: 'A fictional feature request, from a customer idea to a customer update. Pick a step, or open the optional branches.', id: 'journey'}) + connectorSection() + `<section class="section"><div class="container"><h3>Start with PM OS.</h3><a href="/pm-os.html">See how PM OS works</a></div></section></main>` + footer();
 
 /* ---------- Product page template ---------- */
 const productPage = (cfg) =>

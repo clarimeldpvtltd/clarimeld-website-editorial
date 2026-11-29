@@ -29,6 +29,7 @@ export default defineConfig(({ command }) => {
       rollupOptions: {
         input: {
           main: resolve(__dirname, 'index.html'),
+          whatsNext: resolve(__dirname, 'whats-next.html'),
           privacy: resolve(__dirname, 'privacy.html'),
           pmOs: resolve(__dirname, 'pm-os.html'),
           writerOs: resolve(__dirname, 'writer-os.html'),
