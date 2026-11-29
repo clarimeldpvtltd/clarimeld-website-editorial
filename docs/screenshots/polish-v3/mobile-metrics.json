@@ -502,5 +502,80 @@
       "scrollWidth": 350,
       "allFit": true
     }
-  }
+  },
+  "privacyTables": [
+    {
+      "scrollLeft": 0,
+      "cells": [
+        {
+          "left": 44,
+          "right": 346,
+          "width": 302,
+          "height": 75.375,
+          "display": "block"
+        },
+        {
+          "left": 44,
+          "right": 346,
+          "width": 302,
+          "height": 75.375,
+          "display": "block"
+        },
+        {
+          "left": 44,
+          "right": 346,
+          "width": 302,
+          "height": 75.375,
+          "display": "block"
+        },
+        {
+          "left": 44,
+          "right": 346,
+          "width": 302,
+          "height": 102.5625,
+          "display": "block"
+        },
+        {
+          "left": 44,
+          "right": 346,
+          "width": 302,
+          "height": 102.5625,
+          "display": "block"
+        }
+      ]
+    },
+    {
+      "scrollLeft": 0,
+      "cells": [
+        {
+          "left": 44,
+          "right": 346,
+          "width": 302,
+          "height": 102.5625,
+          "display": "block"
+        },
+        {
+          "left": 44,
+          "right": 346,
+          "width": 302,
+          "height": 156.9375,
+          "display": "block"
+        }
+      ]
+    }
+  ],
+  "privacyDesktop": [
+    {
+      "table": "table",
+      "row": "table-row",
+      "cell": "table-cell",
+      "header": "static"
+    },
+    {
+      "table": "table",
+      "row": "table-row",
+      "cell": "table-cell",
+      "header": "static"
+    }
+  ]
 }

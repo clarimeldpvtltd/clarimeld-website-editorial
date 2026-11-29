@@ -25,7 +25,7 @@ try {
   const target = await call('Target.createTarget', { url: 'about:blank' });
   const { sessionId } = await call('Target.attachToTarget', { targetId: target.targetId, flatten: true });
   const page = (method, params) => call(method, params, sessionId);
-  await page('Page.enable'); await page('Runtime.enable');
+  await page('Page.enable'); await page('Runtime.enable'); await page('Accessibility.enable');
   await page('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
   await page('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
   await page('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
@@ -63,11 +63,24 @@ try {
   result.pageWidths = {};
   result.footers = {};
   result.journey = {};
+  result.privacyTables = [];
   for (const [url, name] of [['/','home-390.png'], ['/pm-os.html','pm-os-390.png'], ['/writer-os.html','writer-os-390.png'], ['/public-os.html','public-os-390.png'], ['/whats-next.html','whats-next-390.png'], ['/suite.html','suite-390.png'], ['/404.html','404-390.png'], ['/privacy.html','privacy-390.png'], ['/terms.html','terms-390.png']]) {
     await navigate(url);
     result.pageWidths[url] = await evaluate('document.documentElement.scrollWidth');
     assert.equal(result.pageWidths[url], 390, `${url} overflows horizontally`);
     await capture(name);
+    if (url === '/privacy.html') {
+      result.privacyTables = await evaluate(`Array.from(document.querySelectorAll('.privacy-table-wrap')).map(w => ({scrollLeft: w.scrollLeft, cells: Array.from(w.querySelectorAll('tbody tr td:nth-child(2)')).map(e => { const r = e.getBoundingClientRect(); return {left:r.left,right:r.right,width:r.width,height:r.height,display:getComputedStyle(e).display}; })}))`);
+      assert.deepEqual(result.privacyTables.map(t => t.cells.length), [5, 2], 'privacy second-column cells missing');
+      assert.ok(result.privacyTables.every(t => t.scrollLeft === 0 && t.cells.every(c => c.left >= 0 && c.right <= 390 && c.width > 0 && c.height > 0 && c.display !== 'none')), JSON.stringify(result.privacyTables));
+      const ax = await page('Accessibility.getFullAXTree');
+      const count = role => ax.nodes.filter(n => !n.ignored && n.role?.value === role).length;
+      assert.ok(count('table') >= 2 && count('row') >= 9 && count('columnheader') >= 6 && count('cell') >= 21, 'privacy table accessibility roles missing');
+      for (const [selector, shot] of [['#privacy-collection','privacy-collection-390.png'], ['#privacy-processors','privacy-processors-390.png']]) {
+        await evaluate(`document.querySelector(${JSON.stringify(selector)}).scrollIntoView({block:'start'})`);
+        await capture(shot);
+      }
+    }
     result.footers[url] = await evaluate(`Array.from(document.querySelectorAll('footer a, footer button')).map(e => ({label: e.textContent.trim(), width: e.getBoundingClientRect().width, height: e.getBoundingClientRect().height}))`);
     assert.ok(result.footers[url].length >= (url === '/404.html' ? 3 : 9), `${url}: footer controls missing`);
     assert.ok(result.footers[url].every(x => x.width >= 44 && x.height >= 44), `${url}: ${JSON.stringify(result.footers[url])}`);
@@ -79,6 +92,12 @@ try {
     }
     if (url === '/' || url === '/404.html') { await evaluate("document.querySelector('footer').scrollIntoView({block:'end'})"); await capture(url === '/' ? 'footer-390.png' : '404-footer-390.png'); }
   }
+  await page('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
+  await page('Emulation.setTouchEmulationEnabled', { enabled: false });
+  await navigate('/privacy.html');
+  result.privacyDesktop = await evaluate(`Array.from(document.querySelectorAll('.privacy-table-wrap table')).map(t => ({table:getComputedStyle(t).display,row:getComputedStyle(t.querySelector('tbody tr')).display,cell:getComputedStyle(t.querySelector('tbody td')).display,header:getComputedStyle(t.querySelector('thead')).position}))`);
+  assert.equal(result.privacyDesktop.length, 2);
+  assert.ok(result.privacyDesktop.every(t => t.table === 'table' && t.row === 'table-row' && t.cell === 'table-cell' && t.header !== 'absolute'), 'desktop privacy tables are not in table layout');
   writeFileSync(resolve(shots, 'mobile-metrics.json'), JSON.stringify({ browser: version.Browser, ...result }, null, 2) + '\n');
   console.log(JSON.stringify({ browser: version.Browser, ...result }, null, 2));
   await call('Browser.close');
