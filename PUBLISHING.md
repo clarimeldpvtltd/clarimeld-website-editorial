@@ -151,7 +151,7 @@ Tell Growth the site is ready to review.
 
 ## Rollback **[Sensei]**
 
-The rollback point for the current live tree is `ad4dea253c9d5f305820538071f085ed04327980`. Prefer a new `deploy` commit that restores those files (keeping `.htaccess` and `robots.txt`) over a force-push, then push. That push also goes live and needs Sensei's go.
+The rollback point for the current live tree is `7dceaf5ed5cd3ac0c366b6482296ac78b4baa7c9` (the deploy of `426bdbbd`, WEB-SEC1b). Prefer a new `deploy` commit that restores that commit's whole tree, including the root `.htaccess`, over a force-push, then push. Keep only `robots.txt` as it is. The root `.htaccess` must roll back too: at `7dceaf5e` it carries the #14 headers with the WEB-SEC1b fix and none of the #17 rewrites, so keeping today's file would leave the #17 rewrites pointing at the restored pages. After rollback the clean URLs `/privacy`, `/terms` and `/whats-next` stop resolving and the `.html` pages serve directly. That push also goes live and needs Sensei's go.
 
 ## Do not
 
