@@ -93,8 +93,16 @@ initJourney();
 initCollapsibles();
 
 const consent = document.querySelector<HTMLInputElement>('.contact-form input[name=consent]');
-consent?.addEventListener('invalid', () => consent.setCustomValidity('Please tick the box so we can reply to you.'));
-consent?.addEventListener('change', () => consent.setCustomValidity(''));
+consent?.addEventListener('invalid', () => {
+  consent.setCustomValidity('Please tick the box so we can reply to you.');
+  const status = consent.form?.querySelector<HTMLElement>('.contact-status');
+  if (status) status.textContent = consent.validationMessage;
+});
+consent?.addEventListener('change', () => {
+  consent.setCustomValidity('');
+  const status = consent.form?.querySelector<HTMLElement>('.contact-status');
+  if (status) status.textContent = '';
+});
 
 // Enhance the ordinary POST; the form remains usable without JavaScript.
 const contactForm = document.querySelector<HTMLFormElement>('.contact-form');
