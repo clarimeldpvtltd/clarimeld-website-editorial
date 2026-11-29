@@ -139,8 +139,20 @@
           </div>
           <div class="form-card contact-card reveal" data-delay="1">
             <h3 class="h3">Write to us</h3>
-            <p>Send us an email at the address below. The button opens your own email app; this website does not collect or send your details.</p>
-            <a class="btn btn-gradient contact-mail" href="mailto:info@clarimeld.com?subject=Interest%20in%20PM%20OS">info@clarimeld.com</a>
+            <p>Send us a message, or email <span>info@clarimeld.com</span> directly.</p>
+            <form class="contact-form" action="/api/contact.php" method="post">
+              <label>Name <input name="name" autocomplete="name" maxlength="120" required></label>
+              <label>Work email <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+              <label>Company <input name="company" autocomplete="organization" maxlength="160"></label>
+              <label>Role <input name="role" autocomplete="organization-title" maxlength="120"></label>
+              <label>Interest <select name="interest"><option value="">Choose an interest</option><option>Pilot</option><option>Partnership</option><option>Other</option></select></label>
+              <label>Message <textarea name="message" maxlength="5000" required></textarea></label>
+              <div class="contact-trap" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+              <button class="btn btn-gradient" type="submit">Send message</button>
+              <p class="contact-status" role="status" aria-live="polite"></p>
+            </form>
+            <p>We use your details to reply to your message; email is processed by Google Workspace.</p>
+            <p><a href="/privacy.html#grievance-officer">Grievance officer</a></p>
           </div>
         </div>
       </section>

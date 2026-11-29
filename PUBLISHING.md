@@ -160,3 +160,11 @@ The rollback point for the current live tree is `7e392cdb69c60a4829b18c998ebb847
 - Do not run the Action on a branch other than the intended release SHA. Historical publishes used `workflow_dispatch` on the source branch (`main` for both 28 Nov publishes; earlier, `review/approval-paths-value-story` or `release-candidate`).
 - Do not overwrite `.htaccess` or `robots.txt` from the Vite build. They are Hostinger/Apache server files and are not in the manifest.
 - Do not deploy the platform, change DNS, or sign in to a guessed Hostinger account to "fix" a publish.
+
+## WEB-8 contact form setup (before authorized deployment)
+
+The form requires PHP 8.0 or later with OpenSSL and outbound SMTP access. The built `dist/api/` includes PHPMailer 7.2.0. Copy `contact-mail.example.php` to `~/clarimeld-config/contact-mail.php` outside all webroots. The SMTP username, From and To address defaults to `info@clarimeld.com`; other address values are rejected. The PHP worker accepts the following environment variables (the app-password variable is required; the others have defaults): `CONTACT_SMTP_HOST`, `CONTACT_SMTP_PORT`, `CONTACT_SMTP_ENCRYPTION`, `CONTACT_SMTP_USERNAME`, `CLARIMELD_SMTP_APP_PASSWORD`, `CONTACT_SMTP_FROM`, and `CONTACT_SMTP_TO`. Set the directory permissions to 700 and the config to 600. Create `~/clarimeld-config/contact-rate` with permissions 700, writable by PHP. Ensure PHP's HOME resolves to the actual hosting-user home and that these locations are outside every webroot and inaccessible over HTTP. Do not place credentials in Git or build output.
+
+Once separately authorized to deploy, confirm Hostinger supports PHP, outbound SMTP, and passing the environment to PHP, then submit a real form and verify inbox delivery, Reply-To, and visible success. Test missing configuration and errors in an isolated environment and confirm the fallback address appears. PHP uses REMOTE_ADDR for rate limiting; verify the CDN supplies each visitor's real IP to PHP before release, since an edge IP could otherwise share a limit among visitors. No live submission or delivery is established by local tests.
+
+HTTP WEB-8: original Pingora 500 root cause remains unknown; two HTTP hosts returned 301 and led to HTTPS apex 200 in the 19:30 IST probe. Ask Hostinger for edge/upstream logs if it recurs.

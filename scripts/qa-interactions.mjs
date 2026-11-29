@@ -8,7 +8,8 @@ const b = await chromium.launch({ ...(process.env.CHROME_PATH ? { executablePath
 const results = []; let failed = 0; const ok = (n, c, d = '') => { if (!c) failed++; results.push(`${c ? 'PASS' : 'FAIL'}  ${n}${d ? ' — ' + d : ''}`); };
 const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
 const page = await ctx.newPage();
-const errs = []; page.on('pageerror', (e) => errs.push(e.message)); page.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+let expectedContactFailure = false;
+const errs = []; page.on('pageerror', (e) => errs.push(e.message)); page.on('console', (m) => { if (m.type() === 'error' && !(expectedContactFailure && m.text().includes('503') && m.location().url === B + '/api/contact.php')) errs.push(m.text()); });
 
 // Links on all pages
 const pages = ['/', '/pm-os.html', '/writer-os.html', '/public-os.html', '/suite.html'];
@@ -26,6 +27,10 @@ for (const p of pages) {
   if (imgs.includes(false)) broken.push(`${p} broken image`);
 }
 ok('Internal links, anchors and images resolve on all 5 pages', broken.length === 0, broken.join('; '));
+
+// Privacy page and contact link work without scripting.
+await page.goto(B + '/privacy.html#grievance-officer', { waitUntil: 'networkidle' });
+ok('Privacy: grievance officer details are visible', await page.locator('#grievance-officer').isVisible() && (await page.locator('main').innerText()).includes('Grievance Officer: Kumar Bhavana, Director, Clarimeld Private Limited. Contact: info@clarimeld.com.'));
 
 // Direct loads + Back/Forward
 await page.goto(B + '/writer-os.html'); ok('Direct load of /writer-os.html', (await page.title()).includes('Writer OS'));
@@ -58,21 +63,42 @@ await page.click('[data-topology-mode=connected]'); ok('Suite toggle switches to
 await page.goto(B + '/', { waitUntil: 'networkidle' });
 await page.click('[data-gap-mode=connected]'); ok('Home Separate/Connected toggle', (await page.getAttribute('.gap-diagram', 'data-state')) === 'connected' && (await page.getAttribute('[data-gap-mode=connected]', 'aria-pressed')) === 'true');
 
-// Contact section (the demo form was removed: nothing on the site collects or sends visitor details)
+// Contact markup and hit testing on the built site.
 let requests = []; page.on('request', (r) => { if (r.method() !== 'GET') requests.push(r.url()); });
-for (const [url, subject] of [['/', null], ['/pm-os.html', 'Interest in PM OS'], ['/writer-os.html', 'Interest in Writer OS'], ['/public-os.html', 'Interest in Public OS'], ['/suite.html', 'Interest in Clarimeld Suite']]) {
+for (const url of pages) {
   await page.goto(B + url, { waitUntil: 'networkidle' });
-  const mail = await page.$$eval('#contact a.contact-mail', (a) => a.map((x) => ({ href: x.getAttribute('href'), text: x.textContent.trim() })));
-  const expectHref = 'mailto:info@clarimeld.com' + (subject ? '?subject=' + encodeURIComponent(subject) : '');
-  ok(`Contact on ${url}: one mailto link to info@clarimeld.com${subject ? ' with the product subject' : ''}`, mail.length === 1 && mail[0].href === expectHref && mail[0].text === 'info@clarimeld.com', JSON.stringify(mail));
-  ok(`Contact on ${url}: no form, input or submit control on the page`, (await page.$$('form, input, textarea, select, button[type=submit]')).length === 0);
-  ok(`Contact on ${url}: header and hero Contact links point at #contact`, (await page.$$eval('a[href="#contact"]', (a) => a.length)) >= 3);
-  ok(`Contact on ${url}: no "early access" wording remains`, !/early[- ]access/i.test(await page.evaluate(() => document.body.innerText + document.title)));
+  const form = page.locator('#contact form.contact-form');
+  ok(`Contact on ${url}: form posts to endpoint`, await form.count() === 1 && await form.getAttribute('action') === '/api/contact.php' && await form.getAttribute('method') === 'post');
+  ok(`Contact on ${url}: copyable address present`, (await page.locator('#contact').innerText()).includes('info@clarimeld.com'));
+  const submit = form.locator('button[type=submit]');
+  await submit.scrollIntoViewIfNeeded();
+  ok(`Contact on ${url}: submit button receives pointer`, await submit.evaluate((e) => { const r = e.getBoundingClientRect(); const hit = document.elementFromPoint(r.left + r.width/2, r.top + r.height/2); return e === hit || e.contains(hit); }));
 }
 await page.goto(B + '/', { waitUntil: 'networkidle' });
-await page.click('.header-actions a[href="#contact"]'); await page.waitForTimeout(2200);
+await page.click('.header-actions a[href="#contact"]');
+await page.waitForFunction(() => location.hash === '#contact' && document.querySelector('#contact').getBoundingClientRect().top < 400, null, { timeout: 5000 });
 ok('Header Contact button scrolls to the contact section', (await page.evaluate(() => location.hash)) === '#contact' && (await page.$eval('#contact', (e) => e.getBoundingClientRect().top)) < 400);
 ok('No non-GET network requests were made', requests.length === 0);
+// Simulate SMTP response without sending mail.
+await page.route('**/api/contact.php', async route => { await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ message: 'Thank you. Your message has been sent.' }) }); });
+await page.locator('.contact-form [name=name]').fill('QA');
+await page.locator('.contact-form [name=email]').fill('qa@example.com');
+await page.locator('.contact-form [name=message]').fill('Test');
+await page.locator('.contact-form button[type=submit]').click();
+await page.locator('.contact-status').filter({ hasText: 'Your message has been sent' }).waitFor({ state: 'visible', timeout: 5000 });
+ok('Contact: inline success from mocked endpoint', (await page.locator('.contact-status').innerText()).includes('Your message has been sent'));
+await page.unroute('**/api/contact.php');
+expectedContactFailure = true;
+await page.route('**/api/contact.php', async route => { await route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ message: 'Please email info@clarimeld.com directly.' }) }); });
+await page.locator('.contact-form [name=name]').fill('QA');
+await page.locator('.contact-form [name=email]').fill('qa@example.com');
+await page.locator('.contact-form [name=message]').fill('Test');
+const expected503 = page.waitForEvent('console', { predicate: (m) => m.type() === 'error' && m.text().includes('503') && m.location().url === B + '/api/contact.php', timeout: 5000 });
+await page.locator('.contact-form button[type=submit]').click();
+await Promise.all([expected503, page.locator('.contact-status').filter({ hasText: 'Please email info@clarimeld.com directly.' }).waitFor({ state: 'visible', timeout: 5000 })]);
+ok('Contact: inline error from mocked endpoint', (await page.locator('.contact-status').innerText()).includes('info@clarimeld.com'));
+expectedContactFailure = false;
+await page.unroute('**/api/contact.php');
 
 // Motion toggle on every page
 for (const p of pages) {
@@ -120,6 +146,7 @@ ok('Reduced motion: animations off, content visible without scrolling', anim.eve
 // No-JS fallback
 const nj = await b.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false }); const np = await nj.newPage();
 await np.goto(B + '/suite.html', { waitUntil: 'load' });
+ok('No-JS: contact form retains normal POST', await np.locator('#contact form').getAttribute('method') === 'post' && await np.locator('#contact form').getAttribute('action') === '/api/contact.php');
 ok('No-JS: all 11 journey steps visible, content not hidden', (await np.$$eval('#journey [role=tabpanel]', (p) => p.filter((x) => x.offsetParent !== null).length)) === 11 && (await np.$$eval('.reveal', (r) => r.every((e) => getComputedStyle(e).opacity === '1'))));
 
 // Focus visibility
