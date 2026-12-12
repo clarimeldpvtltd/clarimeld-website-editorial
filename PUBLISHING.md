@@ -14,7 +14,7 @@ If the deploy slips past 30 Nov 2026, update scripts/terms-body.html line 4 and 
 
 - Repo: [clarimeldpvtltd/clarimeld-website-editorial](https://github.com/clarimeldpvtltd/clarimeld-website-editorial) (GitHub user `clarimeldpvtltd`, not the `Clarimeld-Private-Limited` org). Public. GitHub Pages is off (`has_pages: false`). There is no `CNAME` file and no publish workflow.
 - `main` — editorial source.
-- `build-output` — force-pushed by the **Build and verify release** GitHub Action. Contains `dist/` (the Vite production build) and `ci-logs/` (including `results.txt` and the SHA-256 manifest `dist-sha256.txt`). This branch is not served live.
+- `build-output` — updated by a fast-forward push from the **Build and verify release** GitHub Action. Contains `dist/` (the Vite production build) and `ci-logs/` (including `results.txt` and the SHA-256 manifest `dist-sha256.txt`). This branch is not served live.
 - `deploy` — the published tree: flattened `dist/` files at the branch root, plus two server files the build does not produce, `.htaccess` and `robots.txt`. Pushing this branch is what makes the site live.
 
 The Action comment in `.github/workflows/build-release.yml` is accurate: it "publishes the verified output to the `build-output` branch. It deploys nothing."
@@ -43,7 +43,7 @@ Recent deploy history, oldest first: `d841a89`, `88606cd` (host fixes), `04e2374
 main (source)
   -> workflow_dispatch "Build and verify release" on the chosen main SHA
   -> Action runs npm ci, typecheck, vite build, licence check
-  -> on completion, Action force-pushes dist/ + ci-logs/ to branch build-output
+  -> after the checks pass, the Action appends dist/ + ci-logs/ to build-output
   -> a person copies the verified dist files onto branch deploy,
      leaving robots.txt unchanged and taking the root .htaccess
      from deploy/root.htaccess.proposed on main,
@@ -55,7 +55,7 @@ main (source)
 
 Evidence:
 
-1. The only workflow is **Build and verify release**. Triggers: `push` to `release-candidate`, or **Run workflow** (`workflow_dispatch`) from any branch. It uses the built-in `github.token` only. It force-pushes `build-output`. It has no GitHub Pages, FTP, SFTP, rsync, Cloudflare Pages, Netlify, or Hostinger step.
+1. The only workflow is **Build and verify release**. Triggers: `push` to `release-candidate`, or **Run workflow** (`workflow_dispatch`) from any branch. It uses the built-in `github.token` only. It appends each successful build to `build-output`. It has no GitHub Pages, FTP, SFTP, rsync, Cloudflare Pages, Netlify, or Hostinger step.
 2. Afternoon publish of PRs #3 and #4, all on 28 Nov 2026 IST, from a box clone (not SkullBreaker): `main` was confirmed at `aceb683d`; `clarimeldpvtltd` ran the workflow by hand on `main` at 3:46:05 PM (run [46134359129](https://github.com/clarimeldpvtltd/clarimeld-website-editorial/actions/runs/46134359129), green at 3:46:21 PM); `github-actions[bot]` wrote `build-output` `b54dca0`; a `deploy` commit `7e392cd` was created after every manifest hash matched and `.htaccess` / `robots.txt` were unchanged; `git push origin deploy` fast-forwarded `71c29ac..7e392cd` at 3:47:14 PM; live `Last-Modified` is 3:47:18 PM. Live bytes on both the apex and `www` match that commit and the run manifest. The `(Vision)` labels from PR #4 are on the live pages.
 3. The morning publish the same day followed the same path for PR #2 (`e42fbfe`): run [46107139232](https://github.com/clarimeldpvtltd/clarimeld-website-editorial/actions/runs/46107139232) at 9:51:14 AM; `deploy` `71c29ace` at 9:53:56 AM; live `Last-Modified` 9:54:32 AM (36 seconds later).
 4. The `deploy` commit message records the method, for example:
@@ -97,7 +97,7 @@ Wait until the run is green. Then on `build-output` confirm:
 - `ci-logs/environment.txt` has `source branch: main` and `workflow commit:` equal to the intended SHA
 - Note the run ID, the new `build-output` SHA, and keep `ci-logs/dist-sha256.txt`
 
-A failed run must not be copied to `deploy`. The Action force-pushes `build-output` even when a check failed; only a green run is a release candidate.
+A failed run must not be copied to `deploy`. The Action publishes output only after all required checks pass.
 
 ### 3. Copy the verified files onto `deploy` — still not live until the push
 

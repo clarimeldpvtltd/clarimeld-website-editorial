@@ -1,4 +1,5 @@
 import { resolve } from 'node:path';
+import { sitemap } from './scripts/sitemap.mjs';
 import { defineConfig } from 'vite';
 import { markdownAlternates } from './scripts/markdown-alternates.mjs';
 
@@ -49,6 +50,7 @@ export default defineConfig(({ command }) => {
           return html.replace('__CSP_CONTENT__', cspContent);
         },
       },
+      sitemap(__dirname),
     ],
   };
 });
