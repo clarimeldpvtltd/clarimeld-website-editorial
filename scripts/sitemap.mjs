@@ -18,8 +18,8 @@ export function sitemap(root) {
           if (asset.type !== 'asset' || !asset.fileName.endsWith('.html')) continue;
           const html = String(asset.source);
           const href = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
-          const canonical = href && decodeHTMLAttribute(href);
-          if (!canonical || new URL(canonical).origin !== site) {
+          const canonical = href && new URL(decodeHTMLAttribute(href));
+          if (!canonical || canonical.origin !== site) {
             this.error(`Missing Clarimeld canonical URL in ${asset.fileName}`);
           }
           const date = execFileSync('git', ['log', '-1', '--format=%cs', '--', asset.fileName], {
@@ -29,7 +29,7 @@ export function sitemap(root) {
           if (!datePattern.test(date)) {
             this.error(`No Git commit date for ${asset.fileName}. Check out the source with full history.`);
           }
-          const url = escapeUTF8(canonical);
+          const url = escapeUTF8(canonical.href);
           entries.push(`  <url><loc>${url}</loc><lastmod>${date}</lastmod></url>`);
         }
         if (!entries.length) this.error('No HTML pages found for the sitemap');
@@ -37,7 +37,7 @@ export function sitemap(root) {
           type: 'asset',
           fileName: 'sitemap.xml',
           source: readFileSync(new URL('./sitemap-template.xml', import.meta.url), 'utf8')
-            .replace('{{URLS}}', entries.sort().join('\n')),
+            .replace('{{URLS}}', () => entries.sort().join('\n')),
         });
       },
     },
