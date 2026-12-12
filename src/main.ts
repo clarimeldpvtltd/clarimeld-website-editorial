@@ -1,5 +1,6 @@
 import { initCollapsibles, initJourney } from './ui/journey';
 import { initToggles } from './ui/toggles';
+import { initWebMcp } from './ui/webmcp';
 
 const root = document.documentElement;
 root.classList.add('js');
@@ -91,6 +92,7 @@ initReveal();
 initToggles();
 initJourney();
 initCollapsibles();
+initWebMcp();
 
 const consent = document.querySelector<HTMLInputElement>('.contact-form input[name=consent]');
 consent?.addEventListener('invalid', () => {
@@ -106,19 +108,31 @@ consent?.addEventListener('change', () => {
 
 // Enhance the ordinary POST; the form remains usable without JavaScript.
 const contactForm = document.querySelector<HTMLFormElement>('.contact-form');
-contactForm?.addEventListener('submit', async (event) => {
+contactForm?.addEventListener('submit', (event) => {
   event.preventDefault();
   const status = contactForm.querySelector<HTMLElement>('.contact-status');
   const button = contactForm.querySelector<HTMLButtonElement>('button[type="submit"]');
   if (!status || !button) return;
   button.disabled = true;
   status.textContent = 'Sending…';
-  try {
-    const response = await fetch(contactForm.action, { method: 'POST', body: new FormData(contactForm), headers: { Accept: 'application/json' } });
-    const result: unknown = await response.json();
-    if (typeof result !== 'object' || result === null || !('message' in result) || typeof result.message !== 'string') throw new Error();
-    status.textContent = response.ok ? "Thanks. We've got your message and will reply by email." : result.message === 'Please tick the box so we can reply to you.' ? result.message : "Something went wrong and your message wasn't sent. Please email info@clarimeld.com.";
-    if (response.ok) contactForm.reset();
-  } catch { status.textContent = "Something went wrong and your message wasn't sent. Please email info@clarimeld.com."; }
-  finally { button.disabled = false; }
+  const send = async () => {
+    try {
+      const response = await fetch(contactForm.action, { method: 'POST', body: new FormData(contactForm), headers: { Accept: 'application/json' } });
+      const result: unknown = await response.json();
+      if (typeof result !== 'object' || result === null || !('message' in result) || typeof result.message !== 'string') throw new Error();
+      if (response.ok) return { sent: true, message: "Thanks. We've got your message and will reply by email." };
+      if (result.message === 'Please tick the box so we can reply to you.') return { sent: false, message: result.message };
+    } catch {
+      // Failed or unreadable responses use the same contact fallback.
+    }
+    return { sent: false, message: "Something went wrong and your message wasn't sent. Please email info@clarimeld.com." };
+  };
+  const result = send();
+  const toolEvent = event as SubmitEvent & { agentInvoked?: boolean; respondWith?: (result: Promise<unknown>) => void };
+  if (toolEvent.agentInvoked) toolEvent.respondWith?.(result);
+  void result.then(({ sent, message }) => {
+    status.textContent = message;
+    if (sent) contactForm.reset();
+    button.disabled = false;
+  });
 });
