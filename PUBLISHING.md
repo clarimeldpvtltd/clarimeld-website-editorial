@@ -155,6 +155,12 @@ Also fetch `pm-os.html`, `writer-os.html`, `public-os.html` and `suite.html`. If
 
 Tell Growth the site is ready to review.
 
+### Publish the Content-Signal change [Sensei]
+
+The normal build leaves `robots.txt` under deploy-branch control. For the authorized Content-Signal release, compare `deploy/robots.txt.proposed` from the approved source SHA with the current deploy `robots.txt`. Apply the Content-Signal line to the root file, retaining the existing crawler rules and Sitemap URL, and include that diff in the deploy review. After publishing, run `node scripts/check-robots-http.mjs https://clarimeld.com`.
+
+See [RFC 9309](https://www.rfc-editor.org/rfc/rfc9309) and the [Content Signals policy](https://contentsignals.org/).
+
 ## Rollback **[Sensei]**
 
 The rollback point for the current live tree is `7dceaf5ed5cd3ac0c366b6482296ac78b4baa7c9` (the deploy of `426bdbbd`, WEB-SEC1b). Prefer a new `deploy` commit that restores that commit's whole tree, including the root `.htaccess`, over a force-push, then push. Keep only `robots.txt` as it is. The root `.htaccess` must roll back too: at `7dceaf5e` it carries the #14 headers with the WEB-SEC1b fix and none of the #17 rewrites, so keeping today's file would leave the #17 rewrites pointing at the restored pages. After rollback the clean URLs `/privacy`, `/terms` and `/whats-next` stop resolving and the `.html` pages serve directly. That push also goes live and needs Sensei's go.
