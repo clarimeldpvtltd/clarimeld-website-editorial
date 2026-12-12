@@ -71,21 +71,6 @@ jobs:
           } | tee ci-logs/results.txt
           if [ -d dist ]; then (cd dist && find . -type f | sort | xargs sha256sum) > ci-logs/dist-sha256.txt; fi
 
-      - name: Publish output to build-output branch
-        if: always()
-        run: |
-          set -e
-          rm -rf /tmp/out && mkdir /tmp/out
-          if [ -d dist ]; then cp -r dist /tmp/out/dist; fi
-          cp -r ci-logs /tmp/out/ci-logs
-          cd /tmp/out
-          git init -q -b build-output
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -q -m "Build output for ${GITHUB_SHA}"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" build-output
-
       - name: Fail the run if any required check failed
         if: always()
         run: |
@@ -93,3 +78,17 @@ jobs:
           test "${{ steps.build.outcome }}" = success
           test "${{ steps.licences.outcome }}" = success
           test "${{ steps.contact.outcome }}" = success
+
+      - name: Publish output to build-output branch
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin refs/heads/build-output
+          out="$RUNNER_TEMP/clarimeld-build-output"
+          git worktree add --detach "$out" FETCH_HEAD
+          git -C "$out" rm -qr --ignore-unmatch -- dist ci-logs
+          cp -R -- dist ci-logs "$out/"
+          git -C "$out" add -- dist ci-logs
+          git -C "$out" -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -qm "Build output for $GITHUB_SHA"
+          git -C "$out" push origin HEAD:refs/heads/build-output
