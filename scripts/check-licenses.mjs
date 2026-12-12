@@ -14,6 +14,7 @@ const ALLOWED_SPDX = new Set([
   '(MIT OR CC0-1.0)',
   'MIT OR Apache-2.0',
   '(MIT AND Zlib)',
+  '(BSD-2-Clause AND MIT)',
   'Python-2.0',
 ]);
 

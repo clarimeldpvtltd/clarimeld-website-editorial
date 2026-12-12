@@ -1,5 +1,6 @@
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
+import { markdownAlternates } from './scripts/markdown-alternates.mjs';
 
 export default defineConfig(({ command }) => {
   const cspContent =
@@ -41,6 +42,7 @@ export default defineConfig(({ command }) => {
       },
     },
     plugins: [
+      markdownAlternates(),
       {
         name: 'clarimeld-local-csp',
         transformIndexHtml(html) {

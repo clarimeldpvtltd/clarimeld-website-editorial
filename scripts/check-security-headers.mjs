@@ -11,7 +11,7 @@ const expected = {
   'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()',
   'x-content-type-options': 'nosniff',
 };
-const allowed = new Set('date content-type content-length vary last-modified etag location platform panel server alt-svc age cache-control expires pragma accept-ranges content-encoding connection keep-alive transfer-encoding x-powered-by set-cookie content-security-policy strict-transport-security x-frame-options referrer-policy permissions-policy x-content-type-options'.split(' '));
+const allowed = new Set('date content-type content-length vary last-modified etag location platform panel server alt-svc age cache-control expires pragma accept-ranges content-encoding connection keep-alive transfer-encoding x-powered-by set-cookie link content-security-policy strict-transport-security x-frame-options referrer-policy permissions-policy x-content-type-options'.split(' '));
 function checkRaw(raw) {
   const errors = [];
   const names = [];
@@ -66,6 +66,8 @@ function checkProposal(file) {
         if (!/^Header\s+always\s+set\s+X-Content-Type-Options\s+"nosniff"$/i.test(lines[i + 1] ?? '')) errors.push('nosniff unset must immediately precede always set');
         continue;
       }
+      if (/^Header always merge Vary "Accept" env=(?:REDIRECT_)?MD_STEM$/.test(line)) continue;
+      if (/^Header merge Link "<\/(?:llms\.txt|index\.md)>; [^"]+(?:\\"[^"]*)*" env=(?:REDIRECT_)?CLARIMELD_HOME$/.test(line)) continue;
       const match = /^Header\s+always\s+set\s+([^\s]+)\s+"([^"]+)"$/i.exec(line);
       if (!match) errors.push(`Invalid directive: ${line}`);
       else if (headers.has(match[1])) errors.push(`Duplicate directive: ${match[1]}`);
