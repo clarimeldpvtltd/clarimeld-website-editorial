@@ -67,7 +67,7 @@ function checkProposal(file) {
         continue;
       }
       if (/^Header always merge Vary "Accept" env=(?:REDIRECT_)?MD_STEM$/.test(line)) continue;
-      if (/^Header merge Link "<\/(?:llms\.txt|index\.md)>; [^"]+(?:\\"[^"]*)*" env=CLARIMELD_HOME$/.test(line)) continue;
+      if (/^Header merge Link "<\/(?:llms\.txt|index\.md)>; [^"]+(?:\\"[^"]*)*" env=(?:REDIRECT_)?CLARIMELD_HOME$/.test(line)) continue;
       const match = /^Header\s+always\s+set\s+([^\s]+)\s+"([^"]+)"$/i.exec(line);
       if (!match) errors.push(`Invalid directive: ${line}`);
       else if (headers.has(match[1])) errors.push(`Duplicate directive: ${match[1]}`);

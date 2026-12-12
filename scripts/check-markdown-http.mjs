@@ -44,9 +44,15 @@ for (const [, direct, route] of routes) {
     assert.match(response.headers.get('strict-transport-security'), /^max-age=31536000$/);
   }
 }
-const home = fetch('/');
-assert.match(home.headers.get('link'), /<\/llms\.txt>;\s*rel="describedby";\s*type="text\/plain"/);
-assert.match(home.headers.get('link'), /<\/index\.md>;\s*rel="alternate";\s*type="text\/markdown"/);
+const homeVariants = [fetch('/'), fetch('/', { accept: 'text/markdown' })];
+for (const home of homeVariants) {
+  assert.match(home.headers.get('link'), /<\/llms\.txt>;\s*rel="describedby";\s*type="text\/plain"/);
+  assert.match(home.headers.get('link'), /<\/index\.md>;\s*rel="alternate";\s*type="text\/markdown"/);
+}
+const specific = fetch('/', { accept: 'text/markdown; charset=utf-8;q=0.5, text/markdown;q=0' });
+assert.match(specific.headers.get('content-type'), /^text\/markdown\b/i);
+const excluded = fetch('/', { accept: 'text/markdown;q=0.5, text/markdown; charset=utf-8;q=0' });
+assert.match(excluded.headers.get('content-type'), /^text\/html\b/i);
 for (const accept of ['text/markdown;q=0', '*/*', 'text/html;note="x, text/markdown"']) {
   assert.match(fetch('/', { accept }).headers.get('content-type'), /^text\/html\b/);
 }

@@ -8,8 +8,6 @@ AddType application/manifest+json .webmanifest
 AddType text/markdown .md
 AddCharset UTF-8 .md
 
-SetEnvIf Request_URI "^/(index\.html)?$" CLARIMELD_HOME
-
 # One-year HSTS; no subdomains or preload.
 <IfModule mod_headers.c>
 Header always set Strict-Transport-Security "max-age=31536000"
@@ -23,6 +21,8 @@ Header always merge Vary "Accept" env=MD_STEM
 Header always merge Vary "Accept" env=REDIRECT_MD_STEM
 Header merge Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\"" env=CLARIMELD_HOME
 Header merge Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\"" env=CLARIMELD_HOME
+Header merge Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\"" env=REDIRECT_CLARIMELD_HOME
+Header merge Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\"" env=REDIRECT_CLARIMELD_HOME
 </IfModule>
 
 # Canonical host: 301 www.clarimeld.com -> https://clarimeld.com, keeping path and query.
@@ -37,13 +37,15 @@ RewriteRule ^terms\.html$ /terms [R=301,L]
 RewriteCond %{THE_REQUEST} "\s/+whats-next\.html[\s?]" [NC]
 RewriteRule ^whats-next\.html$ /whats-next [R=301,L]
 
-# Select Markdown only for explicit, non-zero text/markdown ranges.
-RewriteRule ^$ - [E=MD_STEM:index]
-RewriteRule ^(?:(privacy|terms|whats-next)|(index|about|pm-os|writer-os|public-os|suite)\.html)$ - [E=MD_STEM:$1$2]
+# Select explicit Markdown with a non-zero weight. A matching UTF-8 range takes precedence.
+RewriteRule ^(?:index\.html)?$ - [E=MD_STEM:index,E=CLARIMELD_HOME:1]
+RewriteRule ^(?:(privacy|terms|whats-next)|(about|pm-os|writer-os|public-os|suite)\.html)$ - [E=MD_STEM:$1$2]
 RewriteCond %{ENV:MD_STEM} !^$
 RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
 RewriteCond %{HTTP:Accept} "\x22(?:[^\x22\x5c]++|\x5c.)*+(?:\x22|$)(*SKIP)(*F)|(?:^|,)[[:blank:]]*text/markdown[[:blank:]]*(?:;[[:blank:]]*charset[[:blank:]]*=[[:blank:]]*(?:utf-8|\x22utf-8\x22)[[:blank:]]*)?(?:;[[:blank:]]*q[[:blank:]]*=[[:blank:]]*(?:1(?:\.0{0,3})?|0\.(?:[1-9][0-9]{0,2}|0[1-9][0-9]?|00[1-9]))[[:blank:]]*(?:;[[:blank:]]*charset[[:blank:]]*=[[:blank:]]*(?:utf-8|\x22utf-8\x22)[[:blank:]]*)?)?(?:,|$)" [NC,NV]
-RewriteCond %{HTTP:Accept} "!\x22(?:[^\x22\x5c]++|\x5c.)*+(?:\x22|$)(*SKIP)(*F)|(?:^|,)[[:blank:]]*text/markdown[[:blank:]]*(?:;[[:blank:]]*charset[[:blank:]]*=[[:blank:]]*(?:utf-8|\x22utf-8\x22)[[:blank:]]*)?;[[:blank:]]*q[[:blank:]]*=[[:blank:]]*0(?:\.0{0,3})?[[:blank:]]*(?:;[[:blank:]]*charset[[:blank:]]*=[[:blank:]]*(?:utf-8|\x22utf-8\x22)[[:blank:]]*)?(?:,|$)" [NC,NV]
+RewriteCond %{HTTP:Accept} "!\x22(?:[^\x22\x5c]++|\x5c.)*+(?:\x22|$)(*SKIP)(*F)|(?:^|,)[[:blank:]]*text/markdown[[:blank:]]*(?:;[[:blank:]]*charset[[:blank:]]*=[[:blank:]]*(?:utf-8|\x22utf-8\x22)[[:blank:]]*;[[:blank:]]*q[[:blank:]]*=[[:blank:]]*0(?:\.0{0,3})?[[:blank:]]*|;[[:blank:]]*q[[:blank:]]*=[[:blank:]]*0(?:\.0{0,3})?[[:blank:]]*;[[:blank:]]*charset[[:blank:]]*=[[:blank:]]*(?:utf-8|\x22utf-8\x22)[[:blank:]]*)(?:,|$)" [NC,NV]
+RewriteCond %{HTTP:Accept} "!\x22(?:[^\x22\x5c]++|\x5c.)*+(?:\x22|$)(*SKIP)(*F)|(?:^|,)[[:blank:]]*text/markdown[[:blank:]]*;[[:blank:]]*q[[:blank:]]*=[[:blank:]]*0(?:\.0{0,3})?[[:blank:]]*(?:,|$)" [NC,NV,OR]
+RewriteCond %{HTTP:Accept} "\x22(?:[^\x22\x5c]++|\x5c.)*+(?:\x22|$)(*SKIP)(*F)|(?:^|,)[[:blank:]]*text/markdown[[:blank:]]*(?:;[[:blank:]]*charset[[:blank:]]*=[[:blank:]]*(?:utf-8|\x22utf-8\x22)[[:blank:]]*|(?:;[[:blank:]]*charset[[:blank:]]*=[[:blank:]]*(?:utf-8|\x22utf-8\x22)[[:blank:]]*;[[:blank:]]*q[[:blank:]]*=[[:blank:]]*(?:1(?:\.0{0,3})?|0\.(?:[1-9][0-9]{0,2}|0[1-9][0-9]?|00[1-9]))[[:blank:]]*|;[[:blank:]]*q[[:blank:]]*=[[:blank:]]*(?:1(?:\.0{0,3})?|0\.(?:[1-9][0-9]{0,2}|0[1-9][0-9]?|00[1-9]))[[:blank:]]*;[[:blank:]]*charset[[:blank:]]*=[[:blank:]]*(?:utf-8|\x22utf-8\x22)[[:blank:]]*))(?:,|$)" [NC,NV]
 RewriteCond %{DOCUMENT_ROOT}/%{ENV:MD_STEM}.md -f
 RewriteRule ^(?:[^./]+(?:\.html)?)?$ /%{ENV:MD_STEM}.md [L]
 RewriteRule ^privacy$ /privacy.html [L]
