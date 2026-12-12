@@ -22,13 +22,17 @@ assert.deepEqual(actual.sort(), expected.sort());
 assert.equal(new Set(actual.map(([url]) => url)).size, actual.length, 'Duplicate sitemap URL');
 console.log(`Sitemap serves ${actual.length} canonical pages with their Git commit dates`);
 
-let fixture;
-sitemap(process.cwd()).generateBundle.handler.call({
-  emitFile: asset => { fixture = asset.source; },
-}, null, {
-  'index.html': {
-    type: 'asset', fileName: 'index.html',
-    source: '<link rel="canonical" href="https://clarimeld.com/?a=1&amp;b=2" />',
-  },
-});
-assert.match(fixture, /<loc>https:\/\/clarimeld\.com\/\?a=1&amp;b=2<\/loc>/, 'Canonical query must be XML-escaped exactly once');
+for (const separator of ['&amp;', '&#38;', '&#x26;', '&AMP;', '&amp;amp;']) {
+  let fixture;
+  sitemap(process.cwd()).generateBundle.handler.call({
+    emitFile: asset => { fixture = asset.source; },
+  }, null, {
+    'index.html': {
+      type: 'asset', fileName: 'index.html',
+      source: '<link rel="canonical" href="https://clarimeld.com/?a=1' + separator + 'b=2" />',
+    },
+  });
+  const expected = separator === '&amp;amp;' ? '&amp;amp;' : '&amp;';
+  assert.ok(fixture.includes('<loc>https://clarimeld.com/?a=1' + expected + 'b=2</loc>'),
+    'Canonical query must round-trip from HTML to XML: ' + separator);
+}

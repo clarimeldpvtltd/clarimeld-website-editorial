@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { decodeHTMLAttribute, escapeUTF8 } from 'entities';
 
 const site = 'https://clarimeld.com';
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
@@ -16,7 +17,8 @@ export function sitemap(root) {
         for (const asset of Object.values(bundle)) {
           if (asset.type !== 'asset' || !asset.fileName.endsWith('.html')) continue;
           const html = String(asset.source);
-          const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+          const href = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+          const canonical = href && decodeHTMLAttribute(href);
           if (!canonical || new URL(canonical).origin !== site) {
             this.error(`Missing Clarimeld canonical URL in ${asset.fileName}`);
           }
@@ -27,7 +29,7 @@ export function sitemap(root) {
           if (!datePattern.test(date)) {
             this.error(`No Git commit date for ${asset.fileName}. Check out the source with full history.`);
           }
-          const url = canonical.replaceAll('&amp;', '&').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+          const url = escapeUTF8(canonical);
           entries.push(`  <url><loc>${url}</loc><lastmod>${date}</lastmod></url>`);
         }
         if (!entries.length) this.error('No HTML pages found for the sitemap');
