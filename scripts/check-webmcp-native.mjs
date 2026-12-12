@@ -49,8 +49,11 @@ try {
       continue;
     }
 
+    const send = form.locator('[type=submit]');
+    await send.click();
+    assert.deepEqual(posts, []);
     await form.locator('[name=consent]').check();
-    await form.locator('[type=submit]').click();
+    await send.click();
     const response = await invocation.evaluate(({ result }) => result);
     assert.equal(response.error, undefined, 'The browser aborted the successful contact response');
     assert.equal(decode(response.value).sent, true);

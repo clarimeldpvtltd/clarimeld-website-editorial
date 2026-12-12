@@ -25,7 +25,9 @@ export function initWebMcp(): void {
   if (typeof context?.registerTool !== 'function') return;
 
   const contact = document.querySelector<HTMLFormElement>('form[toolname="prepare_contact_message"]');
-  if (contact) {
+  const submit = contact?.querySelector<HTMLButtonElement>('button[type=submit]');
+  if (contact && submit) {
+    let reviewingDraft = false;
     const onToolActivated = (event: Event): void => {
       if (!('toolName' in event) || event.toolName !== 'prepare_contact_message') return;
       const consent = contact.querySelector<HTMLInputElement>('input[name=consent]');
@@ -35,9 +37,22 @@ export function initWebMcp(): void {
       }
       const honeypot = contact.querySelector<HTMLInputElement>('input[name=website]');
       if (honeypot) honeypot.value = '';
+      reviewingDraft = true;
     };
     const target = documentContext && 'ontoolactivated' in documentContext ? documentContext : window;
     target.addEventListener?.('toolactivated', onToolActivated);
+    target.addEventListener?.('toolcancel', event => {
+      if (!reviewingDraft || !('toolName' in event) || event.toolName !== 'prepare_contact_message') return;
+      reviewingDraft = false;
+    });
+    submit.addEventListener('click', event => {
+      if (reviewingDraft && contact.matches(':invalid')) {
+        event.preventDefault();
+        contact.reportValidity();
+      }
+    });
+    contact.addEventListener('reset', () => { reviewingDraft = false; });
+    contact.addEventListener('submit', () => { reviewingDraft = false; });
   }
 
   const inputSchema = { type: 'object', properties: {}, additionalProperties: false } as const;
