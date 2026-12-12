@@ -15,7 +15,19 @@ const card = curl('/.well-known/mcp/server-card.json', ['-H', 'Origin: https://e
 assert.equal(card.status, 200, 'Missing server card');
 assert.match(card.headers, /^Content-Type: application\/json\b/im);
 assert.match(card.headers, /^Access-Control-Allow-Origin: \*$/im);
+const path = '/.well-known/mcp/server-card.json';
+const preflight = curl(path, ['-X', 'OPTIONS', '-H', 'Origin: https://example.org',
+  '-H', 'Access-Control-Request-Method: GET', '-H', 'Access-Control-Request-Headers: Content-Type']);
+assert.ok(preflight.status >= 200 && preflight.status < 300);
+assert.match(preflight.headers, /^Access-Control-Allow-Origin: \*$/im);
+assert.match(preflight.headers, /^Access-Control-Allow-Methods: GET$/im);
+assert.match(preflight.headers, /^Access-Control-Allow-Headers: Content-Type$/im);
 const discovery = card.json();
+const schemaUrl = new URL(discovery.$schema);
+assert.equal(schemaUrl.origin, 'https://clarimeld.com');
+const schema = curl(schemaUrl.pathname);
+assert.equal(schema.status, 200);
+assert.equal(schema.json().$id, schemaUrl.href);
 assert.equal(discovery.transport.type, 'streamable-http');
 const endpoint = discovery.transport.endpoint;
 assert.equal(endpoint, '/mcp.php');
@@ -39,6 +51,11 @@ assert.deepEqual(greeting.json(), {
   jsonrpc: '2.0', id: 1,
   result: { protocolVersion: version, capabilities: discovery.capabilities, serverInfo: discovery.serverInfo },
 });
+const previous = rpc('initialize', {
+  protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'local-curl-test', version: '1' },
+}, 'version-check');
+assert.equal(previous.json().result.protocolVersion, version);
+assert.equal(rpc('ping', {}, 10, ['-H', 'MCP-Protocol-Version: 2025-03-26']).status, 400);
 const protocol = ['-H', 'MCP-Protocol-Version: ' + version];
 const notification = rpc('notifications/initialized', undefined, undefined, protocol);
 assert.equal(notification.status, 202);

@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 const SITE = 'https://clarimeld.com';
 const MCP_VERSION = '2025-11-25';
-const MCP_VERSIONS = [MCP_VERSION, '2025-03-26'];
 const SERVER_INFO = ['name' => 'com.clarimeld/public', 'version' => '1.0.0'];
 const MAX_REQUEST_BYTES = 16384;
 
@@ -57,7 +56,7 @@ if (!is_object($request)
 
 $id = $request->id ?? null;
 $receivedVersion = $_SERVER['HTTP_MCP_PROTOCOL_VERSION'] ?? null;
-if ($receivedVersion !== null && !in_array($receivedVersion, MCP_VERSIONS, true)) {
+if ($receivedVersion !== null && $receivedVersion !== MCP_VERSION) {
     rpcError(400, $id, -32600, 'Unsupported MCP protocol version');
 }
 $method = $request->method;
@@ -78,7 +77,7 @@ if ($method === 'initialize') {
         rpcError(200, $id, -32602, 'Invalid initialization parameters');
     }
     reply($id, [
-        'protocolVersion' => in_array($requestedVersion, MCP_VERSIONS, true) ? $requestedVersion : MCP_VERSION,
+        'protocolVersion' => MCP_VERSION,
         'capabilities' => ['resources' => new stdClass()],
         'serverInfo' => SERVER_INFO,
     ]);
