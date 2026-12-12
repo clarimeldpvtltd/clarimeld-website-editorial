@@ -132,7 +132,12 @@ contactForm?.addEventListener('submit', (event) => {
   if (toolEvent.agentInvoked) toolEvent.respondWith?.(result);
   void result.then(({ sent, message }) => {
     status.textContent = message;
-    if (sent) contactForm.reset();
+    if (sent && toolEvent.agentInvoked) {
+      // Resetting during WebMCP completion aborts the browser's reply.
+      window.setTimeout(() => contactForm.reset(), 0);
+    } else if (sent) {
+      contactForm.reset();
+    }
     button.disabled = false;
   });
 });
