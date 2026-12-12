@@ -39,7 +39,8 @@ for (const route of ['/', '/about.html', '/whats-next', '/privacy', '/terms', ..
     assert.equal(app['@id'], page.mainEntity['@id']);
     assert.equal(app.name, name);
     assert.match(app.description, status);
-    assert.ok(html.includes(app.description), route + ' application description is absent from the visible copy');
+    const visibleMain = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? '';
+    assert.ok(visibleMain.includes(app.description), route + ' application description is absent from the visible copy');
   }
   if (products.has(route) || route === '/about.html') {
     const list = data['@graph'].find(entity => entity['@type'] === 'BreadcrumbList');
