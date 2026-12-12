@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
+import { sitemap } from './sitemap.mjs';
 
 const base = process.argv[2];
 assert.ok(base, 'Usage: node scripts/check-sitemap-http.mjs http://127.0.0.1:PORT');
@@ -20,3 +21,14 @@ assert.equal((xml.match(/<url>/g) ?? []).length, actual.length, 'Every entry mus
 assert.deepEqual(actual.sort(), expected.sort());
 assert.equal(new Set(actual.map(([url]) => url)).size, actual.length, 'Duplicate sitemap URL');
 console.log(`Sitemap serves ${actual.length} canonical pages with their Git commit dates`);
+
+let fixture;
+sitemap(process.cwd()).generateBundle.handler.call({
+  emitFile: asset => { fixture = asset.source; },
+}, null, {
+  'index.html': {
+    type: 'asset', fileName: 'index.html',
+    source: '<link rel="canonical" href="https://clarimeld.com/?a=1&amp;b=2" />',
+  },
+});
+assert.match(fixture, /<loc>https:\/\/clarimeld\.com\/\?a=1&amp;b=2<\/loc>/, 'Canonical query must be XML-escaped exactly once');

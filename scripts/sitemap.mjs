@@ -27,7 +27,7 @@ export function sitemap(root) {
           if (!datePattern.test(date)) {
             this.error(`No Git commit date for ${asset.fileName}. Check out the source with full history.`);
           }
-          const url = canonical.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+          const url = canonical.replaceAll('&amp;', '&').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
           entries.push(`  <url><loc>${url}</loc><lastmod>${date}</lastmod></url>`);
         }
         if (!entries.length) this.error('No HTML pages found for the sitemap');
