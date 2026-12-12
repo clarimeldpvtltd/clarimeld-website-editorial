@@ -5,6 +5,10 @@ AddType font/woff2 .woff2
 
 # Web app manifest media type (host default is text/plain).
 AddType application/manifest+json .webmanifest
+AddType text/markdown .md
+AddCharset UTF-8 .md
+
+SetEnvIf Request_URI "^/(index\.html)?$" CLARIMELD_HOME
 
 # One-year HSTS; no subdomains or preload.
 <IfModule mod_headers.c>
@@ -15,6 +19,10 @@ Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
 Header unset X-Content-Type-Options
 Header always set X-Content-Type-Options "nosniff"
+Header always merge Vary "Accept" env=MD_STEM
+Header always merge Vary "Accept" env=REDIRECT_MD_STEM
+Header merge Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\"" env=CLARIMELD_HOME
+Header merge Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\"" env=CLARIMELD_HOME
 </IfModule>
 
 # Canonical host: 301 www.clarimeld.com -> https://clarimeld.com, keeping path and query.
@@ -24,12 +32,22 @@ RewriteCond %{HTTP_HOST} ^www\.clarimeld\.com$ [NC]
 RewriteRule ^(.*)$ https://clarimeld.com/$1 [R=301,L]
 RewriteCond %{THE_REQUEST} "\s/+privacy\.html[\s?]" [NC]
 RewriteRule ^privacy\.html$ /privacy [R=301,L]
-RewriteRule ^privacy$ /privacy.html [L]
 RewriteCond %{THE_REQUEST} "\s/+terms\.html[\s?]" [NC]
 RewriteRule ^terms\.html$ /terms [R=301,L]
-RewriteRule ^terms$ /terms.html [L]
 RewriteCond %{THE_REQUEST} "\s/+whats-next\.html[\s?]" [NC]
 RewriteRule ^whats-next\.html$ /whats-next [R=301,L]
+
+# Select Markdown only for explicit, non-zero text/markdown ranges.
+RewriteRule ^$ - [E=MD_STEM:index]
+RewriteRule ^(?:(privacy|terms|whats-next)|(index|about|pm-os|writer-os|public-os|suite)\.html)$ - [E=MD_STEM:$1$2]
+RewriteCond %{ENV:MD_STEM} !^$
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP:Accept} "\x22(?:[^\x22\x5c]++|\x5c.)*+(?:\x22|$)(*SKIP)(*F)|(?:^|,)[[:blank:]]*text/markdown[[:blank:]]*(?:;[[:blank:]]*charset[[:blank:]]*=[[:blank:]]*(?:utf-8|\x22utf-8\x22)[[:blank:]]*)?(?:;[[:blank:]]*q[[:blank:]]*=[[:blank:]]*(?:1(?:\.0{0,3})?|0\.(?:[1-9][0-9]{0,2}|0[1-9][0-9]?|00[1-9]))[[:blank:]]*(?:;[[:blank:]]*charset[[:blank:]]*=[[:blank:]]*(?:utf-8|\x22utf-8\x22)[[:blank:]]*)?)?(?:,|$)" [NC,NV]
+RewriteCond %{HTTP:Accept} "!\x22(?:[^\x22\x5c]++|\x5c.)*+(?:\x22|$)(*SKIP)(*F)|(?:^|,)[[:blank:]]*text/markdown[[:blank:]]*(?:;[[:blank:]]*charset[[:blank:]]*=[[:blank:]]*(?:utf-8|\x22utf-8\x22)[[:blank:]]*)?;[[:blank:]]*q[[:blank:]]*=[[:blank:]]*0(?:\.0{0,3})?[[:blank:]]*(?:;[[:blank:]]*charset[[:blank:]]*=[[:blank:]]*(?:utf-8|\x22utf-8\x22)[[:blank:]]*)?(?:,|$)" [NC,NV]
+RewriteCond %{DOCUMENT_ROOT}/%{ENV:MD_STEM}.md -f
+RewriteRule ^(?:[^./]+(?:\.html)?)?$ /%{ENV:MD_STEM}.md [L]
+RewriteRule ^privacy$ /privacy.html [L]
+RewriteRule ^terms$ /terms.html [L]
 RewriteRule ^whats-next$ /whats-next.html [L]
 </IfModule>
 ErrorDocument 404 /404.html
