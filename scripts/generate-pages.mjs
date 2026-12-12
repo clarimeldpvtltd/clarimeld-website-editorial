@@ -4,6 +4,8 @@ import { writeFileSync, readFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { pageSchema } from './page-schema.mjs';
+
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUTPUT = process.argv[2] ? resolve(process.argv[2]) : ROOT;
 
@@ -35,7 +37,9 @@ const icon = (name, size = 24) =>
 const voteIcon = `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2l5 7H1z" fill="currentColor"/></svg>`;
 
 /* ----------------------------------------------------------------- shared */
-const NAV = [ ['PM OS', '/pm-os.html', 'pm-os'], ["What's next (Vision)", '/whats-next', 'whats-next'], ['About', '/#about', 'about'] ];
+const ABOUT_COPY = 'Clarimeld Private Limited is a Bengaluru company, incorporated in India on 20 July 2026 (CIN U58201KA2026PTC224510). We build software for product teams, starting with PM OS. Write to us at <a href="mailto:info@clarimeld.com">info@clarimeld.com</a>.';
+
+const NAV = [ ['PM OS', '/pm-os.html', 'pm-os'], ["What's next (Vision)", '/whats-next', 'whats-next'], ['About', '/about.html', 'about'] ];
 
 const SITE = 'https://clarimeld.com';
 const OG_IMAGE = `${SITE}/brand/og-image-1200x630.png`;
@@ -46,7 +50,7 @@ const BRAND_MARK_IMG =
 const BRAND_MARK_IMG_FOOTER =
   '<img src="/brand/clarimeld-mark.svg" srcset="/brand/clarimeld-mark-512.png 1x, /brand/clarimeld-mark-1024.png 2x" alt="" width="32" height="32" decoding="async" />';
 
-const head = ({ title, description, path }) => `<!doctype html>
+const head = ({ title, description, path, product, breadcrumb }) => `<!doctype html>
 <html lang="en" data-motion="auto">
   <head>
     <meta charset="UTF-8" />
@@ -55,6 +59,7 @@ const head = ({ title, description, path }) => `<!doctype html>
     <title>${title}</title>
     <meta name="description" content="${description}" />
     <link rel="canonical" href="${SITE}${path}" />
+    ${pageSchema({ title, description, path, product, breadcrumb })}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Clarimeld" />
     <meta property="og:title" content="${title}" />
@@ -78,6 +83,8 @@ const head = ({ title, description, path }) => `<!doctype html>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 `;
+
+const breadcrumbTrail = (label) => `<nav aria-label="Breadcrumb"><a class="crumb" href="/">Clarimeld</a> <span aria-hidden="true">›</span> <span aria-current="page">${label}</span></nav>`;
 
 const header = (page) => `    <header class="site-header">
       <div class="container header-inner">
@@ -108,7 +115,7 @@ const footer = () => `    <footer class="site-footer">
             <a class="brand-lockup" href="/">${BRAND_MARK_IMG_FOOTER}<span>Clarimeld</span></a>
             <p class="brand-tagline">${SITE_TAGLINE}</p>
           </div>
-          <nav class="footer-nav" aria-label="Footer"><a href="/pm-os.html">PM OS</a><a href="/whats-next">What's next (Vision)</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
+          <nav class="footer-nav" aria-label="Footer"><a href="/pm-os.html">PM OS</a><a href="/whats-next">What's next (Vision)</a><a href="/about.html">About</a><a href="/#contact">Contact</a></nav>
         </div><div class="footer-base">
           <p>Clarimeld Private Limited · CIN U58201KA2026PTC224510 · Registered office: 22, 1st floor, First cross, Shamanna Garden road, Konanakunte, Bengaluru, Karnataka 560062, India · <a href="mailto:info@clarimeld.com">info@clarimeld.com</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
           <p>© 2026 Clarimeld Private Limited. Clarimeld™ is a trademark of Clarimeld Private Limited.</p>
@@ -587,8 +594,12 @@ pages['index.html'] = () =>
 <li><strong>3 · Scope agreed.</strong><span>Write the PRD with what is in and what is out, linked to the decision behind it.</span></li>
 <li><strong>4 · Outcomes reviewed <span class="tag">Planned</span>.</strong><span>After release, your team reviews what happened against what it expected. It's a review practice, not an automatic report.</span></li></ol><p>Amber marks where a person decides. · Northstar Ledger is a fictional company.</p><a href="/whats-next.html#journey">See the full example across all products (Vision)</a></div></section>
 ` + accessSection() + `
-<section id="about" class="section"><div class="container"><h2 class="h2">About Clarimeld</h2><p>Clarimeld Private Limited is a Bengaluru company, incorporated in India on 20 July 2026 (CIN U58201KA2026PTC224510). We build software for product teams, starting with PM OS. Write to us at info@clarimeld.com.</p></div></section>
+<section id="about" class="section"><div class="container"><h2 class="h2">About Clarimeld</h2><p>${ABOUT_COPY}</p></div></section>
 <section class="section"><div class="container"><span class="kicker">Vision</span><h3 class="h3">What's next</h3><p>PM OS is the first step. Writer OS, Public OS and Suite are vision.</p><a href="/whats-next.html">See what's next (Vision)</a></div></section></main>
+` + footer();
+
+pages['about.html'] = () => head({ title: 'About Clarimeld | Clarimeld', description: 'Clarimeld Private Limited builds software for product teams, starting with PM OS.', path: '/about.html', breadcrumb: 'About Clarimeld' }) + header('about') + `
+<main id="main-content" tabindex="-1"><section class="section"><div class="container">${breadcrumbTrail('About Clarimeld')}<h1 class="display">About Clarimeld</h1><p class="lead">${ABOUT_COPY}</p><a class="btn btn-gradient" href="/#contact">Contact us</a></div></section></main>
 ` + footer();
 
 pages['whats-next.html'] = () => head({ title: "What's next (Vision) | Clarimeld", description: 'Writer OS, Public OS, Suite and Connector are our vision. PM OS is the first step.', path: '/whats-next' }) + header('whats-next') + `
@@ -600,14 +611,14 @@ pages['whats-next.html'] = () => head({ title: "What's next (Vision) | Clarimeld
 
 /* ---------- Product page template ---------- */
 const productPage = (cfg) =>
-  head({ title: `${cfg.name} | Clarimeld`, description: cfg.description, path: `/${cfg.id}.html` }) +
+  head({ title: `${cfg.name} | Clarimeld`, description: cfg.description, path: `/${cfg.id}.html`, product: { name: cfg.name, description: cfg.lead }, breadcrumb: cfg.name }) +
   header(cfg.id) +
   `
     <main id="main-content" tabindex="-1">
       <section class="page-hero page-hero--${cfg.key}" aria-labelledby="page-heading">
         <div class="container page-hero-grid">
           <div class="page-hero-copy">
-            <a class="crumb" href="/">← Clarimeld</a>
+            ${breadcrumbTrail(cfg.name)}
             <span class="kicker kicker--${cfg.key}">${cfg.audience}</span>
             <h1 class="display" id="page-heading">${cfg.headline}</h1>
             <p class="lead">${cfg.lead}</p>
@@ -796,6 +807,8 @@ pages['suite.html'] = () =>
     title: 'Clarimeld Suite | Clarimeld',
     description: 'Clarimeld Suite is vision: an optional link between PM OS, Writer OS and Public OS, so context can travel with the work.',
     path: '/suite.html',
+    product: { name: 'Suite', description: 'PM OS is the first step. Writer OS, Public OS and Suite are vision.' },
+    breadcrumb: 'Suite',
   }) +
   header('suite') +
   `
@@ -803,7 +816,7 @@ pages['suite.html'] = () =>
       <section class="page-hero page-hero--suite" aria-labelledby="page-heading">
         <div class="container page-hero-grid">
           <div class="page-hero-copy">
-            <a class="crumb" href="/">← Clarimeld</a>
+            ${breadcrumbTrail('Suite')}
             <span class="kicker">Vision</span>
             <h1 class="display" id="page-heading">Connect when <span class="gradient-text">you are ready.</span></h1>
             <p class="lead">PM OS is the first step. Writer OS, Public OS and Suite are vision.</p>
