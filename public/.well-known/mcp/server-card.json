@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "protocolVersion": "2025-11-25",
+  "serverInfo": {
+    "name": "com.clarimeld/public",
+    "version": "1.0.0"
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "/mcp.php"
+  },
+  "capabilities": {
+    "resources": {}
+  }
+}
