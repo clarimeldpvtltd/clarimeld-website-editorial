@@ -385,7 +385,7 @@ function clarimeldCopy(text, btn, doneLabel){
    explicitly accepts analytics, no Google script is loaded, no analytics
    cookie is set and no analytics network request is made.
    ===================================================================== */
-window.CLARIMELD_ANALYTICS_ID = 'REPLACE_WITH_OWNER_ANALYTICS_ID';
+window.CLARIMELD_ANALYTICS_ID = 'G-R9ETYN5H64';
 window.dataLayer = window.dataLayer || [];
 var clarimeldAnalyticsConsentKey = 'clarimeld-analytics-consent';
 function clarimeldAnalyticsIdIsValid(){
