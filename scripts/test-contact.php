@@ -23,7 +23,13 @@ $withoutConsent = $input; unset($withoutConsent['consent']);
 expect(contact_handle('POST', $server, $withoutConsent, $config, $allow, $send) === [400, 'Please tick the box so we can reply to you.'], 'consent required');
 foreach (['', 'no', ['yes']] as $consent) expect(contact_handle('POST', $server, array_replace($input, ['consent'=>$consent]), $config, $allow, $send)[0] === 400, 'invalid consent rejected');
 $sentValues = null;
-expect(contact_handle('POST', $server, array_replace($input, ['role'=>['ignored']]), $config, $allow, static function ($c, $v) use (&$sentValues) { $sentValues = $v; return true; })[0] === 200 && !array_key_exists('role', $sentValues), 'role ignored');
+expect(contact_handle('POST', $server, array_replace($input, ['role'=>'Product Lead']), $config, $allow, static function ($c, $v) use (&$sentValues) { $sentValues = $v; return true; })[0] === 200 && ($sentValues['role'] ?? null) === 'Product Lead', 'role captured');
+expect(contact_handle('POST', $server, array_replace($input, ['role'=>['ignored']]), $config, $allow, $send)[0] === 400, 'non-string role rejected');
+foreach (['person@gmail.com', 'person@yahoo.com', 'person@outlook.com', 'person@mailinator.com', 'person@sub.gmail.com'] as $personal) {
+    $calledPersonal = false;
+    $personalResult = contact_handle('POST', $server, array_replace($input, ['email'=>$personal]), $config, $allow, static function () use (&$calledPersonal) { $calledPersonal = true; return true; });
+    expect($personalResult[0] === 400 && !$calledPersonal, "personal/disposable email blocked: $personal");
+}
 $called = false;
 $result = contact_handle('POST', $server, array_replace($input, ['interest'=>'Foo']), $config, $allow, static function () use (&$called) { $called = true; return true; });
 expect($result[0] === 400 && !$called, 'unknown interest rejected before send');
