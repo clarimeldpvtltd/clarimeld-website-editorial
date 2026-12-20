@@ -39,6 +39,8 @@ export default defineConfig(({ command }) => {
           writerOs: resolve(__dirname, 'writer-os.html'),
           publicOs: resolve(__dirname, 'public-os.html'),
           suite: resolve(__dirname, 'suite.html'),
+          productDecisionTracking: resolve(__dirname, 'product-decision-tracking.html'),
+          prdScopeTemplate: resolve(__dirname, 'prd-scope-template.html'),
         },
       },
     },

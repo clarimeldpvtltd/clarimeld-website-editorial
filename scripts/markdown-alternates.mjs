@@ -4,6 +4,7 @@ const site = 'https://clarimeld.com';
 const cleanRoutes = new Set(['/privacy.html', '/terms.html', '/whats-next.html']);
 const groups = [
   ['Products', ['/pm-os.html', '/writer-os.html', '/public-os.html', '/suite.html', '/whats-next']],
+  ['Resources', ['/product-decision-tracking.html', '/prd-scope-template.html']],
   ['Company', ['/', '/about.html']],
   ['Optional', ['/privacy', '/terms']],
 ];
@@ -61,7 +62,7 @@ export function markdownAlternates() {
 
         const index = [
           '# Clarimeld', '',
-          '> Clarimeld builds software for product teams. PM OS is in development. Writer OS, Public OS, and Suite are vision.', '',
+          '> Clarimeld builds product life-cycle software for SaaS companies. PM OS is available now. Writer OS, Public OS, and Suite are coming soon.', '',
           'Contact: [info@clarimeld.com](mailto:info@clarimeld.com) or [use the contact form](https://clarimeld.com/#contact).',
         ];
         for (const [heading, routes] of groups) {
