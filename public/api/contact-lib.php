@@ -4,6 +4,23 @@ declare(strict_types=1);
 function contact_response(int $status, string $message): array { return [$status, $message]; }
 function contact_handle(string $method, array $server, array $data, #[\SensitiveParameter] ?array $config, callable $rateLimit, callable $send): array {
     if ($method !== 'POST') return contact_response(405, 'Please use the contact form.');
+    // G1-IPLOG TEMPORARY (Naruto 30 Nov 2026): remove in the follow-up revert. Do not ship beyond the test window.
+    try {
+        $logHome = contact_home();
+        $logDir = $logHome !== '' ? @realpath($logHome . '/clarimeld-config') : false;
+        $webroot = @realpath($server['DOCUMENT_ROOT'] ?? '');
+        if ($logDir !== false && $webroot !== false && $logDir !== $webroot && !str_starts_with($logDir . '/', rtrim($webroot, '/') . '/')) {
+            $logFile = $logDir . '/g1-iplog.txt';
+            if (!is_link($logFile)) {
+                $newLog = !file_exists($logFile);
+                $oldMask = umask(0077);
+                try {
+                    @file_put_contents($logFile, gmdate('c') . ' ' . json_encode([$server['REMOTE_ADDR'] ?? null, $server['HTTP_X_FORWARDED_FOR'] ?? null, $server['HTTP_X_REAL_IP'] ?? null]) . "\n", FILE_APPEND | LOCK_EX);
+                    if ($newLog && is_file($logFile)) @chmod($logFile, 0600);
+                } finally { umask($oldMask); }
+            }
+        }
+    } catch (Throwable $e) { }
     $origin = $server['HTTP_ORIGIN'] ?? ($server['HTTP_REFERER'] ?? '');
     $parts = parse_url($origin);
     if (!is_array($parts) || strtolower($parts['scheme'] ?? '') !== 'https' || strtolower($parts['host'] ?? '') !== 'clarimeld.com' || isset($parts['user']) || isset($parts['pass']) || (isset($parts['port']) && $parts['port'] !== 443)) return contact_response(403, 'Please submit the form from clarimeld.com.');
