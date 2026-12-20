@@ -827,3 +827,12 @@ body{text-rendering:optimizeLegibility}
 .analytics-consent-btn:focus-visible{outline:2px solid #ffc978;outline-offset:2px}
 .analytics-consent-accept{background:linear-gradient(135deg,#7c5cff,#a87fc0);border-color:transparent;color:#fff}
 @media(max-width:640px){.analytics-consent{left:12px;right:12px;bottom:12px}.analytics-consent-actions{justify-content:stretch}.analytics-consent-btn{flex:1}}
+
+/* footer link row + living wordmark (2026-12-20 audit) */
+.foot-social{max-width:none;padding-bottom:10px}
+.foot-social a{text-decoration:none}
+.foot-social a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.giant.grad{background-image:linear-gradient(94deg,#ffffff 0%,#cfc6ff 16%,#8b7cff 34%,#c084e8 52%,#e8a87c 72%,#ffc978 88%,#8b7cff 100%);background-size:300% 100%;animation:giantGrad 9s ease-in-out infinite alternate}
+@keyframes giantGrad{0%{background-position:0% 50%;filter:saturate(1.05) brightness(1)}50%{filter:saturate(1.35) brightness(1.12)}100%{background-position:100% 50%;filter:saturate(1.15) brightness(1.04)}}
+@media(max-width:640px){.eyebrow{white-space:normal}.foot-social{line-height:2}}
+@media(prefers-reduced-motion:reduce){.giant.grad{animation:none}}
