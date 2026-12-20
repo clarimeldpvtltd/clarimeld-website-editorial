@@ -6,18 +6,18 @@ Contact: [info@clarimeld.com](mailto:info@clarimeld.com) or [use the contact for
 
 ## Products
 
-- [PM OS — Available now](https://clarimeld.com/pm-os.md): [HTML page](https://clarimeld.com/pm-os.html)
-- [Writer OS — Coming soon](https://clarimeld.com/writer-os.md): [HTML page](https://clarimeld.com/writer-os.html)
-- [Public OS — Coming soon](https://clarimeld.com/public-os.md): [HTML page](https://clarimeld.com/public-os.html)
-- [Suite & Connector — Coming soon](https://clarimeld.com/suite.md): [HTML page](https://clarimeld.com/suite.html)
-- [What’s next — Coming soon](https://clarimeld.com/whats-next.md): [HTML page](https://clarimeld.com/whats-next)
+- [Clarimeld PM OS — Available Now | Product Decision Tracking](https://clarimeld.com/pm-os.md): [HTML page](https://clarimeld.com/pm-os.html)
+- [Clarimeld Writer OS — Coming Soon | Editorial Studio](https://clarimeld.com/writer-os.md): [HTML page](https://clarimeld.com/writer-os.html)
+- [Clarimeld Public OS — Coming Soon | Ideas, Roadmap &amp; Changelog](https://clarimeld.com/public-os.md): [HTML page](https://clarimeld.com/public-os.html)
+- [Clarimeld Suite &amp; Connector — Coming Soon](https://clarimeld.com/suite.md): [HTML page](https://clarimeld.com/suite.html)
+- [Clarimeld — What’s Next | Writer OS, Public OS &amp; Suite](https://clarimeld.com/whats-next.md): [HTML page](https://clarimeld.com/whats-next)
 
 ## Company
 
-- [Clarimeld PM OS — Product Decision Tracking &amp; PRD Scope Management](https://clarimeld.com/index.md): [HTML page](https://clarimeld.com/)
-- [About Clarimeld](https://clarimeld.com/about.md): [HTML page](https://clarimeld.com/about.html)
+- [Clarimeld — PM OS for Product Decision Tracking &amp; PRD Scope](https://clarimeld.com/index.md): [HTML page](https://clarimeld.com/)
+- [Clarimeld — About Clarimeld Private Limited, Bengaluru](https://clarimeld.com/about.md): [HTML page](https://clarimeld.com/about.html)
 
 ## Optional
 
-- [Privacy Policy](https://clarimeld.com/privacy.md): [HTML page](https://clarimeld.com/privacy)
-- [Terms](https://clarimeld.com/terms.md): [HTML page](https://clarimeld.com/terms)
+- [Clarimeld — Privacy Policy](https://clarimeld.com/privacy.md): [HTML page](https://clarimeld.com/privacy)
+- [Clarimeld — Terms](https://clarimeld.com/terms.md): [HTML page](https://clarimeld.com/terms)

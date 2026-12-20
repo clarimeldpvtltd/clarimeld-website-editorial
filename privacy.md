@@ -56,11 +56,11 @@ We do not sell personal data, use it for advertising, or make automated decision
 
 ## 3\. Cookies, tracking and fonts
 
-Our hosting provider's network may set one strictly necessary security cookie (`hcdn`) when it checks for automated traffic. It lasts only for your browser session and is not used for tracking or analytics. We set no other cookies and use no analytics, advertising or tracking tools. The site does not load scripts or fonts from other companies; our fonts are served from our own site.
+Our hosting provider's network may set one strictly necessary security cookie (`hcdn`) when it checks for automated traffic. It lasts only for your browser session and is not used for tracking or analytics. We use Google Analytics 4 only if you choose “Accept analytics” in the consent banner: until you accept, its script is not loaded and no analytics cookies are set. If you accept, Google may set analytics cookies (such as `_ga`) and receive page and event data such as pages viewed, call-to-action clicks, scroll depth, section views and the topic and team-size category of a form submission. We do not send your name, email address, company, role, tools or message to Google Analytics, and we do not use it for advertising. Your consent choice is stored in your browser's local storage (`clarimeld-analytics-consent`) so we do not ask on every page. Our fonts are served from our own site.
 
 If you use the "Pause motion" button, your browser remembers that choice in its own session storage (`clarimeld-motion`) until you close the tab. It stays on your device and is not sent to us.
 
-If we ever add analytics or other cookies, we will update this policy first and, where the law needs it, ask for your consent before setting them.
+If we add other analytics or cookies, we will update this policy first and, where the law needs it, ask for your consent before setting them.
 
 ## 4\. Who handles the data for us
 
@@ -78,17 +78,17 @@ Hosts the site, runs the form, keeps server logs
 
 Form contents in transit, technical request data, the IP hash
 
-**Google** (Google Workspace email)
+**Google** (Google Workspace email and, only with your consent, Google Analytics 4)
 
-Sends form messages to, and stores them in, our info@clarimeld.com mailbox, along with emails you send us
+Sends form messages to, and stores them in, our info@clarimeld.com mailbox, along with emails you send us; measures website visits and events only if you accept analytics
 
-Form contents and emails
+Form contents and emails; if you accept analytics, page/event data and analytics cookie identifiers
 
 This website does not use any other provider. We may also share personal data where the law requires it, for example with a court, regulator or law-enforcement agency acting lawfully, or to protect our legal rights.
 
 ## 5\. Data stored outside India
 
-Our website host, Hostinger, keeps the site, the form and its logs in India, with backups in Singapore. Google Workspace (Gmail) handles the mail sent to info@clarimeld.com, including form messages, as our processor. Google may store this data in its data centres outside India, because our plan does not let us choose where it is stored. The DPDP Act allows this, except to countries the Central Government restricts by notification. We will not send personal data to a restricted country.
+Our website host, Hostinger, keeps the site, the form and its logs in India, with backups in Singapore. Google Workspace (Gmail) handles the mail sent to info@clarimeld.com, including form messages, as our processor. If you accept analytics, Google Analytics may also process page/event data outside India. Google may store this data in its data centres outside India, because our plan does not let us choose where it is stored. The DPDP Act allows this, except to countries the Central Government restricts by notification. We will not send personal data to a restricted country.
 
 ## 6\. How long we keep it
 
