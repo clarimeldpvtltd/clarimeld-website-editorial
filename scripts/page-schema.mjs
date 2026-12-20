@@ -3,6 +3,7 @@ const organization = {
   '@type': 'Organization',
   '@id': site + '/#organization',
   name: 'Clarimeld',
+  alternateName: 'Clarimeld Private Limited',
   legalName: 'Clarimeld Private Limited',
   url: site + '/',
   logo: site + '/brand/clarimeld-logo-512.png',
@@ -15,7 +16,7 @@ const organization = {
     addressRegion: 'Karnataka',
     addressCountry: 'IN',
   },
-  sameAs: ['https://www.linkedin.com/company/clarimeld-pvt-ltd/', 'https://x.com/clarimeldpvtltd'],
+  sameAs: ['https://www.linkedin.com/company/clarimeld-pvt-ltd/', 'https://x.com/clarimeldpvtltd', 'https://www.producthunt.com/@super_admin8'],
 };
 
 export function pageSchema({ title, description, path, product, breadcrumb }) {
@@ -48,7 +49,8 @@ export function pageSchema({ title, description, path, product, breadcrumb }) {
       '@type': 'BreadcrumbList',
       '@id': url + '#breadcrumb',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Clarimeld', item: site + '/' },
+        { '@type': 'ListItem', position: 1, name: 'Clarimeld',
+  alternateName: 'Clarimeld Private Limited', item: site + '/' },
         { '@type': 'ListItem', position: 2, name: breadcrumb, item: url },
       ],
     };

@@ -31,7 +31,7 @@ for (const route of ['/', '/about.html', '/whats-next', '/privacy', '/terms', ..
     '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressRegion: 'Karnataka', addressCountry: 'IN',
   });
   assert.equal(org.telephone, undefined);
-  assert.deepEqual(org.sameAs, ['https://www.linkedin.com/company/clarimeld-pvt-ltd/', 'https://x.com/clarimeldpvtltd']);
+  assert.deepEqual(org.sameAs, ['https://www.linkedin.com/company/clarimeld-pvt-ltd/', 'https://x.com/clarimeldpvtltd', 'https://www.producthunt.com/@super_admin8']); assert.equal(org.alternateName, 'Clarimeld Private Limited');
   assert.ok(!data['@graph'].some(entity => [].concat(entity['@type']).includes('FAQPage')));
   if (products.has(route)) {
     const [name, status] = products.get(route);
