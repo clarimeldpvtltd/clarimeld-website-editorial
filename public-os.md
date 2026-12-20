@@ -1,40 +1,68 @@
-[Clarimeld](https://clarimeld.com/)  Public OS
+Coming soon
 
-Vision
+### Public OS — hear customers, choose who hears back
 
-# Hear customers. Share what is next.
+A customer-facing hub that bookends the cycle: ideas and votes in; roadmap, changelog and **deliberate sends** out; replies back.
 
-Public OS is vision: collect ideas, curate a roadmap, publish changelogs, and decide who hears about each release.
+**Public OS · Deliberate sends** Illustration
 
-[Contact us](https://clarimeld.com/#contact) [What's next (Vision)](https://clarimeld.com/whats-next)
+Requesters
 
-Illustration. Northstar Ledger is a fictional company.
+People who asked for this change
 
-How it flows
+Separate group
 
-## From idea to update.
+Followers
 
-1.  **Ideas** Requests, votes, comments
-2.  **Moderate** Review, merge, keep it civil
-3.  **Roadmap** Curated by your leaders
-4.  **Changelog** Authored and published by you
-5.  **Send** Review recipients, then send
+People who chose to keep up
 
-Deliberate sends
+Separate group
 
-## Different people. Different updates.
+Eligible recipients
 
--   **Requesters** Asked for something.
+Reviewed by you before any send — owners & admins, not every member
+
+You review
+
+Publishing the changelog
+
+Emails no one. Publish and send are separate acts.
+
+Deliberate
+
+Fictional illustration.
+
+1.  01**Ideas** 
     
--   **Followers** Chose to keep up.
+    Requests, votes and comments from customers — a vote is a signal, not a promise.
     
--   **Eligible recipients** Reviewed by you before any send.
+2.  02**Moderate** 
+    
+    Review, merge duplicates, keep discussion civil and on topic.
+    
+3.  03**Roadmap** 
+    
+    Curated by your leaders. It shows intention, never a launch date.
+    
+4.  04**Changelog** 
+    
+    Authored and published by you. Nothing publishes by itself.
+    
+5.  05**Send** 
+    
+    Review the eligible recipients, then send — replies return for the next round.
     
 
--   **A vote is not a promise** Roadmaps share intent, not launch dates.
--   **A person sends** Publishing never emails anyone. You review, then send.
--   **Works alone** Public OS is vision, and would be meant to work on its own. Writer OS and Suite are also vision.
+#### Who it is for
 
-## Public OS is vision. Interested in PM OS?
+Leaders who curate the roadmap, moderators and triage, the comms lead — and the customers who post, vote and reply.
 
-Start with PM OS. [Contact us](https://clarimeld.com/#contact)
+#### Who decides
+
+People moderate, curate, publish and choose recipients. Replies never commit the roadmap.
+
+#### On its own
+
+Works standalone — a changelog can be written directly here, without Writer OS.
+
+[Join the Public OS waitlist ↗](https://clarimeld.com/#contact)

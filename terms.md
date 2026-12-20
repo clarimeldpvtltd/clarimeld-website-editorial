@@ -1,6 +1,6 @@
 # Website Terms of Use
 
-Last updated: 30 November 2026 · Version: 1.0
+Last updated: 20 December 2026 · Version: 1.0
 
 Published pending advocate review.
 
@@ -12,13 +12,13 @@ These terms apply to your use of **clarimeld.com** (the "site"), which is run by
 
 The site tells you about Clarimeld and our products. It is for general information only. Nothing on it is an offer, a contract, or professional advice. Any use of our products needs a separate written agreement with us, and that agreement governs, not this site.
 
-## 3\. Products shown as "Vision"
+## 3\. Product availability
 
-**PM OS** is the product we are building first. **Writer OS, Public OS, Suite and Connector are shown as "Vision".** They are ideas for future products. They are **not available**, and we do not promise that they will be built, released, or work as described. Descriptions of features, connections between products, and timelines may change or be dropped without notice. Please do not rely on a Vision item when making a buying or business decision. **Everything on our "What's next" page, and on any page it links to that is marked "Vision", is Vision in this sense**, whether or not each item carries the label.
+**PM OS is available now.** **Writer OS, Public OS, Suite and Connector are coming soon.** Descriptions of coming-soon products may change before release, and no release date is promised. Any use of a product needs a separate written agreement with us.
 
 ## 4\. Illustrations and the fictional example
 
-Screens, flows and data on the site are **illustrations**. **"Northstar Ledger" is a fictional company**, and any resemblance to a real business or person is unintended. Illustrations may show Vision features, and they do not show actual results or customers.
+Screens, flows and data on the site are **illustrations**. The workspace-roles example is fictional, and any resemblance to a real business or person is unintended. Illustrations may show coming-soon features, and they do not show actual results or customers.
 
 ## 5\. Other companies' names
 

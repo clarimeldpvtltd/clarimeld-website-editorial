@@ -1,241 +1,109 @@
-[Clarimeld](https://clarimeld.com/)  Suite
+\[ Suite · Coming soon \]
 
-Vision
+## The thread travels.  
+A person passes it.
 
-# Connect when you are ready.
+Suite links the three — optionally. Each team keeps its own workspace; context moves only when someone passes it on.
 
-PM OS is the first step. Writer OS, Public OS and Suite are vision.
+\[ 01 \]
 
-[Contact us](https://clarimeld.com/#contact) [What's next (Vision)](https://clarimeld.com/whats-next)
+### Public OS → PM OSFeedback ingestion
 
-[Public OS (Vision)](https://clarimeld.com/public-os.html)
+What travels**Customer signals**
 
-Hear customers, share what is next
+A PM brings themes into discovery — or uses their own notes.
 
-[PM OS](https://clarimeld.com/pm-os.html)
+\[ 02 \]
 
-Decide what to build and why
+### PM OS → Writer OSBoundary feed
 
-[Writer OS (Vision)](https://clarimeld.com/writer-os.html)
+What travels**Agreed scope**
 
-Write with the sources beside you
+The locked scope, pinned beside the draft.
 
-PM OS is meant to work on its own. Writer OS, Public OS and Suite are vision.
+\[ 03 \]
 
-## Starting with PM OS.
+### Writer OS → Public OSRelease communication
 
- 
+What travels**The release note**
 
-Starting with PM OS. Writer OS, Public OS and Suite are vision.
+Reviewed by a comms lead, then published.
 
-Vision
+\[ 04 \]
 
-## Follow one example
+### Public OS → PM OSClosed-loop feedback
 
-A fictional feature request, from a customer idea to a customer update. Pick a step, or open the optional branches.
+What travels**Customer replies**
 
-### PM OS
+Tagged for the next round. Never auto-committed.
 
-Decide what to build and why5 stages
+\[ Guardrails \]
 
-1.  [1Discovery and signals](https://clarimeld.com/suite.html#journey-panel-1)
-2.  [2Strategy and trade-offs](https://clarimeld.com/suite.html#journey-panel-2)
-3.  [3PRDs and agreed boundaries](https://clarimeld.com/suite.html#journey-panel-3)
-4.  [4Execution coordination](https://clarimeld.com/suite.html#journey-panel-4)
-5.  [5Outcomes and insights](https://clarimeld.com/suite.html#journey-panel-10)
+## Trust is  
+the rulebook.
 
-Works on its own
+Nothing commits itself. People decide — at every step.
 
-### Writer OS (Vision)
+\[ 01 \]
 
-Write with the sources beside you4 stages
+### A vote is a signal, not a promise
 
-1.  [1Intake and briefs](https://clarimeld.com/suite.html#journey-panel-5)
-2.  [2Primary sources](https://clarimeld.com/suite.html#journey-panel-5)
-3.  [3Voice and scope checks](https://clarimeld.com/suite.html#journey-panel-6)
-4.  [4Editorial checkpoints and packaging](https://clarimeld.com/suite.html#journey-panel-6)
+Votes inform discovery. They never commit your roadmap.
 
-Vision
+\[ 02 \]
 
-### Public OS (Vision)
+### A roadmap shows intention, not a launch date
 
-Hear customers, share what is next6 stages
+Intent, shared openly. Not a date to be held to.
 
-1.  [1Ideas and voting](https://clarimeld.com/suite.html#journey-panel-0)
-2.  [2Discussion and moderation](https://clarimeld.com/suite.html#journey-panel-0)
-3.  [3Curated public roadmap](https://clarimeld.com/suite.html#journey-panel-3)
-4.  [4Published changelogs](https://clarimeld.com/suite.html#journey-panel-7)
-5.  [5Deliberate cohort sends](https://clarimeld.com/suite.html#journey-panel-8)
-6.  [6Closed-loop feedback](https://clarimeld.com/suite.html#journey-panel-9)
+\[ 03 \]
 
-Vision
+### Publishing never emails anyone
 
-### Optional links through Suite
+Publish and send are separate acts. You review, then send.
 
-4 links
+\[ 04 \]
 
--   [Public OS **→**   PM OSFeedback ingestion](https://clarimeld.com/suite.html#journey-panel-1)
--   [PM OS **→**   Writer OSBoundary feed](https://clarimeld.com/suite.html#journey-panel-5)
--   [Writer OS **→**   Public OSRelease communication](https://clarimeld.com/suite.html#journey-panel-7)
--   [Public OS **→**   PM OSClosed-loop feedback](https://clarimeld.com/suite.html#journey-panel-9)
+### Flags are advice; editors verify
 
-          
+Checks advise. People verify every claim.
 
-### 1\. Customers ask
+\[ 05 \]
 
-Customers post ideas and vote. Your team moderates. A vote is a signal, not a promise.
+### A person decides at every handoff
 
-Starts in Public OS
+Every link optional. A named person acts at each one.
 
-Optional branch: Discussion and moderation
+\[ 06 \]
 
-Your team merges duplicates and keeps threads on topic.
+### Each product works on its own
 
-### 2\. Signals come together
+No bundle required. Each stands on its own.
 
-A product manager groups feedback, support tickets and customer notes, then judges what matters. A person decides.
+Coming soon
 
-Optional link: Public OS → PM OS
+### Connector — link your stack
 
-PM OS works from your own notes and tickets too. It does not need Public OS.
+Link Clarimeld to the tools your teams already use — from the call where a signal surfaces to the send that closes the loop.
 
-### 3\. Options weighed
+#### Meet & decide
 
-The team compares approaches and records options and rationale.
+Gong Google MeetLoomMicrosoft Teams Slack Zoom
 
-Inside PM OS
+#### Plan & build
 
-### 4\. Scope agreed
+Asana Confluence FigmaGitHubGitLab Google Drive JiraLinearMiroNotion
 
-The product lead documents scope in a PRD.
+#### Listen & support
 
-Inside PM OS
+AmplitudeDiscordFreshdeskHelp ScoutHubSpotIntercomSalesforceZendesk
 
-Optional branch: Curated roadmap · Public OS
+#### Publish & market
 
-Leaders choose which items customers can see. A roadmap card shows intention, not a launch date.
+Contentful Customer.ioGhostGitBookMailchimp PostmarkSanity SendGridWebflowWordPress
 
-### 5\. Delivery coordinated · Planned
+#### Automate & connect
 
-Teams coordinate the work toward a release. Clarimeld does not build or deploy anything.
+Maken8nOktaSegmentWebhooks & APIZapier
 
-Inside PM OS
-
-### 6\. Brief and sources
-
-A writer starts from a brief and pins the sources beside the draft, such as the agreed scope.
-
-Optional link: PM OS → Writer OS
-
-Writer OS projects start from a brief. They do not need a PRD.
-
-### 7\. Draft checked and packed
-
-Advisory flags help editors spot claims outside the sources or scope. The draft can then be packed as an article, notes or an email kit.
-
-Inside Writer OS
-
-Optional branch: Packs without a sign-off
-
-Making a pack does not need a software approval step. Editors still check the claims.
-
-### 8\. Release note published
-
-The release note moves to Public OS. A person reviews it and publishes it. Nothing publishes by itself.
-
-Optional link: Writer OS → Public OS
-
-You can also write a changelog directly in Public OS.
-
-### 9\. You choose who hears
-
-Publishing does not email anyone. Review the eligible recipients, then send.
-
-Optional step in Public OS
-
-Optional branch: Who is eligible
-
-Requesters, followers and eligible recipients are separate groups.
-
-### 10\. Replies come back
-
-Customer replies are logged for the next round of discovery. They do not commit your roadmap.
-
-Optional link: Public OS → PM OS
-
-Optional branch: Not every reply starts new work
-
-A person decides which replies become evidence for a future cycle.
-
-### 11\. Outcomes reviewed · Planned
-
-The product team reviews replies and observations against what it expected. It is a review practice, not an automatic report.
-
-Inside PM OS · closes the loop
-
-Step 1 of 11
-
-Amber marks where a person decides Every link between products is optional Northstar Ledger is a fictional company
-
-What travels
-
-## Four optional links, in vision.
-
--   Public OSPM OS
-    
-    **Customer signals** 
-    
-    A product manager brings feedback themes into discovery.
-    
-    Person decides
--   PM OSWriter OS
-    
-    **Agreed scope** 
-    
-    A writer pins the locked scope snapshot beside the draft.
-    
-    Person decides
--   Writer OSPublic OS
-    
-    **Release note** 
-    
-    A comms lead loads the draft, then reviews and publishes it.
-    
-    Person decides
--   Public OSPM OS
-    
-    **Customer replies** 
-    
-    A triage lead tags replies for the next round of discovery.
-    
-    Person decides
-
-Connector
-
-## Where Connector could reach
-
-Our vision: Connector would link Clarimeld with the tools your teams already use. Each product works on its own.
-
--   Confluence
--   Contentful
--   Ghost
--   GitHub
--   Google Drive
--   HubSpot
--   Intercom
--   Jira
--   Linear
--   Microsoft Teams
--   Notion
--   Postmark
--   SendGrid
--   Slack
--   Webflow
--   WordPress
--   Zendesk
-
-Examples of tools teams use, not a list of available or committed connections. Names belong to their owners; Clarimeld is not affiliated with or endorsed by them.
-
-## Suite is vision. Interested in PM OS?
-
-Start with PM OS. [Contact us](https://clarimeld.com/#contact)
+Examples of tools teams use — the connections Connector is coming to. Names belong to their owners; Clarimeld is not affiliated with or endorsed by them.

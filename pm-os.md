@@ -1,29 +1,68 @@
-[Clarimeld](https://clarimeld.com/)  PM OS
+Available now
 
-For product teams with 3 or more PMs
+### PM OS — from scattered signals to agreed scope
 
-# From scattered signals to agreed scope.
+Product decision tracking and PRD scope management in one place: gather customer signals, compare options, **record why you chose**, and agree PRD scope — so the rationale survives every handoff.
 
-Gather evidence, compare options, record why, and keep scope clear. PM OS is in development.
+**PM OS · Decision record** Illustration
 
-[Contact us](https://clarimeld.com/#contact) [What's next (Vision)](https://clarimeld.com/whats-next)
+Theme: delegating workspace administration
 
-Illustration. Northstar Ledger is a fictional company.
+Feedback, support tickets and customer notes, grouped
 
-How it flows
+For review
 
-## Five steps, one thread.
+A · Predefined admin / editor / viewer roles
 
-1.  **Signals** Feedback and notes in one place
-2.  **Options** Compare approaches, record why
-3.  **Scope** PRDs with what is in and out
-4.  **Delivery · Planned** Coordinate work toward a release
-5.  **Outcomes · Planned** Review response after release
+Reason recorded on the decision
 
--   **Your team decides** Product managers write and decide every decision record.
--   **Options and rationale** Record options and rationale.
--   **Works alone** PM OS is meant to work on its own. Writer OS, Public OS and Suite are vision.
+Chosen
 
-## Interested in PM OS?
+B · Fully custom permission builder
 
-Start with PM OS. [Contact us](https://clarimeld.com/#contact)
+Reason recorded on the decision
+
+Not chosen
+
+PRD scope — in, out, locked
+
+Linked to the decision record
+
+Locked
+
+Fictional illustration. Not a customer, result or shipping screen.
+
+1.  01**Signals** 
+    
+    Feedback, support notes and requests in one place. A PM judges what matters.
+    
+2.  02**Options** 
+    
+    Approaches compared on one decision — chosen and not chosen, each with its reason.
+    
+3.  03**Scope** 
+    
+    A PRD with in and out, linked to the decision. Agreed, then locked.
+    
+4.  04**Delivery** 
+    
+    Coordinate work toward a release. Clarimeld does not build or deploy anything.
+    
+5.  05**Outcomes** 
+    
+    Review what happened against what you expected — a practice, not an automatic report.
+    
+
+#### Who it is for
+
+Product teams with **3 or more PMs** at SaaS companies — and the product lead who owns the call.
+
+#### Who decides
+
+A product manager judges the signals; the product lead decides options and scope.
+
+#### On its own
+
+Works from your own notes and tickets. It does not need Public OS — or anything else.
+
+[Book a demo ↗](https://clarimeld.com/#contact)[See how pricing works ↓](https://clarimeld.com/#pricing)

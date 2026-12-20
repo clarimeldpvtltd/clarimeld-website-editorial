@@ -1,7 +1,24 @@
-[Clarimeld](https://clarimeld.com/)  About Clarimeld
+\[ About \]
 
-# About Clarimeld
+## Now, tell us  
+your story.
 
-Clarimeld Private Limited is a Bengaluru company, incorporated in India on 20 July 2026 (CIN U58201KA2026PTC224510). We build software for product teams, starting with PM OS. Write to us at [info@clarimeld.com](mailto:info@clarimeld.com).
+Clarimeld Private Limited is a Bengaluru company building software for SaaS companies across the **complete product life cycle**. PM OS is where the thread starts today.
 
-[Contact us](https://clarimeld.com/#contact)
+info@clarimeld.com [Book a demo](https://clarimeld.com/#contact)
+
+Company
+
+Clarimeld Private Limited
+
+Location
+
+Bengaluru, Karnataka, India
+
+Incorporated
+
+20 July 2026
+
+CIN
+
+U58201KA2026PTC224510

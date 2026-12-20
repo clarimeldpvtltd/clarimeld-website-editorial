@@ -1,29 +1,64 @@
-[Clarimeld](https://clarimeld.com/)  Writer OS
+Coming soon
 
-Vision
+### Writer OS — draft with the sources beside you
 
-# Write with the sources beside you.
+An editorial studio for briefs, drafts and review. Claim only what was agreed — **no PRD required** to start.
 
-Writer OS is vision: an editorial studio for briefs, drafts and review, without needing a PRD.
+**Writer OS · Sources & checks** Illustration
 
-[Contact us](https://clarimeld.com/#contact) [What's next (Vision)](https://clarimeld.com/whats-next)
+Brief: release note and help article — workspace roles
 
-Illustration. Northstar Ledger is a fictional company.
+Briefs, calendars and campaigns in one intake
 
-How it flows
+Brief
 
-## From brief to finished piece.
+Pinned beside the draft
 
-1.  **Briefs** Briefs, calendars, campaigns
-2.  **Sources** Primary documents beside the draft
-3.  **Draft** Write with context in view
-4.  **Checks** Advisory flags for tone and scope
-5.  **Formats** Articles, notes, email kits
+Agreed scope · Help-centre page · Support notes
 
--   **Editors decide** Flags are advice. People verify claims and citations.
--   **Would run standalone** Planned to start from a brief, with no product spec needed.
--   **Links when useful** Optional links through Suite are vision, if you want them.
+Primary sources
 
-## Writer OS is vision. Interested in PM OS?
+**Advisory flag:** “Create your own custom roles” sits outside the agreed scope.
 
-Start with PM OS. [Contact us](https://clarimeld.com/#contact)
+Pack into formats
+
+Help article · Release note · Email kit
+
+Formats
+
+Fictional illustration.
+
+1.  01**Briefs** 
+    
+    Intake for briefs, calendars and campaigns — the starting point, not a spec.
+    
+2.  02**Sources** 
+    
+    Primary documents pinned beside the draft, in view while you write.
+    
+3.  03**Draft** 
+    
+    Write with the context beside you, not in another tab or team’s memory.
+    
+4.  04**Checks** 
+    
+    Advisory flags for tone and scope — a claim outside the sources gets caught.
+    
+5.  05**Formats** 
+    
+    Package into articles, release notes and email kits. No software sign-off needed.
+    
+
+#### Who it is for
+
+Writers, editors and content teams turning an agreed change — or any brief — into accurate published material.
+
+#### Who decides
+
+Editors review every flag and verify every claim and citation before packing.
+
+#### On its own
+
+Runs standalone from a brief. Suite links to PM OS scope only when useful.
+
+[Join the Writer OS waitlist ↗](https://clarimeld.com/#contact)

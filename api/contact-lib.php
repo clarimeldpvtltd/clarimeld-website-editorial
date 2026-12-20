@@ -9,24 +9,34 @@ function contact_handle(string $method, array $server, array $data, #[\Sensitive
     if (!is_array($parts) || strtolower($parts['scheme'] ?? '') !== 'https' || strtolower($parts['host'] ?? '') !== 'clarimeld.com' || isset($parts['user']) || isset($parts['pass']) || (isset($parts['port']) && $parts['port'] !== 443)) return contact_response(403, 'Please submit the form from clarimeld.com.');
     if (!empty($data['website'])) return contact_response(400, 'Unable to submit.');
     if (($data['consent'] ?? null) !== 'yes') return contact_response(400, 'Please tick the box so we can reply to you.');
-    foreach (['name', 'email', 'company', 'interest', 'message'] as $field) if (isset($data[$field]) && !is_string($data[$field])) return contact_response(400, 'Please check your details.');
+    foreach (['name', 'email', 'company', 'role', 'team_size', 'interest', 'tools', 'message'] as $field) if (isset($data[$field]) && !is_string($data[$field])) return contact_response(400, 'Please check your details.');
     $rawEmail = $data['email'] ?? '';
     $cleanEmail = str_replace(["\r", "\n"], '', $rawEmail);
     if ($cleanEmail !== $rawEmail) return contact_response(400, 'Please check your name, email and message.');
     $data['email'] = $cleanEmail;
     $values = [];
-    foreach (['name'=>120, 'email'=>254, 'company'=>160, 'interest'=>20, 'message'=>5000] as $field=>$limit) {
+    foreach (['name'=>120, 'email'=>254, 'company'=>160, 'role'=>120, 'team_size'=>40, 'interest'=>60, 'tools'=>240, 'message'=>4000] as $field=>$limit) {
         $values[$field] = trim($data[$field] ?? '');
         if (strlen($values[$field]) > $limit) return contact_response(400, 'Please shorten your details and try again.');
     }
     // Legacy: 'Pilot' was removed from the form (Sensei's no-outreach hold); old cached pages may still send it, so it's accepted as a blank interest. Remove after 30 Dec 2026 (cleanup card).
     if ($values['interest'] === 'Pilot') $values['interest'] = '';
-    if ($values['name'] === '' || $values['message'] === '' || !filter_var($values['email'], FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n\x00-\x1f\x7f]/', $values['email']) || preg_match('/[\r\n\x00-\x1f\x7f]/', $values['name']) || !in_array($values['interest'], ['', 'PM OS', 'Partnership', 'Other'], true)) return contact_response(400, 'Please check your name, email and message.');
+    if ($values['name'] === '' || $values['message'] === '' || !filter_var($values['email'], FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n\x00-\x1f\x7f]/', $values['email']) || preg_match('/[\r\n\x00-\x1f\x7f]/', $values['name']) || !in_array($values['interest'], ['', 'Book a demo', 'PM OS pricing', 'PM OS (available now)', 'Writer OS waitlist (coming soon)', 'Public OS waitlist (coming soon)', 'Suite (coming soon)', 'PM OS', 'Partnership', 'Other'], true) || !in_array($values['team_size'], ['', '1 PM', '2 PMs', '3–5 PMs', '6–10 PMs', '10+ PMs', 'No PMs yet / other team'], true) || contact_personal_email($values['email'])) return contact_response(400, 'Please check your name, email and message.');
     if (!$config || empty($config['password'])) return contact_response(503, 'The form is unavailable. Please email info@clarimeld.com directly.');
     if (!$rateLimit($server['REMOTE_ADDR'] ?? '')) return contact_response(429, 'Too many requests. Please try again later or email info@clarimeld.com.');
     try { if (!$send($config, $values)) throw new RuntimeException(); }
     catch (Throwable $e) { return contact_response(503, 'The form could not send. Please email info@clarimeld.com directly.'); }
     return contact_response(200, 'Thank you. Your message has been sent.');
+}
+
+
+/** Personal/free/disposable mailbox domains may not submit; company/workspace domains only. */
+function contact_personal_email(string $email): bool {
+    $domain = strtolower(substr(strrchr($email, '@') ?: '', 1));
+    if ($domain === '') return true;
+    $blocked = ['gmail.com','googlemail.com','yahoo.com','yahoo.in','ymail.com','outlook.com','hotmail.com','live.com','msn.com','icloud.com','me.com','mac.com','proton.me','protonmail.com','aol.com','zoho.com','rediffmail.com','gmx.com','yandex.com','mail.com','mailinator.com','guerrillamail.com','10minutemail.com','tempmail.com','temp-mail.org','yopmail.com','throwaway.email','sharklasers.com','getnada.com','dispostable.com','fakeinbox.com','trashmail.com','mintemail.com','mytemp.email','tempinbox.com','emailondeck.com','moakt.com','inboxkitten.com'];
+    foreach ($blocked as $b) { if ($domain === $b || str_ends_with($domain, '.' . $b)) return true; }
+    return (bool) preg_match('/(^|[.-])(tempmail|temp-mail|disposable|throwaway|mailinator|yopmail|guerrilla)/', $domain);
 }
 
 /**

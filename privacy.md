@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last updated:** 30 November 2026 · **Version:** 1.0
+**Last updated:** 20 December 2026 · **Version:** 1.0
 
 Published pending advocate review.
 
