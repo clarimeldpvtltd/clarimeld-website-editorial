@@ -21,8 +21,8 @@ if ($config !== null) $config = contact_apply_password($config, getenv('CLARIMEL
         $mail->isSMTP(); $mail->Host = $config['host']; $mail->Port = 587; $mail->SMTPSecure = 'tls'; $mail->SMTPAuth = true;
         $mail->Username = $config['username']; $mail->Password = $config['password']; $mail->Timeout = 15;
         $mail->CharSet = 'UTF-8'; $mail->setFrom($config['from'], 'Clarimeld Website'); $mail->addAddress($config['to']); $mail->addReplyTo($v['email'], $v['name']);
-        $mail->Subject = 'Website contact';
-        $mail->Body = "Name: {$v['name']}\nEmail: {$v['email']}\nCompany: {$v['company']}\nInterest: {$v['interest']}\n\nMessage:\n{$v['message']}";
+        $mail->Subject = 'Clarimeld enquiry — ' . ($v['interest'] ?: 'Other') . ' — ' . $v['company'];
+        $mail->Body = "Name: {$v['name']}\nWork email: {$v['email']}\nCompany: {$v['company']}\nRole: {$v['role']}\nTeam size: {$v['team_size']}\nInterest: {$v['interest']}\nTools/pain: {$v['tools']}\n\nMessage:\n{$v['message']}";
         return $mail->send();
     });
 http_response_code($status);
