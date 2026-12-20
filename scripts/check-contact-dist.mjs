@@ -21,11 +21,24 @@ assert.match(privacy, /<link rel="canonical" href="https:\/\/clarimeld\.com\/pri
 assert.match(privacy, /<meta property="og:url" content="https:\/\/clarimeld\.com\/privacy"/);
 assert.equal((privacy.match(/<table\b/g) || []).length, 2, 'privacy tables present');
 assert.equal((privacy.match(/<h2\b/g) || []).length, 13, 'privacy sections present');
-assert.ok(privacy.includes("Our hosting provider's network may set one strictly necessary security cookie (<code>hcdn</code>) when it checks for automated traffic. It lasts only for your browser session and is not used for tracking or analytics. We set no other cookies and use no analytics, advertising or tracking tools. The site does not load scripts or fonts from other companies; our fonts are served from our own site."), 'draft 25 v0.6.3 cookie paragraph');
-assert.ok(privacy.includes('If we ever add analytics or other cookies, we will update this policy first and, where the law needs it, ask for your consent before setting them.'), 'draft 25 v0.6.3 future cookies paragraph');
+assert.ok(privacy.includes("Our hosting provider's network may set one strictly necessary security cookie (<code>hcdn</code>) when it checks for automated traffic. It lasts only for your browser session and is not used for tracking or analytics. We use Google Analytics 4 only if you choose “Accept analytics” in the consent banner: until you accept, its script is not loaded and no analytics cookies are set. If you accept, Google may set analytics cookies (such as <code>_ga</code>) and receive page and event data such as pages viewed, call-to-action clicks, scroll depth, section views and the topic and team-size category of a form submission. We do not send your name, email address, company, role, tools or message to Google Analytics, and we do not use it for advertising. Your consent choice is stored in your browser's local storage (<code>clarimeld-analytics-consent</code>) so we do not ask on every page. Our fonts are served from our own site."), 'consent-gated GA4 cookie paragraph');
+assert.ok(privacy.includes('If we add other analytics or cookies, we will update this policy first and, where the law needs it, ask for your consent before setting them.'), 'future cookies paragraph');
 assert.match(privacy, /id="grievance-officer"/);
 assert.match(privacy, /KUMAR BHAVANA, Director, Clarimeld Private Limited/);
 assert.match(privacy, /within <strong>7 days<\/strong> and resolve it within <strong>30 days<\/strong>/);
+
+for (const page of ['index.html','pm-os.html','writer-os.html','public-os.html','suite.html','whats-next.html','about.html','privacy.html','terms.html']) {
+  const pageHtml = readFileSync(`dist/${page}`, 'utf8');
+  assert.equal((pageHtml.match(/https:\/\/clarimeld\.com\/brand\/og-image-1200x630\.png/g) || []).length, 2, `${page} OG/Twitter image URLs`);
+  assert.doesNotMatch(pageHtml, /clarimeld\.com\/https:\/\/clarimeld\.com/, `${page} must not contain a doubled-domain URL`);
+}
+const analyticsJs = readdirSync('dist/assets').filter(file => /^redesign-.*\.js$/.test(file)).map(file => readFileSync(`dist/assets/${file}`, 'utf8')).join('\n');
+assert.match(analyticsJs, /clarimeld-analytics-consent/);
+assert.match(analyticsJs, /www\.googletagmanager\.com\/gtag\/js/);
+assert.match(analyticsJs, /allow_ad_personalization_signals/);
+assert.match(html, /script-src 'self' https:\/\/www\.googletagmanager\.com/);
+assert.match(html, /connect-src 'self' https:\/\/www\.google-analytics\.com https:\/\/region1\.google-analytics\.com https:\/\/analytics\.google\.com/);
+
 const terms = readFileSync('dist/terms.html', 'utf8');
 assert.match(terms, /<link rel="canonical" href="https:\/\/clarimeld\.com\/terms"/);
 assert.match(terms, /<meta property="og:url" content="https:\/\/clarimeld\.com\/terms"/);

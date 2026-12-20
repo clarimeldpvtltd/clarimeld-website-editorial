@@ -379,22 +379,85 @@ function clarimeldCopy(text, btn, doneLabel){
 
 
 /* =====================================================================
-   ANALYTICS-READY HOOKS — owner: paste your measurement ID below and
-   load your provider's script; until then track() sends NOTHING anywhere
-   (no network, no cookies). Events also land on window.dataLayer and as
-   a 'clarimeld:track' CustomEvent, so any provider can pick them up.
+   GOOGLE ANALYTICS 4 (free tier) — consent-gated and no-PII.
+   Replace the placeholder with the GA4 Measurement ID (G-...) after the
+   property is created. Until a valid ID is present, and unless the visitor
+   explicitly accepts analytics, no Google script is loaded, no analytics
+   cookie is set and no analytics network request is made.
    ===================================================================== */
 window.CLARIMELD_ANALYTICS_ID = 'REPLACE_WITH_OWNER_ANALYTICS_ID';
 window.dataLayer = window.dataLayer || [];
+var clarimeldAnalyticsConsentKey = 'clarimeld-analytics-consent';
+function clarimeldAnalyticsIdIsValid(){
+  return typeof window.CLARIMELD_ANALYTICS_ID === 'string' && /^G-[A-Z0-9]+$/.test(window.CLARIMELD_ANALYTICS_ID);
+}
+function clarimeldAnalyticsConsent(){
+  try{ return window.localStorage.getItem(clarimeldAnalyticsConsentKey); }catch(e){ return null; }
+}
+function clarimeldLoadAnalytics(){
+  if(!clarimeldAnalyticsIdIsValid() || clarimeldAnalyticsConsent() !== 'granted' || window.__clarimeldAnalyticsLoaded) return;
+  window.__clarimeldAnalyticsLoaded = true;
+  window.gtag = function(){ window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', window.CLARIMELD_ANALYTICS_ID, {
+    anonymize_ip: true,
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+    send_page_view: true
+  });
+  var script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(window.CLARIMELD_ANALYTICS_ID);
+  document.head.appendChild(script);
+}
+function clarimeldShowAnalyticsConsent(){
+  if(!clarimeldAnalyticsIdIsValid() || clarimeldAnalyticsConsent() || document.getElementById('analyticsConsent')) return;
+  var banner = document.createElement('div');
+  banner.id = 'analyticsConsent';
+  banner.className = 'analytics-consent';
+  banner.setAttribute('role', 'region');
+  banner.setAttribute('aria-label', 'Analytics consent');
+  var text = document.createElement('p');
+  text.textContent = 'We use Google Analytics only if you accept, to understand visits and demo interest. We do not send your name, email, company or message. ';
+  var privacy = document.createElement('a');
+  privacy.href = '/privacy';
+  privacy.textContent = 'Privacy policy';
+  text.appendChild(privacy);
+  var actions = document.createElement('div');
+  actions.className = 'analytics-consent-actions';
+  function choose(value){
+    try{ window.localStorage.setItem(clarimeldAnalyticsConsentKey, value); }catch(e){}
+    banner.remove();
+    if(value === 'granted') clarimeldLoadAnalytics();
+  }
+  var decline = document.createElement('button');
+  decline.type = 'button';
+  decline.className = 'analytics-consent-btn';
+  decline.textContent = 'Decline';
+  decline.addEventListener('click', function(){ choose('denied'); });
+  var accept = document.createElement('button');
+  accept.type = 'button';
+  accept.className = 'analytics-consent-btn analytics-consent-accept';
+  accept.textContent = 'Accept analytics';
+  accept.addEventListener('click', function(){ choose('granted'); });
+  actions.appendChild(decline);
+  actions.appendChild(accept);
+  banner.appendChild(text);
+  banner.appendChild(actions);
+  document.body.appendChild(banner);
+}
 function clarimeldTrack(event, params){
-  var payload = {event:event, params:params||{}, analytics_id:window.CLARIMELD_ANALYTICS_ID};
+  var payload = {event:event, params:params||{}};
   window.dataLayer.push(payload);
   try{ document.dispatchEvent(new CustomEvent('clarimeld:track',{detail:payload})); }catch(e){}
-  if(typeof window.gtag === 'function' && typeof window.CLARIMELD_ANALYTICS_ID === 'string' && window.CLARIMELD_ANALYTICS_ID.indexOf('REPLACE') !== 0){
+  if(typeof window.gtag === 'function' && clarimeldAnalyticsConsent() === 'granted'){
     window.gtag('event', event, params||{});
   }
 }
 window.clarimeldTrack = clarimeldTrack;
+clarimeldLoadAnalytics();
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', clarimeldShowAnalyticsConsent);
+else clarimeldShowAnalyticsConsent();
 
 /* CTA clicks: explicit data-track wins; other pills/explore links tracked too */
 document.addEventListener('click', function(e){
@@ -751,7 +814,7 @@ document.querySelectorAll('[data-copy-email]').forEach(function(btn){
     fetch('/api/contact.php',{method:'POST',body:fd,headers:{'Accept':'application/json'}})
       .then(function(r){ return r.json().then(function(d){ return {ok:r.ok,msg:d.message}; }); })
       .then(function(res){
-        if(res.ok){ status.textContent = res.msg || 'Thank you. Your message has been sent.'; fallback.hidden = true; form.reset(); }
+        if(res.ok){ clarimeldTrack('contact_submit_success',{topic:topic, team_size:team}); status.textContent = res.msg || 'Thank you. Your message has been sent.'; fallback.hidden = true; form.reset(); }
         else { status.textContent = (res.msg || 'The form could not send.') + ' You can also use the email options below.'; }
       })
       .catch(function(){
