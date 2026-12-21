@@ -31,6 +31,8 @@ Header merge Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\"" env=R
 RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.clarimeld\.com$ [NC]
 RewriteRule ^(.*)$ https://clarimeld.com/$1 [R=301,L]
+RewriteCond %{THE_REQUEST} "\s/+index(?:\.html)?[\s?]" [NC]
+RewriteRule ^index(?:\.html)?$ / [R=301,L]
 RewriteCond %{THE_REQUEST} "\s/+about\.html[\s?]" [NC]
 RewriteRule ^about\.html$ /about [R=301,L]
 RewriteCond %{THE_REQUEST} "\s/+pm-os\.html[\s?]" [NC]
