@@ -31,16 +31,30 @@ Header merge Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\"" env=R
 RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.clarimeld\.com$ [NC]
 RewriteRule ^(.*)$ https://clarimeld.com/$1 [R=301,L]
+RewriteCond %{THE_REQUEST} "\s/+about\.html[\s?]" [NC]
+RewriteRule ^about\.html$ /about [R=301,L]
+RewriteCond %{THE_REQUEST} "\s/+pm-os\.html[\s?]" [NC]
+RewriteRule ^pm-os\.html$ /pm-os [R=301,L]
+RewriteCond %{THE_REQUEST} "\s/+writer-os\.html[\s?]" [NC]
+RewriteRule ^writer-os\.html$ /writer-os [R=301,L]
+RewriteCond %{THE_REQUEST} "\s/+public-os\.html[\s?]" [NC]
+RewriteRule ^public-os\.html$ /public-os [R=301,L]
+RewriteCond %{THE_REQUEST} "\s/+suite\.html[\s?]" [NC]
+RewriteRule ^suite\.html$ /suite [R=301,L]
+RewriteCond %{THE_REQUEST} "\s/+whats-next\.html[\s?]" [NC]
+RewriteRule ^whats-next\.html$ /whats-next [R=301,L]
 RewriteCond %{THE_REQUEST} "\s/+privacy\.html[\s?]" [NC]
 RewriteRule ^privacy\.html$ /privacy [R=301,L]
 RewriteCond %{THE_REQUEST} "\s/+terms\.html[\s?]" [NC]
 RewriteRule ^terms\.html$ /terms [R=301,L]
-RewriteCond %{THE_REQUEST} "\s/+whats-next\.html[\s?]" [NC]
-RewriteRule ^whats-next\.html$ /whats-next [R=301,L]
+RewriteCond %{THE_REQUEST} "\s/+product-decision-tracking\.html[\s?]" [NC]
+RewriteRule ^product-decision-tracking\.html$ /product-decision-tracking [R=301,L]
+RewriteCond %{THE_REQUEST} "\s/+prd-scope-template\.html[\s?]" [NC]
+RewriteRule ^prd-scope-template\.html$ /prd-scope-template [R=301,L]
 
 # Select explicit Markdown with a non-zero weight. A matching UTF-8 range takes precedence.
 RewriteRule ^(?:index\.html)?$ - [E=MD_STEM:index,E=CLARIMELD_HOME:1]
-RewriteRule ^(?:(privacy|terms|whats-next)|(about|pm-os|writer-os|public-os|suite)\.html)$ - [E=MD_STEM:$1$2]
+RewriteRule ^(?:(privacy|terms|whats-next|about|pm-os|writer-os|public-os|suite|product-decision-tracking|prd-scope-template)(?:\.html)?)$ - [E=MD_STEM:$1]
 RewriteCond %{ENV:MD_STEM} !^$
 RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
 RewriteCond %{HTTP:Accept} "\x22(?:[^\x22\x5c]++|\x5c.)*+(?:\x22|$)(*SKIP)(*F)|(?:^|,)[[:blank:]]*text/markdown[[:blank:]]*(?:;[[:blank:]]*charset[[:blank:]]*=[[:blank:]]*(?:utf-8|\x22utf-8\x22)[[:blank:]]*)?(?:;[[:blank:]]*q[[:blank:]]*=[[:blank:]]*(?:1(?:\.0{0,3})?|0\.(?:[1-9][0-9]{0,2}|0[1-9][0-9]?|00[1-9]))[[:blank:]]*(?:;[[:blank:]]*charset[[:blank:]]*=[[:blank:]]*(?:utf-8|\x22utf-8\x22)[[:blank:]]*)?)?(?:,|$)" [NC,NV]
@@ -49,8 +63,15 @@ RewriteCond %{HTTP:Accept} "!\x22(?:[^\x22\x5c]++|\x5c.)*+(?:\x22|$)(*SKIP)(*F)|
 RewriteCond %{HTTP:Accept} "\x22(?:[^\x22\x5c]++|\x5c.)*+(?:\x22|$)(*SKIP)(*F)|(?:^|,)[[:blank:]]*text/markdown[[:blank:]]*(?:;[[:blank:]]*charset[[:blank:]]*=[[:blank:]]*(?:utf-8|\x22utf-8\x22)[[:blank:]]*|(?:;[[:blank:]]*charset[[:blank:]]*=[[:blank:]]*(?:utf-8|\x22utf-8\x22)[[:blank:]]*;[[:blank:]]*q[[:blank:]]*=[[:blank:]]*(?:1(?:\.0{0,3})?|0\.(?:[1-9][0-9]{0,2}|0[1-9][0-9]?|00[1-9]))[[:blank:]]*|;[[:blank:]]*q[[:blank:]]*=[[:blank:]]*(?:1(?:\.0{0,3})?|0\.(?:[1-9][0-9]{0,2}|0[1-9][0-9]?|00[1-9]))[[:blank:]]*;[[:blank:]]*charset[[:blank:]]*=[[:blank:]]*(?:utf-8|\x22utf-8\x22)[[:blank:]]*))(?:,|$)" [NC,NV]
 RewriteCond %{DOCUMENT_ROOT}/%{ENV:MD_STEM}.md -f
 RewriteRule ^(?:[^./]+(?:\.html)?)?$ /%{ENV:MD_STEM}.md [L]
+RewriteRule ^about$ /about.html [L]
+RewriteRule ^pm-os$ /pm-os.html [L]
+RewriteRule ^writer-os$ /writer-os.html [L]
+RewriteRule ^public-os$ /public-os.html [L]
+RewriteRule ^suite$ /suite.html [L]
+RewriteRule ^whats-next$ /whats-next.html [L]
 RewriteRule ^privacy$ /privacy.html [L]
 RewriteRule ^terms$ /terms.html [L]
-RewriteRule ^whats-next$ /whats-next.html [L]
+RewriteRule ^product-decision-tracking$ /product-decision-tracking.html [L]
+RewriteRule ^prd-scope-template$ /prd-scope-template.html [L]
 </IfModule>
 ErrorDocument 404 /404.html

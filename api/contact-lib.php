@@ -21,6 +21,8 @@ function contact_handle(string $method, array $server, array $data, #[\Sensitive
     }
     // Legacy: 'Pilot' was removed from the form (Sensei's no-outreach hold); old cached pages may still send it, so it's accepted as a blank interest. Remove after 30 Dec 2026 (cleanup card).
     if ($values['interest'] === 'Pilot') $values['interest'] = '';
+    $isWaitlist = str_contains($values['interest'], 'waitlist') || str_starts_with($values['interest'], 'Suite');
+    if ($isWaitlist) { if ($values['name'] === '') $values['name'] = 'Waitlist sign-up'; if ($values['message'] === '') $values['message'] = 'Please add me to the waitlist.'; }
     if ($values['name'] === '' || $values['message'] === '' || !filter_var($values['email'], FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n\x00-\x1f\x7f]/', $values['email']) || preg_match('/[\r\n\x00-\x1f\x7f]/', $values['name']) || !in_array($values['interest'], ['', 'Book a demo', 'PM OS pricing', 'PM OS (available now)', 'Writer OS waitlist (coming soon)', 'Public OS waitlist (coming soon)', 'Suite (coming soon)', 'PM OS', 'Partnership', 'Other'], true) || !in_array($values['team_size'], ['', '1 PM', '2 PMs', '3–5 PMs', '6–10 PMs', '10+ PMs', 'No PMs yet / other team'], true) || contact_personal_email($values['email'])) return contact_response(400, 'Please check your name, email and message.');
     if (!$config || empty($config['password'])) return contact_response(503, 'The form is unavailable. Please email info@clarimeld.com directly.');
     if (!$rateLimit($server['REMOTE_ADDR'] ?? '')) return contact_response(429, 'Too many requests. Please try again later or email info@clarimeld.com.');
