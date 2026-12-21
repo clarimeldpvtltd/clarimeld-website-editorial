@@ -4,16 +4,21 @@ declare(strict_types=1);
 function contact_response(int $status, string $message): array { return [$status, $message]; }
 function contact_handle(string $method, array $server, array $data, #[\SensitiveParameter] ?array $config, callable $rateLimit, callable $send): array {
     if ($method !== 'POST') return contact_response(405, 'Please use the contact form.');
+    $contentLength = $server['CONTENT_LENGTH'] ?? null;
+    if (is_string($contentLength) && ctype_digit($contentLength) && (int)$contentLength > 32768) return contact_response(413, 'Please shorten your details and try again.');
+    $contentType = strtolower(trim(explode(';', (string)($server['CONTENT_TYPE'] ?? ''))[0]));
+    if (!in_array($contentType, ['multipart/form-data', 'application/x-www-form-urlencoded'], true)) return contact_response(415, 'Please use the contact form.');
     $origin = $server['HTTP_ORIGIN'] ?? ($server['HTTP_REFERER'] ?? '');
     $parts = parse_url($origin);
     if (!is_array($parts) || strtolower($parts['scheme'] ?? '') !== 'https' || strtolower($parts['host'] ?? '') !== 'clarimeld.com' || isset($parts['user']) || isset($parts['pass']) || (isset($parts['port']) && $parts['port'] !== 443)) return contact_response(403, 'Please submit the form from clarimeld.com.');
+    if (!$rateLimit(contact_client_ip($server))) return contact_response(429, 'Too many requests. Please try again later or email info@clarimeld.com.');
     if (!empty($data['website'])) return contact_response(400, 'Unable to submit.');
     if (($data['consent'] ?? null) !== 'yes') return contact_response(400, 'Please tick the box so we can reply to you.');
     foreach (['name', 'email', 'company', 'role', 'team_size', 'interest', 'tools', 'message'] as $field) if (isset($data[$field]) && !is_string($data[$field])) return contact_response(400, 'Please check your details.');
-    $rawEmail = $data['email'] ?? '';
-    $cleanEmail = str_replace(["\r", "\n"], '', $rawEmail);
-    if ($cleanEmail !== $rawEmail) return contact_response(400, 'Please check your name, email and message.');
-    $data['email'] = $cleanEmail;
+    foreach (['name','email','company','role','team_size','interest','tools'] as $field) {
+        if (isset($data[$field]) && is_string($data[$field]) && preg_match('/[\r\n\x00-\x1f\x7f]/', $data[$field])) return contact_response(400, 'Please check your details.');
+    }
+    if (isset($data['message']) && is_string($data['message']) && preg_match('/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/', $data['message'])) return contact_response(400, 'Please check your details.');
     $values = [];
     foreach (['name'=>120, 'email'=>254, 'company'=>160, 'role'=>120, 'team_size'=>40, 'interest'=>60, 'tools'=>240, 'message'=>4000] as $field=>$limit) {
         $values[$field] = trim($data[$field] ?? '');
@@ -25,7 +30,6 @@ function contact_handle(string $method, array $server, array $data, #[\Sensitive
     if ($isWaitlist) { if ($values['name'] === '') $values['name'] = 'Waitlist sign-up'; if ($values['message'] === '') $values['message'] = 'Please add me to the waitlist.'; }
     if ($values['name'] === '' || $values['message'] === '' || !filter_var($values['email'], FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n\x00-\x1f\x7f]/', $values['email']) || preg_match('/[\r\n\x00-\x1f\x7f]/', $values['name']) || !in_array($values['interest'], ['', 'Book a demo', 'PM OS pricing', 'PM OS (available now)', 'Writer OS waitlist (coming soon)', 'Public OS waitlist (coming soon)', 'Suite (coming soon)', 'PM OS', 'Partnership', 'Other'], true) || !in_array($values['team_size'], ['', '1 PM', '2 PMs', '3–5 PMs', '6–10 PMs', '10+ PMs', 'No PMs yet / other team'], true) || contact_personal_email($values['email'])) return contact_response(400, 'Please check your name, email and message.');
     if (!$config || empty($config['password'])) return contact_response(503, 'The form is unavailable. Please email info@clarimeld.com directly.');
-    if (!$rateLimit($server['REMOTE_ADDR'] ?? '')) return contact_response(429, 'Too many requests. Please try again later or email info@clarimeld.com.');
     try { if (!$send($config, $values)) throw new RuntimeException(); }
     catch (Throwable $e) { return contact_response(503, 'The form could not send. Please email info@clarimeld.com directly.'); }
     return contact_response(200, 'Thank you. Your message has been sent.');
@@ -120,9 +124,18 @@ function contact_valid_smtp_config(#[\SensitiveParameter] array $config): bool {
         && $config['username'] === 'info@clarimeld.com' && $config['from'] === 'info@clarimeld.com' && $config['to'] === 'info@clarimeld.com';
 }
 
-function contact_rate_limit(string $ip, string $directory): bool {
+/** Hostinger hcdn sets X-Real-IP to the connecting visitor and overwrites any client-sent value;
+ *  REMOTE_ADDR is the fallback. Never trust the first X-Forwarded-For entry (client-spoofable). */
+function contact_client_ip(array $server): string {
+    $real = trim((string)($server['HTTP_X_REAL_IP'] ?? ''));
+    if (filter_var($real, FILTER_VALIDATE_IP)) return $real;
+    return trim((string)($server['REMOTE_ADDR'] ?? ''));
+}
+
+function contact_rate_limit(string $ip, string $directory, string $secret = ''): bool {
     if (!filter_var($ip, FILTER_VALIDATE_IP) || !is_dir($directory) || !is_writable($directory)) return false;
-    $file = @fopen($directory . '/' . hash('sha256', $ip) . '.json', 'c+');
+    $key = $secret !== '' ? hash_hmac('sha256', $ip, $secret) : hash('sha256', $ip);
+    $file = @fopen($directory . '/' . $key . '.json', 'c+');
     if (!$file) return false;
     if (!flock($file, LOCK_EX)) { fclose($file); return false; }
     $raw = stream_get_contents($file);
