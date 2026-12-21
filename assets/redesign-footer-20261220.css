@@ -155,3 +155,17 @@ html.js-anim .pricing-shell .engage li{
 /* Sticky story scenes -> normal flow, never faded/scaled away */
 .scene{position:relative!important;top:auto!important;opacity:1!important;filter:none!important;transform:none!important}
 #loader{animation:loaderOut .7s ease .2s forwards!important}
+
+/* Laptop refinement 2026-12-21: premium, never invisible */
+.pain-lines-mobile,#painLines{gap:14px!important;max-width:860px!important}
+.pain-line{background:linear-gradient(135deg,rgba(124,92,255,.14),rgba(255,255,255,.04))!important;border:1px solid rgba(167,139,250,.28)!important;border-radius:18px!important;padding:20px 26px!important;text-align:center!important;box-shadow:0 18px 50px rgba(0,0,0,.28)!important}
+.pain-line:nth-child(even){background:linear-gradient(135deg,rgba(245,158,11,.10),rgba(255,255,255,.04))!important;border-color:rgba(245,158,11,.25)!important}
+.pain-resolve{margin-top:44px!important;text-align:center!important}
+@supports (animation-timeline:view()){
+ main section,.card,.scene,.chapter,.pain-line{animation:clarimeldRise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+ @keyframes clarimeldRise{from{opacity:.45;transform:translateY(26px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){main section,.card,.scene,.chapter,.pain-line{animation:none!important}}
+html{scroll-behavior:smooth}
+body{overflow-x:hidden}
+img{max-width:100%;height:auto}
