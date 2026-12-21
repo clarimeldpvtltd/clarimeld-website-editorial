@@ -1233,3 +1233,63 @@ p.lede,.lede{color:#c9c9e0}
   .subnav{gap:8px}.subnav a{font-size:13px}
   .float-chip{font-size:11px;padding:7px 10px}
 }
+
+/* ===== marquee + contrast fix (2026-12-21) =====
+   Mobile marquee pills rendered as black pills with no readable text, and
+   white/pale copy sat on pale-yellow gradient washes in the product cards,
+   Connector and contact form. Chips now sit on a solid dark-violet fill
+   with forced white text (never hidden by the reveal layer or edge mask),
+   and every card/form surface is a solid dark panel — amber is an accent
+   line/dot only, never a wash behind body copy. */
+/* marquee chips: solid fill, white text, always visible, all viewports */
+.toolchips span,html.js-anim .toolchips span,html.js-anim .toolchips.marquee span,
+.toolchips.marquee span{
+  opacity:1!important;visibility:visible!important;filter:none!important;
+  transform:none!important;color:#ffffff!important;
+  background:linear-gradient(160deg,#23235a,#14143a 70%)!important;
+  border:1px solid rgba(196,181,253,.55)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 18px rgba(0,0,0,.45)}
+.toolchips span svg,.toolchips.marquee span svg{opacity:1!important;flex:0 0 auto}
+.toolchips span:hover{color:#ffffff!important;border-color:rgba(255,201,120,.75)!important}
+.toolgroup h4{color:#d8d8ec}
+.connector .fine{color:#c9c9e0}
+/* solid dark panels: no pale-yellow wash behind white copy */
+.card,.guard-card,.connector,.chapter,.chapter.alt,.pricing-shell,.scene,
+.persona,.legal-card,form.contact,.shot,.shots-foot{
+  background:linear-gradient(165deg,#12122e 0%,#0a0a22 55%,#0d0a26 100%)!important}
+.card::before,.guard-card::before,.scene::before,.pricing-shell::before{opacity:.35}
+.sec::before{background:radial-gradient(ellipse,rgba(108,92,231,.10),transparent 70%)}
+.card .desc,.connector p,.guard-card p,form.contact>p,.chapter p,.scene p,
+.persona p,.legal-card p,.legal-card li,.pricing-shell p{color:#d8d8ec}
+.card h3,.connector h3,.guard-card h3,form.contact h3,.chapter h2,.chapter h3,
+.scene h3,.persona h3{color:#ffffff}
+.card .meta p,.card .meta li,.ch-meta p,.ch-meta li{color:#dcdcf0}
+.card .meta h4,.ch-meta h3,.ch-meta h4{color:#c9c9e0}
+.eyebrow{color:#c9c9e0}
+p.lede,.lede{color:#d8d8ec}
+/* gradient headline text: saturated stops, no pale-yellow/white fade-out */
+.grad{background-image:linear-gradient(94deg,#e6deff 0%,#b3a4ff 30%,#8b7cff 52%,#e08a4c 78%,#f5a83d 100%);
+  filter:drop-shadow(0 1px 10px rgba(0,0,0,.5))}
+:root{--grad:linear-gradient(94deg,#e6deff 0%,#b3a4ff 30%,#8b7cff 52%,#e08a4c 78%,#f5a83d 100%)}
+/* product-card mock UI: dark chips/flags, readable text */
+.steps span,.scene .chips span,.badge,.tag{
+  background:#17173d!important;color:#f0efff!important;border-color:rgba(196,181,253,.5)!important}
+.tag.dev,.badge.warn{color:#ffd9a0!important;background:#241a08!important;
+  border-color:rgba(245,181,68,.6)!important}
+.ui .flag{background:#241a08!important;color:#ffe9c4}
+.ui .flag b{color:#ffc978}
+/* form: solid dark fields, bright labels/placeholders/consent */
+.field label{color:#e8e8f6}
+.field input,.field select,.field textarea{background-color:#050514!important;color:#ffffff}
+.field input::placeholder,.field textarea::placeholder{color:#b8b8d4;opacity:1}
+.field select option{background:#0a0a22;color:#ffffff}
+.consent,.form-note,.form-hint,.field .hint{color:#d8d8ec}
+@media(max-width:700px){
+  /* no edge mask on phones: it ate the outer pills and left black shells */
+  .toolchips.marquee{-webkit-mask-image:none!important;mask-image:none!important;
+    --fade:0px;padding:8px 2px}
+  .toolchips.marquee span{font-size:14px;min-height:42px;padding:10px 16px 10px 12px}
+  .connector,.card,form.contact{box-shadow:0 18px 48px rgba(0,0,0,.55)}
+  .beam{opacity:.3}
+  .sec::before,.story-head::before{opacity:.35}
+}
