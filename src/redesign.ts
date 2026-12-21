@@ -117,32 +117,48 @@ document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
     lines.forEach(function(l){ l.style.opacity=''; l.style.filter=''; l.style.transform=''; });
     if(resolve){ resolve.style.opacity=''; resolve.style.filter=''; resolve.style.transform=''; }
   }
-  var ticking=false;
+  var ticking=false, shownPhase=null, rafId=0;
   function update(){
     ticking=false;
-    if(reduced || window.innerWidth <= 640){ clearInline(); return; }
+    if(reduced || window.innerWidth <= 640){ clearInline(); shownPhase=null; return; }
     var vh = window.innerHeight || 800;
     var rect = pain.getBoundingClientRect();
     var travel = Math.max(1, pain.offsetHeight - vh);
     var progress = clamp(-rect.top / travel);
-    /* phase 0.5 -> 5.2: line i centres at i+0.5, resolve closes and holds */
-    var phase = 0.5 + progress * 4.7;
+    /* phase 0.5 -> 5.2: line i centres at i+0.5, resolve closes and holds.
+       shownPhase chases the scroll target at a capped rate, so a fast
+       flick still passes through every quote instead of skipping them. */
+    var target = 0.5 + progress * 4.7;
+    if(shownPhase === null || Math.abs(target - shownPhase) > 4.7) shownPhase = target;
+    var delta = target - shownPhase;
+    var step = Math.max(-0.045, Math.min(0.045, delta * 0.22));
+    shownPhase += step;
+    if(Math.abs(target - shownPhase) > 0.002 && !rafId){
+      rafId = requestAnimationFrame(function(){ rafId=0; update(); });
+    } else if(Math.abs(target - shownPhase) <= 0.002){ shownPhase = target; }
+    var phase = shownPhase;
     var best=0, bestOp=-1;
     lines.forEach(function(line, i){
       var d = phase - (i + 0.5);
-      var op = smooth(1 - Math.max(0, Math.abs(d) - 0.34) / 0.30);
+      /* Sequential, never both-blurred: the incoming quote is fully
+         legible before the outgoing one starts to fade; blur is a
+         whisper (max 3px), not a smear. */
+      var op;
+      if(d < -0.48) op = smooth((d + 0.80) / 0.32);
+      else if(d > 0.42) op = 1 - smooth((d - 0.42) / 0.32);
+      else op = 1;
       if(op > bestOp){ bestOp = op; best = i; }
       line.style.opacity = op.toFixed(3);
-      line.style.filter = 'blur(' + ((1-op)*10).toFixed(1) + 'px)';
-      line.style.transform = 'translateY(' + (d*-24).toFixed(1) + 'px) scale(' + (0.97+op*0.03).toFixed(3) + ')';
+      line.style.filter = op > 0.92 ? 'none' : 'blur(' + ((1-op)*3).toFixed(1) + 'px)';
+      line.style.transform = 'translateY(' + (Math.max(-1,Math.min(1,d))*-16).toFixed(1) + 'px)';
       line.style.zIndex = op > 0.5 ? '2' : '1';
       if(dots[i]) dots[i].classList.toggle('on', i === best && phase < 4.7);
     });
     if(resolve){
-      var rp = smooth((phase - 4.6) / 0.35);
+      var rp = smooth((phase - 4.55) / 0.35);
       resolve.style.opacity = rp.toFixed(3);
-      resolve.style.filter = 'blur(' + ((1-rp)*8).toFixed(1) + 'px)';
-      resolve.style.transform = 'translateY(' + ((1-rp)*14).toFixed(1) + 'px)';
+      resolve.style.filter = rp > 0.92 ? 'none' : 'blur(' + ((1-rp)*3).toFixed(1) + 'px)';
+      resolve.style.transform = 'translateY(' + ((1-rp)*10).toFixed(1) + 'px)';
     }
     /* never-blank watchdog while the pin is on screen */
     if(rect.top < vh*0.5 && rect.bottom > vh*0.5 && bestOp < 0.35 &&
@@ -268,8 +284,7 @@ if(finePointer && !reduced){
     if(giant){
       var gr = giant.getBoundingClientRect();
       var gp = clamp((vh - gr.top) / (vh*.75));
-      var base = giant.offsetHeight * .06;
-      giant.style.transform = 'translateY(' + (base * gp).toFixed(1) + 'px)';
+      giant.style.transform = 'translateY(' + (-(1-gp)*10).toFixed(1) + 'px)';
     }
   }
   window.addEventListener('scroll', function(){
@@ -404,31 +419,33 @@ function clarimeldCopy(text, btn, doneLabel){
     var href = a.getAttribute('href') || '';
     if(href.charAt(0) === '#') navLinks[href.slice(1)] = a;
   });
-  var spyIds = ['products','who','story','pricing','faq','about'];
+  var spyMap = [['products','products'],['pm-os-screens','products'],['who','who'],
+    ['chapters','who'],['story','story'],['suite','story'],['guardrails','story'],
+    ['pricing','pricing'],['faq','faq'],['about','about'],['legal','about']];
   var spyQueued = false;
   function spy(){
     spyQueued = false;
-    var line = window.innerHeight * 0.42, current = null;
-    spyIds.forEach(function(id){
-      var el = document.getElementById(id);
-      if(el && el.getBoundingClientRect().top <= line) current = id;
+    var line = Math.min(window.innerHeight * 0.34, 340), current = null;
+    spyMap.forEach(function(pair){
+      var el = document.getElementById(pair[0]);
+      if(el && el.getBoundingClientRect().top <= line) current = pair[1];
     });
+    if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = 'about';
     Object.keys(navLinks).forEach(function(id){
-      navLinks[id].classList.toggle('active', id === current);
+      var on = id === current;
+      navLinks[id].classList.toggle('active', on);
+      if(on) navLinks[id].setAttribute('aria-current','true');
+      else navLinks[id].removeAttribute('aria-current');
     });
   }
   window.addEventListener('scroll', function(){
     if(!spyQueued){ spyQueued=true; requestAnimationFrame(spy); }
   }, {passive:true});
   spy();
-  var footerEl = document.querySelector('footer');
-  if(backTop && footerEl && 'IntersectionObserver' in window){
-    new IntersectionObserver(function(entries){
-      var over = entries[0].isIntersecting;
-      backTop.style.opacity = over ? '0' : '';
-      backTop.style.pointerEvents = over ? 'none' : '';
-    }, {threshold:0.12}).observe(footerEl);
-  }
+  window.addEventListener('resize', spy);
+  window.addEventListener('load', spy);
+  window.addEventListener('hashchange', function(){ setTimeout(spy, 60); });
+  /* back-to-top stays available over the footer too (audit: it vanished) */
 
 })();
 
@@ -636,6 +653,13 @@ document.querySelectorAll('[data-copy-email]').forEach(function(btn){
   var interacted = {};
   form.addEventListener('input', function(e){ if(e.target && e.target.id) interacted[e.target.id] = true; });
   form.addEventListener('change', function(e){ if(e.target && e.target.id) interacted[e.target.id] = true; });
+  /* consent error appears only after a submit attempt, clears on tick */
+  var consentBox = form.querySelector('input[name=consent]');
+  if(consentBox) consentBox.addEventListener('change', function(){
+    var cl = consentBox.closest('label');
+    if(cl && consentBox.checked) cl.removeAttribute('aria-invalid');
+    if(consentBox.checked) consentBox.removeAttribute('aria-invalid');
+  });
   /* subject topic + team size are allowlisted so no input can shape the mail headers */
   var TOPICS = ['Book a demo','PM OS pricing','PM OS (available now)',
     'Writer OS waitlist (coming soon)','Public OS waitlist (coming soon)',
@@ -780,7 +804,7 @@ document.querySelectorAll('[data-copy-email]').forEach(function(btn){
       return false;
     }
     var consentEl = form.querySelector('input[name=consent]');
-    if(consentEl && !consentEl.checked){ return fail(consentEl, 'Please tick the box so we can reply to you.', 'no_consent'); }
+    if(consentEl && !consentEl.checked){ var cl=consentEl.closest('label'); if(cl) cl.setAttribute('aria-invalid','true'); return fail(consentEl, 'Please tick the box so we can reply to you.', 'no_consent'); }
     /* honeypot: real visitors never see or fill this field */
     if(document.getElementById('f-website').value.trim()){
       return fail(null, 'Something looks off with that submission. Please check your details and try again.', 'honeypot');
@@ -915,8 +939,9 @@ document.querySelectorAll('[data-copy-email]').forEach(function(btn){
       var index=0,paused=false,inView=false,idleTimer=null;
       function slideLeft(i){ return slides[i].offsetLeft-(track.clientWidth-slides[i].clientWidth)/2; }
       function go(i,manual){
+        var wrapped = i < 0 || i >= slides.length;
         index=(i+slides.length)%slides.length;
-        track.scrollTo({left:slideLeft(index),behavior:reduced?'auto':'smooth'});
+        track.scrollTo({left:slideLeft(index),behavior:(reduced||wrapped)?'auto':'smooth'});
         paint();
         if(manual) hold();
       }
