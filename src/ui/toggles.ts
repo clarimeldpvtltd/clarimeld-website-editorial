@@ -36,9 +36,9 @@ export function initToggles(): void {
   if (topologyButtons.length > 0 && topology) {
     const note = topology.querySelector<HTMLElement>('[data-topology-note]');
     const copy: Record<string, string> = {
-      standalone: 'Starting with PM OS. Writer OS, Public OS and Suite are vision.',
+      standalone: 'Starting with PM OS. Writer OS, Public OS and Suite are coming soon.',
       connected:
-        'Suite is vision: optional links so context can move with the work. Every link would be optional.',
+        'Suite is coming soon: optional links so context can move with the work. Every link would be optional.',
     };
     wireSwitch(topologyButtons, (mode) => {
       topology.dataset.state = mode;

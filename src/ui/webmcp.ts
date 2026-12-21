@@ -12,10 +12,10 @@ type ModelContext = Partial<EventTarget> & {
 
 const site = 'https://clarimeld.com';
 const products = [
-  { name: 'PM OS', status: 'In development', url: site + '/pm-os.html' },
-  { name: 'Writer OS', status: 'Vision', url: site + '/writer-os.html' },
-  { name: 'Public OS', status: 'Vision', url: site + '/public-os.html' },
-  { name: 'Suite', status: 'Vision', url: site + '/suite.html' },
+  { name: 'PM OS', status: 'Available now', url: site + '/pm-os' },
+  { name: 'Writer OS', status: 'Coming soon', url: site + '/writer-os' },
+  { name: 'Public OS', status: 'Coming soon', url: site + '/public-os' },
+  { name: 'Suite', status: 'Coming soon', url: site + '/suite' },
 ];
 
 export function initWebMcp(): void {

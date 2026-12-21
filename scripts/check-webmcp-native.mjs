@@ -25,7 +25,7 @@ try {
   }, name));
   assert.equal((await read('get_contact_info')).email, 'info@clarimeld.com');
   assert.deepEqual((await read('get_products')).products.map(product => product.status), [
-    'In development', 'Vision', 'Vision', 'Vision',
+    'Available now', 'Coming soon', 'Coming soon', 'Coming soon',
   ]);
 
   for (const shouldSend of [false, true]) {

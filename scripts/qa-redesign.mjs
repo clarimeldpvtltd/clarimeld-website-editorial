@@ -7,7 +7,7 @@ const out = []; let failed = 0; const ok = (n, c, d = '') => { if (!c) failed++;
 const errs = [];
 const open = async (ctxOpts, url) => { const ctx = await b.newContext(ctxOpts); const p = await ctx.newPage(); p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text())); await p.goto(B + url, { waitUntil: 'load' }); return p; };
 
-// Home now has one PM OS illustration; Suite keeps its separate vision illustration.
+// Home now has one PM OS illustration; Suite keeps its separate illustration.
 let p = await open({ viewport: { width: 1440, height: 900 } }, '/');
 const s = await open({ viewport: { width: 1440, height: 900 } }, '/suite.html');
 const v = await open({ viewport: { width: 1440, height: 900 } }, '/whats-next.html');
@@ -33,7 +33,7 @@ ok('Connector section lists 17 tools in one flat list, each with a visible name'
 ok('Connector logo-and-name tiles: every logo is decorative (alt="") beside its visible name, has width and height, and loads; no logo without a name', tiles.every((x) => x.imgs.every((i) => i.alt === '' && i.w && i.h && i.ok)) && tiles.every((x) => x.name), `${tiles.filter((x) => x.imgs.length).length} of 17 tiles currently carry a logo`);
 ok('Connector tiles carry no per-tool status, badge or link', (await v.$$('#connector .connector-tile .tag, #connector .connector-tile a, #connector .connector-tile button')).length === 0);
 const cText = await v.$eval('#connector', (e) => e.textContent);
-ok('Connector copy frames the section as a vision with examples, not available or committed connections', /Our vision/.test(cText) && /would link/.test(cText) && /not a list of available or committed connections/.test(cText));
+ok('Connector copy frames the section as coming soon with examples, not available or committed connections', /coming soon/i.test(cText) && /would link/.test(cText) && /not a list of available or committed connections/.test(cText));
 ok('Connector wording does not claim live connections', !/\blive\b|available now|supported|integrates with|partner(?!ship)/i.test(await v.$eval('#connector', (e) => e.textContent)));
 
 // Review pass: hero wording, non-link Writer line, Suite hero labels, no text under 12px
