@@ -1027,3 +1027,117 @@ section[id],.scene,.chapter,.legal-card{scroll-margin-top:96px}
 .privacy-grievance{border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:22px 0;background:rgba(139,124,255,.05)}
 .privacy-grievance h2{margin-top:0}
 .faq details{margin-bottom:6px}
+
+/* ===== laptop + mobile polish audit (2026-12-21) =====
+   Contrast, dead space, carousel, footer, form and the mobile pain
+   visibility bug: html.js-anim .pain-line (specificity) beat the
+   static mobile layout, so quotes never appeared on phones. */
+:root{--grey:#bcbcd4;--grey2:#b2b2ce}
+/* hero: one left edge for eyebrow/h1/sub/ctas/note; brighter orbit; chips grouped on the ring */
+.hero .sub{margin-left:0}
+.ring-stage svg{filter:saturate(1.18) brightness(1.1) drop-shadow(0 0 26px rgba(139,124,255,.28))}
+.chip-a{top:11%;right:11%}.chip-b{bottom:21%;left:3%}.chip-c{bottom:7%;right:14%}
+.float-chip{display:inline-flex;align-items:center;gap:9px}
+.float-chip::before{content:"";width:7px;height:7px;border-radius:99px;background:var(--peach);box-shadow:0 0 10px var(--peach);flex:none}
+.chip-b::before,.chip-c::before{background:var(--lilac);box-shadow:0 0 10px var(--lilac)}
+/* dead space: tighter section rhythm, no cavernous cards */
+:root{--sec-top:clamp(68px,7.5vw,96px)}
+.sec{padding-bottom:16px}
+.sec-head{margin-bottom:clamp(38px,4.5vw,52px)}
+.story-head{padding-top:clamp(104px,12vw,148px);padding-bottom:clamp(52px,6vw,72px)}
+.scene-in{min-height:392px;padding:clamp(34px,4vw,50px)}
+.chapter{padding:clamp(30px,3.8vw,48px)}
+.pricing-shell{padding:clamp(30px,3.8vw,48px)}
+footer{margin-top:clamp(84px,10vw,124px)}
+.card .ui-stage{margin-top:auto}
+.card .decides{margin-top:24px}
+.persona .outcome{margin-top:16px}
+.engage{margin-top:32px}.price-depends{margin-top:30px;padding-top:26px}
+.wf{margin-top:32px}.ch-meta{margin-top:28px;padding-top:24px}
+.connector .fine{padding-top:16px}
+.brief summary{padding:22px 6px}
+/* pain dashes readable */
+.pain-dots i{width:30px;height:4px;background:rgba(255,255,255,.42)}
+.pain-dots i.on{background:linear-gradient(90deg,var(--lilac),var(--peach));box-shadow:0 0 14px rgba(196,181,253,.9)}
+.pain-line p{color:#ffffff}
+.pain-resolve{color:#c9c9e0}
+/* carousel: faded peek, readable caption/dashes, no hard-clipped neighbours */
+.shots{flex-basis:auto;gap:24px;padding:4px 6px 14px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 56px,#000 calc(100% - 56px),transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 56px,#000 calc(100% - 56px),transparent 100%)}
+.shot,.shot.wide{flex-basis:min(84%,980px)}
+.shot figcaption{padding:20px clamp(20px,2.6vw,32px) 24px}
+.shot figcaption b{margin-bottom:10px;line-height:1.28;word-spacing:.03em}
+.shot figcaption p{color:#c9c9e0;line-height:1.7;word-spacing:.02em}
+.shots-dots button::after{height:5px;background:rgba(255,255,255,.42)}
+.shots-dots button.on::after{background:linear-gradient(90deg,var(--lilac),var(--peach));box-shadow:0 0 10px rgba(196,181,253,.8)}
+.shots-foot p{color:#e6e4f6;line-height:1.72}
+.illus{color:#bcbcd4}
+/* suite arrows get real breathing room */
+.handoff h3 .arr2{padding:0 .38em;margin:0 .08em}
+/* marquee edges fade softly instead of hard-clipping logos */
+.toolchips.marquee{--fade:76px;padding:6px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 34px,#000 var(--fade),#000 calc(100% - var(--fade)),rgba(0,0,0,.35) calc(100% - 34px),transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 34px,#000 var(--fade),#000 calc(100% - var(--fade)),rgba(0,0,0,.35) calc(100% - 34px),transparent 100%)}
+/* story rail dots visible against any scene */
+.story-progress{background:rgba(6,6,24,.72);border:1px solid rgba(196,181,253,.28);border-radius:999px;padding:14px 6px;backdrop-filter:blur(8px)}
+.story-progress::before{display:none}
+.story-progress a::after{width:10px;height:10px;background:rgba(255,255,255,.5)}
+.story-progress a:hover::after{background:#fff}
+/* legal cards: readable, links pinned to a shared baseline */
+.legal-grid{align-items:stretch}
+.legal-card{display:flex;flex-direction:column}
+.legal-card p,.legal-card li{color:#cfcfe4}
+.legal-card .official{margin-top:auto;padding-top:18px;color:#d9ccff;text-decoration:underline;text-underline-offset:4px}
+.legal-card .official:hover{color:#fff}
+/* form: labels/placeholders readable, no pre-shown error, no void */
+.field label{color:#d6d6ec}
+.field input::placeholder,.field textarea::placeholder{color:#aaaacc;opacity:1}
+.field select{font-size:14.5px;padding-right:42px;color:#e8e8f6}
+.field .hint{color:#bcbcd4}
+.consent{color:#e0e0f0}
+.consent[aria-invalid="true"]{outline:2px solid rgba(240,140,140,.75);outline-offset:4px;border-radius:8px}
+.form-status:empty{display:none}
+.form-note{color:#bcbcd4}
+.about-grid{align-items:stretch}
+.about-grid>.rv:first-child{display:flex;flex-direction:column}
+.about-grid .facts{margin-top:auto;padding-top:36px}
+/* footer: dome no longer washes legal text; wordmark fully visible */
+footer{background:radial-gradient(760px 360px at 50% 132%,rgba(108,92,231,.20),transparent 66%)}
+.foot-legal{color:#c9c9e0;max-width:980px;text-wrap:pretty;position:relative;z-index:2}
+.foot-social{color:#c9c9e0}
+.giant{transform:none;line-height:1.04;padding:6px 0 20px;opacity:1}
+#backTop{background:linear-gradient(160deg,rgba(48,44,102,.97),rgba(10,10,34,.97));z-index:95}
+@media(max-width:1020px){.chip-a{right:9%}.chip-b{left:5%}.chip-c{right:11%}}
+/* ---- mobile: pain quotes MUST show (specificity fix), readable fine print ---- */
+@media(max-width:640px){
+  .pain{height:auto;padding:88px 0 18px}
+  html.js-anim .pain-line,html.js-anim .pain-resolve{opacity:1!important;filter:none!important;transform:none!important}
+  .pain-line{border:1px solid rgba(196,181,253,.30);border-radius:20px;background:linear-gradient(160deg,rgba(139,124,255,.13),rgba(255,255,255,.02)),#0a0a22}
+  .pain-line p{font-size:21px;padding:22px 24px}
+  .pain h2{font-size:clamp(44px,13vw,58px)}
+  .pain-resolve{color:#d6d6ec}
+  .sec{padding-top:80px}
+  .story-head{padding-top:96px}
+  .scene-in{min-height:0}
+  .field label{color:#e2e2f4}
+  .field input,.field select,.field textarea{font-size:16px}
+  .field select{font-size:15px}
+  .legal-card p,.legal-card li{color:#dcdcf0}
+  .foot-legal{color:#dcdcf0;background:rgba(4,4,15,.66);border-radius:14px;padding:14px 16px}
+  .foot-social{background:none;padding:8px 16px}
+  .giant{font-size:12.2vw;padding-bottom:16px}
+  .shots{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%)}
+  .shot,.shot.wide{flex-basis:90%}
+  .toolchips.marquee{--fade:44px}
+  .about-grid .facts{margin-top:36px;padding-top:0}
+}
+@media(prefers-reduced-motion:reduce){
+  html.js-anim .pain-line,html.js-anim .pain-resolve{opacity:1!important;filter:none!important;transform:none!important}
+  .giant{transform:none}
+}
+
+.form-hint{font-size:12.5px;color:#bcbcd4;line-height:1.55;margin:-6px 0 16px}
+form.contact .field-error{font-size:13px;color:#f5b8b8;font-weight:600;margin:-8px 0 16px}
+form.contact .field-error[hidden]{display:none}
