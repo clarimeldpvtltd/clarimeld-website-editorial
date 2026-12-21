@@ -116,3 +116,42 @@ section[id],.scene,.chapter,.legal-card{scroll-margin-top:96px}
 @media(prefers-reduced-motion:reduce){
   .grad,.card::after,.chapter::after,.guard-card::after,.legal-card::after,.pricing-shell::after,.connector::after{animation:none!important}
 }
+
+/* Clarimeld force-visible fix (2026-12-21): blank-after-hero reproduced on
+   mobile even after the JS failsafe (PR #40). Content must NEVER depend on
+   JS, IntersectionObserver, scroll position or a pinned scene to be seen.
+   Reveal/pinned/sticky-stack hiding is disabled entirely in CSS: every
+   section is visible by default, the pain scene is a normal static section,
+   and story scenes stack in normal flow. !important also wins over inline
+   opacity/height/transform/filter set by the animation script. */
+.rv,.rv.in,.rv.settled,
+html.js-anim .card,html.js-anim .chapter,html.js-anim .scene,
+html.js-anim .connector,html.js-anim .pricing-shell,html.js-anim .guard-card,
+html.js-anim .handoffs,html.js-anim .toolchips,html.js-anim .facts,
+html.js-anim .steps span,html.js-anim .scene .chips span,
+html.js-anim .toolchips span,html.js-anim .facts>div,
+html.js-anim .handoffs .handoff,html.js-anim .card .flag,
+html.js-anim .scene .flag,html.js-anim .chapter .wf li,
+html.js-anim .pricing-shell .engage li,
+main section,main article,.sec,.chapter,.scene,.card,.guard-card,
+.connector,.pricing-shell,.shots,.shot{
+  opacity:1!important;visibility:visible!important;filter:none!important;
+}
+.rv,html.js-anim .steps span,html.js-anim .scene .chips span,
+html.js-anim .toolchips span,html.js-anim .facts>div,
+html.js-anim .handoffs .handoff,html.js-anim .card .flag,
+html.js-anim .scene .flag,html.js-anim .chapter .wf li,
+html.js-anim .pricing-shell .engage li{
+  transform:none!important;transition:none!important;
+}
+/* Pinned pain scene -> normal static section, all lines visible */
+.pain{height:auto!important;min-height:0!important;padding:118px 0 84px!important;position:relative!important}
+.pain-pin{position:static!important;height:auto!important;min-height:0!important;overflow:visible!important}
+.pain-center{position:static!important;inset:auto!important}
+.pain-resolve{opacity:1!important;filter:none!important;transform:none!important;margin-left:auto!important;margin-right:auto!important}
+.pain-lines-mobile,#painLines{display:flex!important;flex-direction:column!important;gap:16px!important;margin:48px auto 0!important;padding:0 20px!important;align-items:center!important;max-width:820px!important}
+.pain-line{position:static!important;inset:auto!important;opacity:1!important;filter:none!important;transform:none!important;pointer-events:auto!important;max-width:720px!important;width:100%!important}
+.pain-dots{display:none!important}
+/* Sticky story scenes -> normal flow, never faded/scaled away */
+.scene{position:relative!important;top:auto!important;opacity:1!important;filter:none!important;transform:none!important}
+#loader{animation:loaderOut .7s ease .2s forwards!important}
