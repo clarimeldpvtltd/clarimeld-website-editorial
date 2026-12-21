@@ -41,7 +41,7 @@ nav{position:fixed;inset:0 0 auto 0;z-index:60;backdrop-filter:blur(12px) satura
 .brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:20px;letter-spacing:-.02em;flex:none}
 .brand img{width:36px;height:36px;object-fit:contain;filter:drop-shadow(0 2px 7px rgba(139,124,255,.38))}
 .nav-links{display:flex;gap:clamp(18px,2.4vw,32px);margin-left:auto;font-size:15px;font-weight:500;color:#d8d8ea;white-space:nowrap}
-.nav-links a{opacity:.82;transition:opacity .25s,color .25s;position:relative;padding:4px 0}
+.nav-links a{opacity:.82;transition:opacity .25s,color .25s;position:relative;padding:12px 2px}
 .nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .nav-links a:hover{opacity:1;color:#fff}.nav-links a:hover::after{transform:scaleX(1)}
 
@@ -597,7 +597,7 @@ body.glow-on #cursorGlow{opacity:1}
 .chapter.alt{background:linear-gradient(200deg,rgba(245,181,68,.07),rgba(255,255,255,.015) 50%,rgba(139,124,255,.08)),var(--panel)}
 .ch-top{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(36px,4.5vw,60px);align-items:center;position:relative}
 .ch-top>*{min-width:0}
-.chapter h3{font-size:clamp(34px,4vw,54px);letter-spacing:-.034em;line-height:1.06;font-weight:600;margin:20px 0 18px}
+.chapter h2,.chapter h3{font-size:clamp(34px,4vw,54px);letter-spacing:-.02em;word-spacing:.05em;line-height:1.06;font-weight:600;margin:20px 0 18px}
 .chapter .lede{max-width:520px}
 .wf{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:40px;position:relative;counter-reset:wf}
 .wf li{border:1px solid var(--line);border-radius:16px;padding:18px 16px;background:rgba(3,3,18,.42);transition:border-color .35s,transform .35s,background .35s}
@@ -607,7 +607,7 @@ body.glow-on #cursorGlow{opacity:1}
 .wf p{font-size:13px;color:var(--grey);line-height:1.55}
 .wf .wn{font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--violet2)}
 .ch-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:36px;padding-top:30px;border-top:1px solid var(--line);position:relative}
-.ch-meta h4{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey2);margin-bottom:9px}
+.ch-meta h3,.ch-meta h4{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey2);margin-bottom:9px}
 .ch-meta p{font-size:14.5px;color:#cfcdea;line-height:1.62}
 .ch-meta .amber-dot{display:inline-block;width:8px;height:8px;border-radius:99px;background:var(--amber);box-shadow:0 0 10px rgba(245,181,68,.9);margin-right:8px}
 html.js-anim .chapter .wf li{opacity:0;transform:translateY(18px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1),border-color .35s,background .35s}
@@ -653,8 +653,8 @@ html.js-anim .chapter.played .wf li{transition-delay:0s}
 @media(max-width:640px){.form-fallback .fb-row{flex-direction:column;align-items:stretch}.form-fallback .copy-mini{width:100%}}
 #backTop{position:fixed;right:20px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:80;width:52px;height:52px;border-radius:99px;border:1px solid var(--line2);cursor:pointer;color:#fff;font-size:19px;
  background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(10,10,34,.78));backdrop-filter:blur(12px);box-shadow:0 18px 42px rgba(0,0,0,.5);
- display:none;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .45s,transform .45s cubic-bezier(.2,.7,.2,1)}
-#backTop.show{display:block;opacity:1;pointer-events:auto;transform:none}
+ display:block;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(14px);transition:opacity .45s,transform .45s cubic-bezier(.2,.7,.2,1),visibility .45s}
+#backTop.show{opacity:1;visibility:visible;pointer-events:auto;transform:none}
 #backTop:hover{transform:translateY(-3px)}
 section[id]{scroll-margin-top:92px}
 @media(max-width:1020px){
@@ -784,7 +784,7 @@ body{text-rendering:optimizeLegibility}
 /* ===== full-site audit fixes ===== */
 .story-progress{visibility:hidden}
 .story-progress.show{visibility:visible}
-.story-progress a{width:22px;height:22px;background:transparent;box-shadow:none}
+.story-progress a{width:28px;height:28px;background:transparent;box-shadow:none}
 .story-progress a::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;border-radius:99px;transform:translate(-50%,-50%);background:rgba(255,255,255,.22);transition:transform .45s cubic-bezier(.2,1.6,.4,1),background .4s,box-shadow .4s}
 .story-progress a:hover{background:transparent}
 .story-progress a:hover::after{background:var(--lilac)}
@@ -867,7 +867,7 @@ footer{margin-top:clamp(112px,14vw,168px)}
 .guard-card{padding:clamp(28px,3vw,36px)}
 .card,.guard-card,.legal-card,.persona,.chapter,.pricing-shell{border-radius:var(--radius-card)}
 .chapter,.pricing-shell{border-radius:28px}
-.card h3,.chapter h3,.scene h3{overflow-wrap:break-word}
+.card h3,.chapter h2,.chapter h3,.scene h3{overflow-wrap:break-word}
 .card .meta{gap:22px 28px}
 .wf{gap:12px}.wf li{height:100%}
 .engage{gap:14px}.engage li{height:100%}
@@ -940,7 +940,7 @@ section[id],.scene,.chapter,.legal-card{scroll-margin-top:96px}
 }
 @media(max-width:400px){
   h2,.sec-head h2{font-size:clamp(34px,10vw,40px)}
-  .card h3{font-size:27px}.chapter h3{font-size:30px}.scene h3{font-size:29px}
+  .card h3{font-size:27px}.chapter h2,.chapter h3{font-size:30px}.scene h3{font-size:29px}
   .wf{grid-template-columns:1fr}.wf li:last-child{grid-column:auto}
   .steps span{white-space:normal;text-align:center}
   .facts div{flex-direction:column;gap:4px}.facts dd{text-align:left}
@@ -983,8 +983,9 @@ section[id],.scene,.chapter,.legal-card{scroll-margin-top:96px}
 /* carousel controls (JS-added; no-JS swipe track still works) */
 .shots-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:6px}
 .shots-dots{display:flex;gap:8px;align-items:center}
-.shots-dots button{width:28px;height:4px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.18);cursor:pointer;transition:background .35s,transform .35s}
-.shots-dots button.on{background:linear-gradient(90deg,var(--violet2),var(--amber));transform:scaleX(1.35)}
+.shots-dots button{width:32px;height:28px;border:0;padding:0;background:transparent;cursor:pointer;position:relative}
+.shots-dots button::after{content:"";position:absolute;left:2px;right:2px;top:50%;height:4px;margin-top:-2px;border-radius:99px;background:rgba(255,255,255,.18);transition:background .35s,transform .35s}
+.shots-dots button.on::after{background:linear-gradient(90deg,var(--violet2),var(--amber));transform:scaleX(1.2)}
 .shots-dots button:focus-visible,.shots-arrow:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 .shots-arrows{display:flex;gap:10px}
 .shots-arrow{width:46px;height:46px;border-radius:50%;border:1px solid rgba(196,181,253,.35);background:rgba(255,255,255,.05);color:#fff;font-size:19px;line-height:1;cursor:pointer;transition:border-color .3s,background .3s,transform .3s}
@@ -1009,3 +1010,20 @@ section[id],.scene,.chapter,.legal-card{scroll-margin-top:96px}
 .privacy-table-wrap th,.privacy-table-wrap td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(196,181,253,.12);color:var(--grey);line-height:1.6}
 .privacy-table-wrap th{color:#fff}
 @media(max-width:640px){.container{padding:0 20px}.form-card.terms-copy{padding:24px 20px}}
+
+/* deep-audit round 2 (2026-12-21) */
+@media(min-width:641px) and (max-width:1020px){
+  .pain-line{max-width:250px}
+  .pain-line p{font-size:19px;padding:20px 22px}
+  .pain h2{font-size:clamp(44px,8vw,72px)}
+}
+@media(max-width:640px){
+  .field input,.field select,.field textarea{font-size:16px} /* no iOS focus zoom */
+  .foot-links{gap:6px 22px}
+  .foot-links a{padding:10px 2px}
+}
+.consent{padding:10px 0;cursor:pointer}
+.consent input{width:22px;height:22px}
+.privacy-grievance{border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:22px 0;background:rgba(139,124,255,.05)}
+.privacy-grievance h2{margin-top:0}
+.faq details{margin-bottom:6px}
