@@ -17,34 +17,11 @@
     document.querySelectorAll('.card,.chapter,.scene,.connector,.pricing-shell,.guard-card,.handoffs,.toolchips,.facts')
       .forEach(function(el){ el.classList.add('play'); el.classList.add('played'); });
   }
-  function painGuard(){
-    var pain = document.getElementById('pain');
-    if(!pain) return;
-    if(window.innerWidth > 640){
-      /* shorten the pinned scene so it never reads as a blank screen */
-      pain.style.height = '215vh';
-      var r = pain.getBoundingClientRect(), vh = window.innerHeight || 800;
-      if(r.top < vh && r.bottom > 0){
-        var lines = pain.querySelectorAll('.pain-line'), anyVisible = false;
-        lines.forEach(function(l){ if(parseFloat(l.style.opacity || '0') > 0.35) anyVisible = true; });
-        if(!anyVisible && lines.length){
-          var progress = Math.min(1, Math.max(0, -r.top / Math.max(1, pain.offsetHeight - vh)));
-          var idx = Math.min(lines.length - 1, Math.floor(progress * lines.length));
-          lines[idx].style.opacity = '1';
-          lines[idx].style.filter = 'none';
-        }
-        var resolve = document.getElementById('painResolve');
-        if(resolve && r.bottom < vh * 1.6){ resolve.style.opacity = '1'; resolve.style.filter = 'none'; }
-      }
-    } else {
-      pain.style.height = '';
-    }
-  }
   function hideLoader(){
     var loader = document.getElementById('loader');
     if(loader){ loader.classList.add('done'); loader.style.opacity = '0'; loader.style.visibility = 'hidden'; loader.style.pointerEvents = 'none'; }
   }
-  function tick(){ sweep(); painGuard(); }
+  function tick(){ sweep(); }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tick); else tick();
   window.addEventListener('load', tick);
   window.addEventListener('scroll', tick, {passive:true});
@@ -52,7 +29,6 @@
   [350, 900, 1800].forEach(function(ms){ setTimeout(tick, ms); });
   setTimeout(hideLoader, 1100);
   setTimeout(showAll, 3200);
-  setInterval(painGuard, 700);
 })();
 
 // @ts-nocheck
@@ -73,30 +49,7 @@ var io = new IntersectionObserver(function(entries){
 },{threshold:0, rootMargin:'0px 0px 12% 0px'});
 document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
 
-/* scramble-decode eyebrows */
-(function(){
-  if(reduced) return;
-  var chars = '!<>-_\\/[]{}=+*^?#';
-  var so = new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if(!entry.isIntersecting) return;
-      so.unobserve(entry.target);
-      var el = entry.target, final = el.textContent, frame = 0, total = 16;
-      el.setAttribute('aria-label', final);
-      var tick = function(){
-        frame++;
-        var settled = Math.floor(final.length * frame / total), out = '';
-        for(var i=0;i<final.length;i++){
-          out += (i < settled || final[i] === ' ') ? final[i] : chars[Math.floor(Math.random()*chars.length)];
-        }
-        el.textContent = out;
-        if(frame < total) requestAnimationFrame(tick); else el.textContent = final;
-      };
-      requestAnimationFrame(tick);
-    });
-  },{threshold:.6});
-  document.querySelectorAll('.scramble').forEach(function(el){ so.observe(el); });
-})();
+/* eyebrows are static: scramble decoding collapsed real word spacing */
 
 /* hero C: mouse parallax tilt + chip drift + scroll parallax */
 (function(){
@@ -141,42 +94,67 @@ document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
   }, {passive:true});
 })();
 
-/* pinned pain statements scattered around the title */
+/* pinned pain statements: one-by-one scroll fade, refined timing.
+   Single controller (the old bundle controller + appended override fought
+   each other, and force-visible !important made every line show at once).
+   Entry: only statement 1 is visible when the pin starts. Each statement
+   holds on a plateau, then crossfades to the next; crossfades overlap so
+   the pinned screen is never blank. Resolve is fully visible before the
+   pin releases and holds through the exit, and the following section
+   starts immediately after (short thread line + section padding), so
+   there is no blank exit viewport. No JS / reduced motion / small
+   screens: static layout with every line readable (CSS). */
 (function(){
   var pain = document.getElementById('pain');
-  var lines = Array.prototype.slice.call(document.querySelectorAll('.pain-line'));
-  var dots = Array.prototype.slice.call(document.querySelectorAll('#painDots i'));
+  if(!pain) return;
+  var lines = Array.prototype.slice.call(pain.querySelectorAll('.pain-line'));
+  var dots = Array.prototype.slice.call(pain.querySelectorAll('#painDots i'));
   var resolve = document.getElementById('painResolve');
-  if(!pain || !resolve) return;
-  function pinned(){ return window.innerWidth > 640 && !reduced; }
+  if(lines.length < 2) return;
+  function clamp(v){ return Math.min(1, Math.max(0, v)); }
+  function smooth(v){ v = clamp(v); return v*v*(3-2*v); }
+  function clearInline(){
+    lines.forEach(function(l){ l.style.opacity=''; l.style.filter=''; l.style.transform=''; });
+    if(resolve){ resolve.style.opacity=''; resolve.style.filter=''; resolve.style.transform=''; }
+  }
   var ticking=false;
   function update(){
     ticking=false;
-    if(!pinned()) return;
+    if(reduced || window.innerWidth <= 640){ clearInline(); return; }
+    var vh = window.innerHeight || 800;
     var rect = pain.getBoundingClientRect();
-    var total = pain.offsetHeight - window.innerHeight;
-    var progress = Math.min(1, Math.max(0, -rect.top / total));
-    var pos = progress * (lines.length + .9);
+    var travel = Math.max(1, pain.offsetHeight - vh);
+    var progress = clamp(-rect.top / travel);
+    /* phase 0.5 -> 5.2: line i centres at i+0.5, resolve closes and holds */
+    var phase = 0.5 + progress * 4.7;
+    var best=0, bestOp=-1;
     lines.forEach(function(line, i){
-      var d = pos - i - .5;
-      var vis = Math.min(1, Math.max(0, 1 - Math.abs(d) * 1.55));
-      vis = vis*vis*(3-2*vis);
-      line.style.opacity = vis.toFixed(3);
-      line.style.filter = 'blur('+((1-vis)*14).toFixed(1)+'px)';
-      line.style.transform = 'translateY('+(d*-30).toFixed(1)+'px) scale('+(0.96+vis*.04).toFixed(3)+')';
-      if(dots[i]) dots[i].classList.toggle('on', Math.floor(Math.min(pos, lines.length-.001)) === i);
+      var d = phase - (i + 0.5);
+      var op = smooth(1 - Math.max(0, Math.abs(d) - 0.34) / 0.30);
+      if(op > bestOp){ bestOp = op; best = i; }
+      line.style.opacity = op.toFixed(3);
+      line.style.filter = 'blur(' + ((1-op)*10).toFixed(1) + 'px)';
+      line.style.transform = 'translateY(' + (d*-24).toFixed(1) + 'px) scale(' + (0.97+op*0.03).toFixed(3) + ')';
+      line.style.zIndex = op > 0.5 ? '2' : '1';
+      if(dots[i]) dots[i].classList.toggle('on', i === best && phase < 4.7);
     });
-    var title = pain.querySelector('.pain-center h2');
-    if(title) title.style.transform = 'scale('+(1 - progress*.035).toFixed(4)+') translateY('+(-progress*14).toFixed(1)+'px)';
-    var rv = Math.min(1, Math.max(0, (pos - lines.length + .35) / .8));
-    resolve.style.opacity = rv.toFixed(3);
-    resolve.style.filter = 'blur('+((1-rv)*8).toFixed(1)+'px)';
-    resolve.style.transform = 'translateY('+((1-rv)*16).toFixed(1)+'px)';
+    if(resolve){
+      var rp = smooth((phase - 4.6) / 0.35);
+      resolve.style.opacity = rp.toFixed(3);
+      resolve.style.filter = 'blur(' + ((1-rp)*8).toFixed(1) + 'px)';
+      resolve.style.transform = 'translateY(' + ((1-rp)*14).toFixed(1) + 'px)';
+    }
+    /* never-blank watchdog while the pin is on screen */
+    if(rect.top < vh*0.5 && rect.bottom > vh*0.5 && bestOp < 0.35 &&
+       (!resolve || parseFloat(resolve.style.opacity || '0') < 0.35)){
+      lines[best].style.opacity = '1'; lines[best].style.filter = 'none';
+    }
   }
   window.addEventListener('scroll', function(){
     if(!ticking){ ticking=true; requestAnimationFrame(update); }
   }, {passive:true});
   window.addEventListener('resize', update);
+  window.addEventListener('load', update);
   update();
 })();
 
@@ -290,8 +268,8 @@ if(finePointer && !reduced){
     if(giant){
       var gr = giant.getBoundingClientRect();
       var gp = clamp((vh - gr.top) / (vh*.75));
-      var base = giant.offsetHeight * .24;
-      giant.style.transform = 'translateY(' + (base + (1-gp)*34).toFixed(1) + 'px)';
+      var base = giant.offsetHeight * .06;
+      giant.style.transform = 'translateY(' + (base * gp).toFixed(1) + 'px)';
     }
   }
   window.addEventListener('scroll', function(){
@@ -421,18 +399,36 @@ function clarimeldCopy(text, btn, doneLabel){
     }, {passive:true});
   }
 
-  var navMap = {};
-  document.querySelectorAll('.nav-links a').forEach(function(a){ navMap[a.getAttribute('href').slice(1)] = a; });
-  var navIO = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting && navMap[e.target.id]){
-        Object.keys(navMap).forEach(function(k){ navMap[k].classList.toggle('active', k === e.target.id); });
-      }
-    });
-  }, {rootMargin:'-38% 0px -55% 0px'});
-  ['products','who','story','pricing','faq','about'].forEach(function(id){
-    var el = document.getElementById(id); if(el) navIO.observe(el);
+  var navLinks = {};
+  document.querySelectorAll('.nav-links a').forEach(function(a){
+    var href = a.getAttribute('href') || '';
+    if(href.charAt(0) === '#') navLinks[href.slice(1)] = a;
   });
+  var spyIds = ['products','who','story','pricing','faq','about'];
+  var spyQueued = false;
+  function spy(){
+    spyQueued = false;
+    var line = window.innerHeight * 0.42, current = null;
+    spyIds.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && el.getBoundingClientRect().top <= line) current = id;
+    });
+    Object.keys(navLinks).forEach(function(id){
+      navLinks[id].classList.toggle('active', id === current);
+    });
+  }
+  window.addEventListener('scroll', function(){
+    if(!spyQueued){ spyQueued=true; requestAnimationFrame(spy); }
+  }, {passive:true});
+  spy();
+  var footerEl = document.querySelector('footer');
+  if(backTop && footerEl && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){
+      var over = entries[0].isIntersecting;
+      backTop.style.opacity = over ? '0' : '';
+      backTop.style.pointerEvents = over ? 'none' : '';
+    }, {threshold:0.12}).observe(footerEl);
+  }
 
 })();
 
@@ -882,4 +878,103 @@ document.querySelectorAll('[data-copy-email]').forEach(function(btn){
         document.body.appendChild(mail); mail.click(); mail.remove();
       });
   });
+})();
+
+/* PM OS screenshots carousel controls (source; audit PASS, keep) */
+
+/* PM OS screenshots carousel controls (2026-12-21): arrows, dots,
+   auto-advance every 5.5s only while the section is on screen, paused
+   on hover/focus/touch/manual interaction (resumes after 9s idle),
+   native scroll-snap swipe on mobile. No JS => swipeable snap track,
+   first screenshot visible; never blank. */
+(function(){
+  try{
+    var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('#pm-os-screens .shots').forEach(function(track){
+      var slides=Array.prototype.slice.call(track.querySelectorAll('.shot'));
+      if(slides.length<2) return;
+      track.setAttribute('role','region');
+      track.setAttribute('aria-roledescription','carousel');
+      track.setAttribute('aria-label','PM OS screenshots');
+      track.tabIndex=0;
+      slides.forEach(function(s,i){
+        s.setAttribute('role','group');
+        s.setAttribute('aria-roledescription','slide');
+        s.setAttribute('aria-label',(i+1)+' of '+slides.length);
+      });
+      var nav=document.createElement('div'); nav.className='shots-nav';
+      var dots=document.createElement('div'); dots.className='shots-dots';
+      var arrows=document.createElement('div'); arrows.className='shots-arrows';
+      var prev=document.createElement('button'); prev.className='shots-arrow';
+      prev.type='button'; prev.innerHTML='&#8592;'; prev.setAttribute('aria-label','Previous screenshot');
+      var next=document.createElement('button'); next.className='shots-arrow';
+      next.type='button'; next.innerHTML='&#8594;'; next.setAttribute('aria-label','Next screenshot');
+      arrows.appendChild(prev); arrows.appendChild(next);
+      nav.appendChild(dots); nav.appendChild(arrows);
+      track.parentNode.insertBefore(nav,track.nextSibling);
+      var index=0,paused=false,inView=false,idleTimer=null;
+      function slideLeft(i){ return slides[i].offsetLeft-(track.clientWidth-slides[i].clientWidth)/2; }
+      function go(i,manual){
+        index=(i+slides.length)%slides.length;
+        track.scrollTo({left:slideLeft(index),behavior:reduced?'auto':'smooth'});
+        paint();
+        if(manual) hold();
+      }
+      function paint(){
+        Array.prototype.forEach.call(dots.children,function(d,i){
+          d.classList.toggle('on',i===index);
+          d.setAttribute('aria-current',i===index?'true':'false');
+        });
+      }
+      slides.forEach(function(s,i){
+        var d=document.createElement('button'); d.type='button';
+        d.setAttribute('aria-label','Go to screenshot '+(i+1)+' of '+slides.length);
+        d.addEventListener('click',function(){go(i,true);});
+        dots.appendChild(d);
+      });
+      prev.addEventListener('click',function(){go(index-1,true);});
+      next.addEventListener('click',function(){go(index+1,true);});
+      track.addEventListener('keydown',function(e){
+        if(e.key==='ArrowRight'){e.preventDefault();go(index+1,true);}
+        if(e.key==='ArrowLeft'){e.preventDefault();go(index-1,true);}
+      });
+      var scrollQueued=false;
+      track.addEventListener('scroll',function(){
+        if(scrollQueued) return; scrollQueued=true;
+        requestAnimationFrame(function(){
+          scrollQueued=false;
+          var centre=track.scrollLeft+track.clientWidth/2,best=0,bestDist=1e12;
+          slides.forEach(function(s,i){
+            var dist=Math.abs(s.offsetLeft+s.clientWidth/2-centre);
+            if(dist<bestDist){bestDist=dist;best=i;}
+          });
+          if(best!==index){index=best;paint();}
+        });
+      },{passive:true});
+      function hold(){
+        paused=true;
+        clearTimeout(idleTimer);
+        idleTimer=setTimeout(function(){paused=false;},9000);
+      }
+      ['mouseenter','focusin','touchstart','pointerdown'].forEach(function(ev){
+        track.addEventListener(ev,hold,{passive:true});
+        nav.addEventListener(ev,hold,{passive:true});
+      });
+      track.addEventListener('mouseleave',function(){
+        clearTimeout(idleTimer);
+        idleTimer=setTimeout(function(){paused=false;},2500);
+      });
+      if('IntersectionObserver' in window){
+        new IntersectionObserver(function(entries){
+          inView=entries[0].isIntersecting;
+        },{threshold:0.35}).observe(track);
+      }else{ inView=true; }
+      if(!reduced){
+        setInterval(function(){
+          if(inView&&!paused&&!document.hidden) go(index+1,false);
+        },5500);
+      }
+      paint();
+    });
+  }catch(e){/* snap track remains usable without controls */}
 })();
