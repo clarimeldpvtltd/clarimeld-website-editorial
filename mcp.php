@@ -86,11 +86,11 @@ if ($method === 'initialize') {
 $resources = [
     'clarimeld://products' => [
         'name' => 'Clarimeld products',
-        'description' => 'PM OS in development and the Writer OS, Public OS, and Suite vision.',
-        'text' => "PM OS is in development: " . SITE . "/pm-os.html\n"
-            . "Writer OS (Vision): " . SITE . "/writer-os.html\n"
-            . "Public OS (Vision): " . SITE . "/public-os.html\n"
-            . "Suite (Vision): " . SITE . "/suite.html\n",
+        'description' => 'PM OS available now; Writer OS, Public OS, Suite and Connector coming soon.',
+        'text' => "PM OS (Available now): " . SITE . "/pm-os\n"
+            . "Writer OS (Coming soon): " . SITE . "/writer-os\n"
+            . "Public OS (Coming soon): " . SITE . "/public-os\n"
+            . "Suite & Connector (Coming soon): " . SITE . "/suite\n",
     ],
     'clarimeld://contact' => [
         'name' => 'Clarimeld contact',
@@ -100,7 +100,7 @@ $resources = [
     'clarimeld://docs' => [
         'name' => 'Clarimeld public information',
         'description' => 'Product plans and website policies.',
-        'text' => "What's next (Vision): " . SITE . "/whats-next\n"
+        'text' => "What's next (Coming soon): " . SITE . "/whats-next\n"
             . "Privacy Policy: " . SITE . "/privacy\n"
             . "Terms of Use: " . SITE . "/terms\n",
     ],
