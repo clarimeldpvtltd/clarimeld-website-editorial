@@ -944,3 +944,30 @@ section[id],.scene,.chapter,.legal-card{scroll-margin-top:96px}
 @media(prefers-reduced-motion:reduce){
   .grad,.card::after,.chapter::after,.guard-card::after,.legal-card::after,.pricing-shell::after,.connector::after{animation:none!important}
 }
+
+/* ===== PM OS product screenshots gallery (2026-12-21) =====
+   Real PM OS screens from a fictional demo workspace, framed in the
+   navy/violet/amber system. First and last shots span the grid so the
+   thread reads wide, then close, then wide again. */
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap,20px);position:relative}
+.shot{margin:0;border:1px solid var(--line);border-radius:var(--radius-card,24px);overflow:hidden;position:relative;
+ background:linear-gradient(160deg,rgba(139,124,255,.10),rgba(255,255,255,.015) 48%,rgba(245,181,68,.04)),var(--panel);
+ transition:border-color .35s,transform .35s,box-shadow .35s}
+.shot.wide{grid-column:1/-1}
+.shot:hover{border-color:rgba(190,185,255,.42);transform:translateY(-4px);box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 60px rgba(108,92,231,.14)}
+.shot::before{content:"";position:absolute;left:24px;right:24px;top:0;height:1px;pointer-events:none;opacity:.55;z-index:2;
+ background:linear-gradient(90deg,transparent,rgba(196,181,253,.75),rgba(245,181,68,.65),transparent)}
+.shot-frame{display:block;background:#04040f}
+.shot-frame img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.shot-frame:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
+.shot figcaption{padding:22px clamp(20px,2.6vw,32px) 26px}
+.shot-stage{display:block;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--peach);margin-bottom:9px}
+.shot figcaption b{display:block;font-size:clamp(19px,2vw,24px);letter-spacing:-.02em;line-height:1.2;margin-bottom:8px}
+.shot figcaption p{color:var(--grey);font-size:15px;line-height:1.62;max-width:640px}
+.shots-foot{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;margin-top:28px;
+ border:1px solid var(--line);border-radius:var(--radius-card,24px);padding:26px clamp(20px,3vw,36px);
+ background:linear-gradient(120deg,rgba(245,181,68,.05),rgba(139,124,255,.06)),var(--panel)}
+.shots-foot p{color:#cfcdea;font-size:15px;line-height:1.65;max-width:720px}
+.shots-foot .amber-dot{display:inline-block;width:8px;height:8px;border-radius:99px;background:var(--amber);box-shadow:0 0 10px rgba(245,181,68,.9);margin-right:9px}
+@media(max-width:860px){.shots{grid-template-columns:minmax(0,1fr)}.shot.wide{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){.shot{transition:none}.shot:hover{transform:none}}
