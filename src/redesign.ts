@@ -27,7 +27,7 @@
   window.addEventListener('scroll', tick, {passive:true});
   window.addEventListener('resize', tick);
   [350, 900, 1800].forEach(function(ms){ setTimeout(tick, ms); });
-  setTimeout(hideLoader, 1100);
+  setTimeout(hideLoader, 650);
   setTimeout(showAll, 3200);
 })();
 
@@ -355,8 +355,9 @@ function clarimeldCopy(text, btn, doneLabel){
 (function(){
   var loader = document.getElementById('loader');
   function hideLoader(){ if(loader) loader.classList.add('done'); }
-  window.addEventListener('load', function(){ setTimeout(hideLoader, 420); });
-  setTimeout(hideLoader, 1600);
+  window.addEventListener('load', function(){ setTimeout(hideLoader, 180); });
+  setTimeout(hideLoader, 900);
+  if(loader) loader.addEventListener('click', hideLoader);
 
   var btn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu');
   function setMenu(open){
@@ -546,9 +547,9 @@ document.addEventListener('click', function(e){
 }, true);
 
 /* waitlist clicks called out as their own event */
-document.querySelectorAll('[data-intent="writer"], [data-intent="public"]').forEach(function(a){
+document.querySelectorAll('[data-intent="writer"], [data-intent="public"], [data-intent="suite"]').forEach(function(a){
   a.addEventListener('click', function(){
-    clarimeldTrack('waitlist_click', {product:a.getAttribute('data-intent')==='writer'?'Writer OS':'Public OS'});
+    clarimeldTrack('waitlist_click', {product:a.getAttribute('data-intent')==='writer'?'Writer OS':(a.getAttribute('data-intent')==='suite'?'Suite':'Public OS')});
   });
 });
 
@@ -600,13 +601,17 @@ document.querySelectorAll('[data-intent="writer"], [data-intent="public"]').forE
       titleLead:'Join the ', titleGrad:'waitlist',
       sub:'Writer OS, Public OS and Suite are coming soon. Pick one, add your work email, and we will email you when it lands.',
       msg:'Hi Clarimeld,\n\nPlease add us to the waitlist.\n\nProduct we are waiting for: \nWhat we would use it for: '},
+    suite:{topic:'Suite (coming soon)',
+      titleLead:'Join the Suite ', titleGrad:'waitlist',
+      sub:'Suite and Connector are coming soon. Work email only \u2014 we will email you when they land.',
+      msg:'Hi Clarimeld,\n\nPlease add us to the Suite waitlist.\n\nWhat we would connect first: '},
     public:{topic:'Public OS waitlist (coming soon)',
       titleLead:'Join the Public OS ', titleGrad:'waitlist',
       sub:'Public OS is coming soon. Work email only — we will email you when it lands.',
       msg:'Hi Clarimeld,\n\nPlease add us to the Public OS waitlist.\n\nWhat we would use it for: '}
   };
   var starters = Object.keys(intents).map(function(k){ return intents[k].msg; });
-  var WAITLIST_INTENTS = {writer:1, public:1, waitlist:1};
+  var WAITLIST_INTENTS = {writer:1, public:1, suite:1, waitlist:1};
   /* Short waitlist form: work email + product + reply consent only.
      Every other field is hidden (and not required) in waitlist mode;
      demo/pricing intents restore the full contact form. */
