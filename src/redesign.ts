@@ -1,3 +1,60 @@
+/* Clarimeld visibility failsafe (2026-12-21): content must never stay blank
+   after the hero. Reveal animations are an enhancement, not a gate: anything
+   near the viewport is shown promptly, and everything is shown within a few
+   seconds even if an observer, a pinned section or another script fails.
+   Inline styles only, so the strict CSP cannot block this. */
+(function(){
+  function show(el){ if(el && !el.classList.contains('in')){ el.classList.add('in'); el.classList.add('settled'); } }
+  function sweep(){
+    var vh = window.innerHeight || 800;
+    document.querySelectorAll('.rv:not(.in)').forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if(r.top < vh * 1.2) show(el);
+    });
+  }
+  function showAll(){
+    document.querySelectorAll('.rv').forEach(show);
+    document.querySelectorAll('.card,.chapter,.scene,.connector,.pricing-shell,.guard-card,.handoffs,.toolchips,.facts')
+      .forEach(function(el){ el.classList.add('play'); el.classList.add('played'); });
+  }
+  function painGuard(){
+    var pain = document.getElementById('pain');
+    if(!pain) return;
+    if(window.innerWidth > 640){
+      /* shorten the pinned scene so it never reads as a blank screen */
+      pain.style.height = '215vh';
+      var r = pain.getBoundingClientRect(), vh = window.innerHeight || 800;
+      if(r.top < vh && r.bottom > 0){
+        var lines = pain.querySelectorAll('.pain-line'), anyVisible = false;
+        lines.forEach(function(l){ if(parseFloat(l.style.opacity || '0') > 0.35) anyVisible = true; });
+        if(!anyVisible && lines.length){
+          var progress = Math.min(1, Math.max(0, -r.top / Math.max(1, pain.offsetHeight - vh)));
+          var idx = Math.min(lines.length - 1, Math.floor(progress * lines.length));
+          lines[idx].style.opacity = '1';
+          lines[idx].style.filter = 'none';
+        }
+        var resolve = document.getElementById('painResolve');
+        if(resolve && r.bottom < vh * 1.6){ resolve.style.opacity = '1'; resolve.style.filter = 'none'; }
+      }
+    } else {
+      pain.style.height = '';
+    }
+  }
+  function hideLoader(){
+    var loader = document.getElementById('loader');
+    if(loader){ loader.classList.add('done'); loader.style.opacity = '0'; loader.style.visibility = 'hidden'; loader.style.pointerEvents = 'none'; }
+  }
+  function tick(){ sweep(); painGuard(); }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tick); else tick();
+  window.addEventListener('load', tick);
+  window.addEventListener('scroll', tick, {passive:true});
+  window.addEventListener('resize', tick);
+  [350, 900, 1800].forEach(function(ms){ setTimeout(tick, ms); });
+  setTimeout(hideLoader, 1100);
+  setTimeout(showAll, 3200);
+  setInterval(painGuard, 700);
+})();
+
 // @ts-nocheck
 /* Approved Clarimeld redesign interactions (ported from Muse artifact). */
 
@@ -13,7 +70,7 @@ var io = new IntersectionObserver(function(entries){
       setTimeout(function(){ e.target.classList.add('settled'); }, 1150);
     }
   });
-},{threshold:.12});
+},{threshold:0, rootMargin:'0px 0px 12% 0px'});
 document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
 
 /* scramble-decode eyebrows */
@@ -46,6 +103,7 @@ document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
   if(reduced) return;
   var stage = document.getElementById('ringStage');
   var tilt = document.getElementById('ringTilt');
+  if(!stage || !tilt) return;
   var chips = Array.prototype.slice.call(stage.querySelectorAll('.float-chip'));
   var tx=0, ty=0, cx=0, cy=0, running=false;
   function loop(){
@@ -89,6 +147,7 @@ document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
   var lines = Array.prototype.slice.call(document.querySelectorAll('.pain-line'));
   var dots = Array.prototype.slice.call(document.querySelectorAll('#painDots i'));
   var resolve = document.getElementById('painResolve');
+  if(!pain || !resolve) return;
   function pinned(){ return window.innerWidth > 640 && !reduced; }
   var ticking=false;
   function update(){
@@ -105,7 +164,7 @@ document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
       line.style.opacity = vis.toFixed(3);
       line.style.filter = 'blur('+((1-vis)*14).toFixed(1)+'px)';
       line.style.transform = 'translateY('+(d*-30).toFixed(1)+'px) scale('+(0.96+vis*.04).toFixed(3)+')';
-      dots[i].classList.toggle('on', Math.floor(Math.min(pos, lines.length-.001)) === i);
+      if(dots[i]) dots[i].classList.toggle('on', Math.floor(Math.min(pos, lines.length-.001)) === i);
     });
     var title = pain.querySelector('.pain-center h2');
     if(title) title.style.transform = 'scale('+(1 - progress*.035).toFixed(4)+') translateY('+(-progress*14).toFixed(1)+'px)';
@@ -203,7 +262,7 @@ if(finePointer && !reduced){
     var a = document.createElement('a');
     a.href = '#scene-' + (i+1);
     a.setAttribute('aria-label', 'Story scene ' + (i+1) + ' of ' + scenes.length);
-    rail.appendChild(a);
+    if(rail) rail.appendChild(a);
     dots.push(a);
   });
   var ticking = false;
@@ -211,16 +270,16 @@ if(finePointer && !reduced){
   function update(){
     ticking = false;
     var vh = window.innerHeight;
-    nav.classList.toggle('scrolled', window.scrollY > 40);
+    if(nav) nav.classList.toggle('scrolled', window.scrollY > 40);
     if(reduced) return;
     threads.forEach(function(line){
       var r = line.getBoundingClientRect();
       var p = clamp((vh*.92 - r.top) / (vh*.5));
       line.style.transform = 'scaleY(' + p.toFixed(3) + ')';
     });
-    var sr = story.getBoundingClientRect();
+    var sr = story ? story.getBoundingClientRect() : {top:99999,bottom:0};
     var inStory = sr.top < vh*.62 && sr.bottom > vh*.42 && window.innerWidth > 1020;
-    rail.classList.toggle('show', inStory);
+    if(rail) rail.classList.toggle('show', inStory);
     if(inStory){
       var active = 0;
       scenes.forEach(function(scene, i){
@@ -313,10 +372,10 @@ function clarimeldCopy(text, btn, doneLabel){
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   }
-  btn.addEventListener('click', function(){ setMenu(!menu.classList.contains('open')); });
-  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
+  if(btn && menu) btn.addEventListener('click', function(){ setMenu(!menu.classList.contains('open')); });
+  if(menu) menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
   document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape' && menu.classList.contains('open')){ setMenu(false); btn.focus(); }
+    if(e.key === 'Escape' && menu && menu.classList.contains('open')){ setMenu(false); btn.focus(); }
   });
 
   var progress = document.getElementById('progress'), backTop = document.getElementById('backTop');
@@ -324,12 +383,12 @@ function clarimeldCopy(text, btn, doneLabel){
   function onScroll(){
     ticking = false;
     var max = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0).toFixed(2) + '%';
-    backTop.classList.toggle('show', window.scrollY > window.innerHeight * 1.4);
+    if(progress) progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0).toFixed(2) + '%';
+    if(backTop) backTop.classList.toggle('show', window.scrollY > window.innerHeight * 1.4);
   }
   window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
   onScroll();
-  backTop.addEventListener('click', function(){
+  if(backTop) backTop.addEventListener('click', function(){
     var far = window.scrollY > window.innerHeight * 2.2;
     window.scrollTo({top:0, behavior: (reduced || far) ? 'instant' : 'smooth'});
   });
