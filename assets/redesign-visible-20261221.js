@@ -259,3 +259,54 @@ Subject: `+Q+`
     });
   }catch(e){/* snap track remains usable without controls */}
 })();
+
+/* Laptop audit fixes (2026-12-21): kill scramble fragments, instant
+   scrollspy, hide back-to-top over footer wordmark. */
+(function(){
+  try{
+    var loader=document.getElementById('loader');
+    if(loader) loader.style.display='none';
+    /* Scramble effect left heading fragments/dashes: restore originals */
+    var restores=0;
+    var restoreTimer=setInterval(function(){
+      document.querySelectorAll('.scramble').forEach(function(el){
+        var original=el.getAttribute('aria-label');
+        if(original&&el.textContent!==original) el.textContent=original;
+      });
+      if(++restores>14) clearInterval(restoreTimer);
+    },250);
+    /* Instant scrollspy (no IntersectionObserver lag) */
+    var ids=['products','who','story','pricing','faq','about'];
+    var links={};
+    document.querySelectorAll('.nav-links a').forEach(function(a){
+      var href=a.getAttribute('href')||'';
+      if(href.charAt(0)==='#') links[href.slice(1)]=a;
+    });
+    var spyQueued=false;
+    function spy(){
+      spyQueued=false;
+      var line=window.innerHeight*0.42,current=null;
+      ids.forEach(function(id){
+        var el=document.getElementById(id);
+        if(el&&el.getBoundingClientRect().top<=line) current=id;
+      });
+      Object.keys(links).forEach(function(id){
+        links[id].classList.toggle('active',id===current);
+      });
+    }
+    window.addEventListener('scroll',function(){
+      if(!spyQueued){spyQueued=true;requestAnimationFrame(spy);}
+    },{passive:true});
+    spy();
+    /* Back-to-top must not overlay footer wordmark */
+    var backTop=document.getElementById('backTop');
+    var footer=document.querySelector('footer');
+    if(backTop&&footer&&'IntersectionObserver' in window){
+      new IntersectionObserver(function(entries){
+        var overFooter=entries[0].isIntersecting;
+        backTop.style.opacity=overFooter?'0':'';
+        backTop.style.pointerEvents=overFooter?'none':'';
+      },{threshold:0.12}).observe(footer);
+    }
+  }catch(e){}
+})();
