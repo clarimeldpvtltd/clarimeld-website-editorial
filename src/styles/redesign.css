@@ -1144,3 +1144,7 @@ form.contact .field-error[hidden]{display:none}
 
 /* compact subpage header (external audit 2026-12-21) */
 .page-head{padding:150px 0 56px}.page-head h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;margin:.35em 0}.page-head .lede{max-width:62ch}.page-head-cta{margin-top:26px}
+
+/* short waitlist form (verification fix 2026-12-21): email + product + consent */
+form.contact.waitlist-mode .frow{grid-template-columns:1fr}
+form.contact .field[hidden],form.contact .frow[hidden]{display:none!important}

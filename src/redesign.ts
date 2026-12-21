@@ -418,6 +418,7 @@ function clarimeldCopy(text, btn, doneLabel){
   document.querySelectorAll('.nav-links a').forEach(function(a){
     var href = a.getAttribute('href') || '';
     if(href.charAt(0) === '#') navLinks[href.slice(1)] = a;
+    else if(href === '/about') navLinks['about'] = a;
   });
   var spyMap = [['products','products'],['pm-os-screens','products'],['who','who'],
     ['chapters','who'],['story','story'],['suite','story'],['guardrails','story'],
@@ -593,38 +594,92 @@ document.querySelectorAll('[data-intent="writer"], [data-intent="public"]').forE
       msg:'Hi Clarimeld,\n\nPlease send us PM OS pricing.\n\nProducts we are interested in: \nRollout / onboarding needs: '},
     writer:{topic:'Writer OS waitlist (coming soon)',
       titleLead:'Join the Writer OS ', titleGrad:'waitlist',
-      sub:'Writer OS is coming soon. Tell us about your team and we will email you when it lands. Work email only.',
+      sub:'Writer OS is coming soon. Work email only — we will email you when it lands.',
       msg:'Hi Clarimeld,\n\nPlease add us to the Writer OS waitlist.\n\nWhat we would use it for: '},
     waitlist:{topic:'',
       titleLead:'Join the ', titleGrad:'waitlist',
-      sub:'Writer OS, Public OS and Suite are coming soon. Tell us which one you are waiting for and we will email you when it lands. Work email only.',
+      sub:'Writer OS, Public OS and Suite are coming soon. Pick one, add your work email, and we will email you when it lands.',
       msg:'Hi Clarimeld,\n\nPlease add us to the waitlist.\n\nProduct we are waiting for: \nWhat we would use it for: '},
     public:{topic:'Public OS waitlist (coming soon)',
       titleLead:'Join the Public OS ', titleGrad:'waitlist',
-      sub:'Public OS is coming soon. Tell us about your team and we will email you when it lands. Work email only.',
+      sub:'Public OS is coming soon. Work email only — we will email you when it lands.',
       msg:'Hi Clarimeld,\n\nPlease add us to the Public OS waitlist.\n\nWhat we would use it for: '}
   };
   var starters = Object.keys(intents).map(function(k){ return intents[k].msg; });
+  var WAITLIST_INTENTS = {writer:1, public:1, waitlist:1};
+  /* Short waitlist form: work email + product + reply consent only.
+     Every other field is hidden (and not required) in waitlist mode;
+     demo/pricing intents restore the full contact form. */
+  function setWaitlistMode(on){
+    var form = document.getElementById('contact');
+    if(!form) return;
+    form.classList.toggle('waitlist-mode', !!on);
+    ['f-name','f-company','f-role','f-team','f-tools','f-msg'].forEach(function(id){
+      var el = document.getElementById(id);
+      var field = el && el.closest ? el.closest('.field') : null;
+      if(field) field.hidden = !!on;
+      if(el && on) el.removeAttribute('required');
+    });
+    form.querySelectorAll('.frow').forEach(function(row){
+      var fields = row.querySelectorAll('.field');
+      var allHidden = fields.length > 0;
+      fields.forEach(function(f){ if(!f.hidden) allHidden = false; });
+      row.hidden = allHidden;
+    });
+    var btn = document.getElementById('contactSubmit');
+    if(btn) btn.innerHTML = on ? 'Join the waitlist&nbsp;<span class="arr">\u2197</span>'
+                               : 'Send message&nbsp;<span class="arr">\u2197</span>';
+  }
+  function topicIsWaitlist(v){ return !!v && (v.indexOf('waitlist') > -1 || v.indexOf('Suite') === 0); }
+  function applyIntent(name, focus){
+    var cfg = intents[name];
+    if(!cfg) return false;
+    var topic = document.getElementById('f-topic');
+    var msg = document.getElementById('f-msg');
+    if(topic && cfg.topic) topic.value = cfg.topic;
+    if(msg && (!msg.value.trim() || starters.indexOf(msg.value) > -1)) msg.value = cfg.msg;
+    setWaitlistMode(!!WAITLIST_INTENTS[name] || topicIsWaitlist(topic && topic.value));
+    var t = document.getElementById('contactTitle'), sub = document.getElementById('contactSub');
+    if(t){
+      var grad = document.createElement('span');
+      grad.className = 'grad'; grad.textContent = cfg.titleGrad;
+      t.textContent = cfg.titleLead; t.appendChild(grad);
+      if(focus) setTimeout(function(){ t.focus({preventScroll:true}); }, 80);
+    }
+    if(sub) sub.textContent = cfg.sub;
+    return true;
+  }
   document.querySelectorAll('[data-intent]').forEach(function(a){
     a.addEventListener('click', function(){
-      var cfg = intents[a.getAttribute('data-intent')];
-      if(!cfg) return;
-      var topic = document.getElementById('f-topic');
-      var msg = document.getElementById('f-msg');
-      if(topic) topic.value = cfg.topic;
-      if(msg && (!msg.value.trim() || starters.indexOf(msg.value) > -1)) msg.value = cfg.msg;
-      var t = document.getElementById('contactTitle'), sub = document.getElementById('contactSub');
-      if(t){
-        var grad = document.createElement('span');
-        grad.className = 'grad'; grad.textContent = cfg.titleGrad;
-        t.textContent = cfg.titleLead; t.appendChild(grad);
-        /* move keyboard/screen-reader focus to the form heading; the anchor handles scrolling */
-        setTimeout(function(){ t.focus({preventScroll:true}); }, 80);
-      }
-      if(sub) sub.textContent = cfg.sub;
-      clarimeldTrack('conversion_intent',{intent:a.getAttribute('data-intent')});
+      var name = a.getAttribute('data-intent');
+      if(!intents[name]) return;
+      /* cross-page links land on /?intent=...#contact; also stash as a
+         fallback so the intent survives any redirect that drops the query */
+      try{ sessionStorage.setItem('clarimeldIntent', name); }catch(e){}
+      if(applyIntent(name, true)) clarimeldTrack('conversion_intent',{intent:name});
     });
   });
+  /* choosing a waitlist product in the select switches to the short form;
+     choosing anything else restores the full form */
+  var topicSel = document.getElementById('f-topic');
+  if(topicSel) topicSel.addEventListener('change', function(){
+    setWaitlistMode(topicIsWaitlist(topicSel.value));
+  });
+  /* arrival via ?intent= (cross-page waitlist/demo links) or stashed intent */
+  (function(){
+    if(!document.getElementById('contact')) return;
+    var name = null;
+    try{ name = new URLSearchParams(window.location.search).get('intent'); }catch(e){}
+    if(!name){ try{ name = sessionStorage.getItem('clarimeldIntent'); }catch(e){} }
+    if(name && intents[name]){
+      applyIntent(name, false);
+      try{ sessionStorage.removeItem('clarimeldIntent'); }catch(e){}
+      if(window.location.hash === '#contact'){
+        var sec = document.getElementById('contact');
+        if(sec) setTimeout(function(){ sec.scrollIntoView(); }, 60);
+      }
+    }
+  })();
 })();
 
 /* copy-email fallbacks (waitlist + anywhere) */
