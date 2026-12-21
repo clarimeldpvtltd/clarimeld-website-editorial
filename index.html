@@ -33,7 +33,7 @@
 <meta name="twitter:description" content="Scattered stories. One thread. Record why you chose, agree PRD scope, and keep the rationale through every handoff. PM OS available now.">
 <meta name="twitter:image" content="https://clarimeld.com/brand/og-image-1200x630.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://clarimeld.com/#organization","name":"Clarimeld","alternateName":"Clarimeld Private Limited","legalName":"Clarimeld Private Limited","url":"https://clarimeld.com/","email":"info@clarimeld.com","logo":"https://clarimeld.com/brand/og-image-1200x630.png","slogan":"Scattered stories. One thread.","foundingDate":"2026-07-20","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressRegion":"Karnataka","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/company/clarimeld-pvt-ltd/","https://x.com/clarimeldpvtltd","https://www.producthunt.com/@super_admin8"]},{"@type":"WebSite","@id":"https://clarimeld.com/#website","url":"https://clarimeld.com/","name":"Clarimeld","alternateName":"Clarimeld Private Limited","publisher":{"@id":"https://clarimeld.com/#organization"},"inLanguage":"en"},{"@type":"SoftwareApplication","@id":"https://clarimeld.com/pm-os.html#application","name":"Clarimeld PM OS","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://clarimeld.com/pm-os.html","publisher":{"@id":"https://clarimeld.com/#organization"},"description":"Product decision tracking and PRD scope management for SaaS product teams. PM OS is available now; Writer OS and Public OS are coming soon."}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://clarimeld.com/#organization","name":"Clarimeld","alternateName":"Clarimeld Private Limited","legalName":"Clarimeld Private Limited","url":"https://clarimeld.com/","email":"info@clarimeld.com","logo":"https://clarimeld.com/brand/og-image-1200x630.png","slogan":"Scattered stories. One thread.","foundingDate":"2026-07-20","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressRegion":"Karnataka","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/company/clarimeld-pvt-ltd/","https://x.com/clarimeldpvtltd","https://www.producthunt.com/@super_admin8"]},{"@type":"WebSite","@id":"https://clarimeld.com/#website","url":"https://clarimeld.com/","name":"Clarimeld","alternateName":"Clarimeld Private Limited","publisher":{"@id":"https://clarimeld.com/#organization"},"inLanguage":"en"},{"@type":"SoftwareApplication","@id":"https://clarimeld.com/pm-os#application","name":"Clarimeld PM OS","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://clarimeld.com/pm-os","publisher":{"@id":"https://clarimeld.com/#organization"},"description":"Product decision tracking and PRD scope management for SaaS product teams. PM OS is available now; Writer OS and Public OS are coming soon."}]}
 </script>
 
 
@@ -59,7 +59,7 @@
     <a class="brand" href="#top"><svg class="logo-mark" role="img" aria-label="Clarimeld logo"><use href="#clarimeldMark"/></svg>Clarimeld</a>
     <div class="nav-links">
       <a href="#products">Products</a><a href="#who">Who it&rsquo;s for</a><a href="#story">The story</a>
-      <a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#about">About</a>
+      <a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="/product-decision-tracking">Resources</a><a href="#about">About</a>
     </div>
     <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><i></i></button>
     <a class="pill nav-cta" href="#contact" data-intent="demo" data-track="nav_book_demo">Book a demo</a>
@@ -74,6 +74,8 @@
     <a href="#pricing">Pricing</a>
     <a href="#guardrails">Guardrails</a>
     <a href="#faq">FAQ</a>
+    <a href="/product-decision-tracking">Product decision tracking guide</a>
+    <a href="/prd-scope-template">Free PRD scope template</a>
     <a href="#about">About</a>
     <a href="#contact" data-intent="demo" data-track="mobile_book_demo">Book a demo</a>
   </div>
@@ -1062,7 +1064,7 @@
         <div><dt>CIN</dt><dd>U58201KA2026PTC224510</dd></div>
       </dl>
     </div>
-    <form class="contact rv d1" id="contact" aria-label="Contact Clarimeld by email" action="/api/contact.php" method="post" novalidate>
+    <form class="contact rv d1" id="contact" aria-label="Contact Clarimeld" action="/api/contact.php" method="post" novalidate>
       <p class="eyebrow">[ Contact ]</p>
       <h3 id="contactTitle" tabindex="-1">Tell us what you’re <span class="grad">building</span></h3>
       <p id="contactSub">Tell us who you are and what you’d like to talk about — we reply to your work email.</p>
@@ -1075,11 +1077,11 @@
       <p class="field-error" id="emailError" role="alert" hidden></p>
       <div class="frow">
         <div class="field"><label for="f-company">Company *</label><input id="f-company" name="company" required maxlength="160" autocomplete="organization" placeholder="Company name"></div>
-        <div class="field"><label for="f-role">Role / title *</label><input id="f-role" name="role" required maxlength="120" autocomplete="organization-title" placeholder="e.g. Head of Product"></div>
+        <div class="field"><label for="f-role">Role / title</label><input id="f-role" name="role" maxlength="120" autocomplete="organization-title" placeholder="e.g. Head of Product"></div>
       </div>
       <div class="frow">
-        <div class="field"><label for="f-team">Product team size *</label>
-          <select id="f-team" name="team_size" required>
+        <div class="field"><label for="f-team">Product team size</label>
+          <select id="f-team" name="team_size">
             <option value="">Select team size…</option>
             <option>1 PM</option><option>2 PMs</option><option>3–5 PMs</option>
             <option>6–10 PMs</option><option>10+ PMs</option><option>No PMs yet / other team</option>
@@ -1093,62 +1095,15 @@
           </select></div>
       </div>
       <div class="field"><label for="f-tools">Current tools / biggest pain point</label><input id="f-tools" name="tools" maxlength="240" placeholder="e.g. Jira + Notion"></div>
-      <div class="field"><label for="f-msg">Message *</label><textarea id="f-msg" name="message" required maxlength="4000" placeholder="What are you building?"></textarea></div>
-      <div class="hp-field" aria-hidden="true"><label for="f-website">Leave this field empty</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" maxlength="200"></div>
+      <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" maxlength="4000" placeholder="What are you building?"></textarea></div>
+      <div class="hp-field" aria-hidden="true"><label for="f-website" aria-hidden="true"></label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" maxlength="200"></div>
       <label class="consent"><input type="checkbox" name="consent" value="yes" required> <span>Clarimeld may reply to my work email about this enquiry. *</span></label>
       <button class="pill big" type="submit" id="contactSubmit" data-track="contact_send_via_email">Send message&nbsp;<span class="arr">↗</span></button>
       <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-      <div class="form-fallback" id="formFallback" hidden>
-        <p><b>Didn’t your email app open?</b> No problem — nothing was sent yet. Write to <a id="fallbackMail" href="mailto:info@clarimeld.com">info@clarimeld.com</a> from the work email you entered above, or copy your message below and paste it in. Pressing send in your email app is what delivers it to us.</p>
-        <div class="fb-row">
-          <button class="copy-mini" type="button" data-copy-email>Copy email address</button>
-          <button class="copy-mini" type="button" id="copyMessage">Copy my message</button>
-        </div>
-      </div>
-      <noscript><p class="form-note">JavaScript is off, so this form hands your details to your email app directly. Please use your work email — demo bookings need a company email address.</p></noscript>
+      <div class="form-fallback" id="formFallback" hidden></div>
+<noscript><p class="form-note">JavaScript is off — this form still sends securely to info@clarimeld.com. Please use your work email: demo bookings and waitlist sign-ups need a company email address.</p></noscript>
       <p class="form-note">Your details go to info@clarimeld.com and are used only to reply. See the <a href="/privacy">Privacy Policy</a>.</p>
     </form>
-  </div>
-</section>
-
-<!-- ============ PRIVACY & TERMS (summary) ============ -->
-<section class="sec inl16" id="legal">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <p class="eyebrow">[ Privacy &amp; terms ]</p>
-      <h2>The fine print,<br><span class="grad">in plain sight.</span></h2>
-      <p class="lede">A faithful summary of the published policies — the full documents govern.</p>
-    </div>
-    <div class="legal-grid">
-      <article class="legal-card rv" id="privacy">
-        <span class="tag">Privacy Policy · Summary</span>
-        <h3>Your enquiry stays an enquiry</h3>
-        <p>Clarimeld Private Limited is the data fiduciary for this website under India’s DPDP Act 2023. In short:</p>
-        <ul>
-          <li>Contact details are used only to reply; deletion is available on request by email.</li>
-          <li>Processors: Hostinger (hosting and logs) and Google Workspace (email). The published policy also covers form handling on the deployed site; this page itself sends nothing — your email app does.</li>
-          <li>No analytics, advertising or tracking cookies — one strictly-necessary <em>hcdn</em> security cookie may be set.</li>
-          <li>This website sends nothing to any AI provider.</li>
-          <li>Grievance Officer: Kumar Bhavana, Director — info@clarimeld.com, subject “Grievance”; acknowledged within 7 days, resolved within 30.</li>
-        </ul>
-        <p>Last updated 20 December 2026 · Version 1.0 · Published pending advocate review.</p>
-        <a class="official" href="https://clarimeld.com/privacy" rel="noopener noreferrer">Read the full Privacy Policy ↗</a>
-      </article>
-      <article class="legal-card rv d1" id="terms">
-        <span class="tag">Terms of Use · Summary</span>
-        <h3>Informational, not an offer</h3>
-        <p>The Website Terms of Use govern this site. In short:</p>
-        <ul>
-          <li>This is an informational site only — not an offer or contract; product use needs a separate written agreement.</li>
-          <li>PM OS is available now; Writer OS, Public OS, Suite and Connector are coming soon.</li>
-          <li>Screens, flows and examples are illustrations; they do not show actual customers or results.</li>
-          <li>Clarimeld&nbsp;™ (unregistered) is a trademark of Clarimeld Private Limited.</li>
-          <li>Indian law applies; Bengaluru courts have exclusive jurisdiction.</li>
-        </ul>
-        <p>Last updated 20 December 2026 · Version 1.0 · Published pending advocate review.</p>
-        <a class="official" href="https://clarimeld.com/terms" rel="noopener noreferrer">Read the full Terms of Use ↗</a>
-      </article>
-    </div>
   </div>
 </section>
 
@@ -1161,12 +1116,12 @@
         <a href="#pm-os">PM OS</a><a href="#writer-os">Writer OS</a><a href="#public-os">Public OS</a>
         <a href="#who">Who it&rsquo;s for</a><a href="#story">The story</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
         <a href="#about">About</a><a href="#contact">Contact</a>
-        <a href="#privacy">Privacy</a><a href="#terms">Terms</a>
+        <a href="/privacy">Privacy</a><a href="/terms">Terms</a>
       </div>
     </div>
     <p class="foot-legal">Product life-cycle software · Clarimeld Private Limited, Bengaluru, Karnataka, IN · CIN U58201KA2026PTC224510 · info@clarimeld.com<br>
-    PM OS screenshots show a fictional demo workspace with invented companies and figures; other screens and examples are illustrations. None of them show actual customers or results. Clarimeld&nbsp;™ (unregistered) is a trademark of Clarimeld Private Limited.</p>
-    <p class="foot-legal foot-social"><a href="/about.html">About Clarimeld</a> · <a href="/pm-os.html">Clarimeld PM OS</a> · <a href="/product-decision-tracking.html">Product decision tracking guide</a> · <a href="/prd-scope-template.html">Free PRD scope template</a> · <a href="https://www.linkedin.com/company/clarimeld-pvt-ltd/" rel="noopener">Clarimeld on LinkedIn</a> · <a href="https://x.com/clarimeldpvtltd" rel="noopener">Clarimeld on X</a> · <a href="https://www.producthunt.com/@super_admin8" rel="noopener">Clarimeld on Product Hunt</a></p>
+    PM OS screenshots show a fictional demo workspace with invented companies and figures; other screens and examples are illustrations. None of them show actual customers or results. Clarimeld&nbsp;™ is a trademark of Clarimeld Private Limited.</p>
+    <p class="foot-legal foot-social"><a href="/about">About Clarimeld</a> · <a href="/pm-os">Clarimeld PM OS</a> · <a href="/product-decision-tracking">Product decision tracking guide</a> · <a href="/prd-scope-template">Free PRD scope template</a> · <a href="https://www.linkedin.com/company/clarimeld-pvt-ltd/" rel="noopener">Clarimeld on LinkedIn</a> · <a href="https://x.com/clarimeldpvtltd" rel="noopener">Clarimeld on X</a> · <a href="https://www.producthunt.com/@super_admin8" rel="noopener">Clarimeld on Product Hunt</a></p>
   </div>
   <div class="giant grad" aria-hidden="true">CLARIMELD</div>
 </footer>

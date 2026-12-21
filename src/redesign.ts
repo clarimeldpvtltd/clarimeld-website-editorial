@@ -585,23 +585,23 @@ document.querySelectorAll('[data-intent="writer"], [data-intent="public"]').forE
   var intents = {
     demo:{topic:'Book a demo',
       titleLead:'Book a ', titleGrad:'demo',
-      sub:'Tell us about your team and we will reply by email to arrange your demo. Work email only — this opens your email app addressed to info@clarimeld.com.',
+      sub:'Tell us about your team and we will reply by email to arrange your demo. Work email only.',
       msg:'Hi Clarimeld,\n\nWe would like a demo.\n\nWhat we are building: \nWhat we most want to see: '},
     pricing:{topic:'PM OS pricing',
       titleLead:'Talk to us for ', titleGrad:'pricing',
-      sub:'Tell us your team size and what you need — we will reply by email with pricing for your team. Work email only — this opens your email app addressed to info@clarimeld.com.',
+      sub:'Tell us your team size and what you need — we will reply by email with pricing for your team. Work email only.',
       msg:'Hi Clarimeld,\n\nPlease send us PM OS pricing.\n\nProducts we are interested in: \nRollout / onboarding needs: '},
     writer:{topic:'Writer OS waitlist (coming soon)',
       titleLead:'Join the Writer OS ', titleGrad:'waitlist',
-      sub:'Writer OS is coming soon. Tell us about your team and we will email you when it lands. Work email only — this opens your email app addressed to info@clarimeld.com.',
+      sub:'Writer OS is coming soon. Tell us about your team and we will email you when it lands. Work email only.',
       msg:'Hi Clarimeld,\n\nPlease add us to the Writer OS waitlist.\n\nWhat we would use it for: '},
     waitlist:{topic:'',
       titleLead:'Join the ', titleGrad:'waitlist',
-      sub:'Writer OS, Public OS and Suite are coming soon. Tell us which one you are waiting for and we will email you when it lands. Work email only — this opens your email app addressed to info@clarimeld.com.',
+      sub:'Writer OS, Public OS and Suite are coming soon. Tell us which one you are waiting for and we will email you when it lands. Work email only.',
       msg:'Hi Clarimeld,\n\nPlease add us to the waitlist.\n\nProduct we are waiting for: \nWhat we would use it for: '},
     public:{topic:'Public OS waitlist (coming soon)',
       titleLead:'Join the Public OS ', titleGrad:'waitlist',
-      sub:'Public OS is coming soon. Tell us about your team and we will email you when it lands. Work email only — this opens your email app addressed to info@clarimeld.com.',
+      sub:'Public OS is coming soon. Tell us about your team and we will email you when it lands. Work email only.',
       msg:'Hi Clarimeld,\n\nPlease add us to the Public OS waitlist.\n\nWhat we would use it for: '}
   };
   var starters = Object.keys(intents).map(function(k){ return intents[k].msg; });
@@ -634,7 +634,7 @@ document.querySelectorAll('[data-copy-email]').forEach(function(btn){
   });
 });
 
-/* contact form -> mailto (static page: no fake submit, nothing is sent by the page).
+/* contact form -> server endpoint /api/contact.php (info@clarimeld.com only); mailto is a failure fallback only.
    Work-email-only + spam deterrence run client-side before any mailto is built:
    personal/free/disposable domains are blocked, plus a honeypot, a minimum
    time-to-submit, link limits and gibberish heuristics. True server-side
@@ -644,8 +644,16 @@ document.querySelectorAll('[data-copy-email]').forEach(function(btn){
   if(!form) return;
   var status = document.getElementById('formStatus');
   var fallback = document.getElementById('formFallback');
-  var fallbackMail = document.getElementById('fallbackMail');
-  var copyMessageBtn = document.getElementById('copyMessage');
+  function showFallback(href){
+    if(!fallback) return;
+    fallback.innerHTML = '<p><b>That did not send.</b> Nothing was delivered yet. Write to <a href="mailto:info@clarimeld.com">info@clarimeld.com</a> from the work email you entered, or copy your message below and paste it in.</p><div class="fb-row"><button class="copy-mini" type="button" data-copy-email>Copy email address</button><button class="copy-mini" type="button" id="copyMessage">Copy my message</button></div>';
+    var mailLink = fallback.querySelector('a'); if(mailLink && href) mailLink.href = href;
+    var cm = fallback.querySelector('#copyMessage');
+    if(cm) cm.addEventListener('click', function(){ if(lastMessage) clarimeldCopy(lastMessage, cm, 'Copied \u2713 message'); });
+    var ce = fallback.querySelector('[data-copy-email]');
+    if(ce) ce.addEventListener('click', function(){ clarimeldCopy('info@clarimeld.com', ce, 'Copied \u2713 info@clarimeld.com'); });
+    fallback.hidden = false;
+  }
   var emailEl = document.getElementById('f-email');
   var emailError = document.getElementById('emailError');
   var lastMessage = '';
@@ -782,9 +790,6 @@ document.querySelectorAll('[data-copy-email]').forEach(function(btn){
     }
     return false;
   }
-  copyMessageBtn.addEventListener('click', function(){
-    if(lastMessage) clarimeldCopy(lastMessage, copyMessageBtn, 'Copied \u2713 message');
-  });
   form.addEventListener('submit', function(ev){
     ev.preventDefault();
     fallback.hidden = true;
@@ -809,15 +814,12 @@ document.querySelectorAll('[data-copy-email]').forEach(function(btn){
     if(document.getElementById('f-website').value.trim()){
       return fail(null, 'Something looks off with that submission. Please check your details and try again.', 'honeypot');
     }
-    var required = [
-      [nameEl,'Please add your full name.'],
-      [emailEl,'Please add your work email.'],
-      [companyEl,'Please add your company name.'],
-      [roleEl,'Please add your role or title.'],
-      [teamEl,'Please select your product team size.'],
-      [topicEl,'Please select what you are interested in.'],
-      [msgEl,'Please add a short message.']
-    ];
+    var isWaitlist = topic.indexOf('waitlist') > -1 || topic.indexOf('Suite') === 0;
+    var required = isWaitlist
+      ? [[emailEl,'Please add your work email.'],[topicEl,'Please select what you are interested in.']]
+      : [[nameEl,'Please add your full name.'],[emailEl,'Please add your work email.'],
+         [companyEl,'Please add your company name.'],[topicEl,'Please select what you are interested in.'],
+         [msgEl,'Please add a short message.']];
     for(var i=0;i<required.length;i++){
       if(!required[i][0].value.trim()){
         if(required[i][0] === emailEl) showEmailError(required[i][1]);
@@ -838,17 +840,19 @@ document.querySelectorAll('[data-copy-email]').forEach(function(btn){
     var role = cleanSingle(roleEl.value);
     var tools = cleanSingle(toolsEl.value);
     var message = cleanBody(msgEl.value);
-    if(name.length < 2 || !/\p{L}/u.test(name) || /https?:|www\.|@/i.test(name)){
+    if(!isWaitlist && (name.length < 2 || !/\p{L}/u.test(name) || /https?:|www\.|@/i.test(name))){
       return fail(nameEl, 'Please add your full name.', 'invalid_name');
     }
-    if(company.length < 2 || /https?:|www\.|@/i.test(company)){
+    if(!isWaitlist && (company.length < 2 || /https?:|www\.|@/i.test(company))){
       return fail(companyEl, 'Please add your company name.', 'invalid_company');
     }
     var team = teamEl.value;
-    if(TEAM_SIZES.indexOf(team) === -1){
+    if(team && TEAM_SIZES.indexOf(team) === -1){
       return fail(teamEl, 'Please select your product team size.', 'invalid_team_size');
     }
-    if(message.length < 10){
+    if(isWaitlist && !name) name = 'Waitlist sign-up';
+    if(isWaitlist && !message) message = 'Please add me to the waitlist.';
+    if(!isWaitlist && message.length < 10){
       return fail(msgEl, 'Please add a little more detail so we can reply usefully.', 'message_too_short');
     }
     if(linkCount(message) + linkCount(tools) > 2){
@@ -876,14 +880,6 @@ document.querySelectorAll('[data-copy-email]').forEach(function(btn){
       message;
     lastMessage = 'To: info@clarimeld.com\nSubject: ' + subject + '\n\n' + body;
     var href = 'mailto:info@clarimeld.com?subject=' + enc(subject) + '&body=' + enc(body);
-    fallbackMail.href = href;
-    fallback.hidden = false;
-    if(window.clarimeldTrack) window.clarimeldTrack('contact_submit_via_email',{topic:topic, team_size:team});
-    if(href.length > 1950){
-      /* some mail apps silently drop over-long mailto links: hand over via copy instead */
-      status.textContent = 'Your message is long, and some email apps drop long pre-filled emails. Copy your message below and paste it into an email to info@clarimeld.com from your work address — or tap the address to try your email app anyway.';
-      return;
-    }
     status.textContent = 'Sending…';
     var fd = new FormData();
     fd.append('name',name); fd.append('email',email); fd.append('company',company);
@@ -894,12 +890,11 @@ document.querySelectorAll('[data-copy-email]').forEach(function(btn){
       .then(function(r){ return r.json().then(function(d){ return {ok:r.ok,msg:d.message}; }); })
       .then(function(res){
         if(res.ok){ clarimeldTrack('contact_submit_success',{topic:topic, team_size:team}); status.textContent = res.msg || 'Thank you. Your message has been sent.'; fallback.hidden = true; form.reset(); }
-        else { status.textContent = (res.msg || 'The form could not send.') + ' You can also use the email options below.'; }
+        else { status.textContent = (res.msg || 'The form could not send.') + ' You can also use the email options below.'; showFallback(href); }
       })
       .catch(function(){
-        status.textContent = 'Opening your email app, addressed to info@clarimeld.com. Press send there to deliver it — if nothing opens, use the options below.';
-        var mail = document.createElement('a'); mail.href = href;
-        document.body.appendChild(mail); mail.click(); mail.remove();
+        status.textContent = 'The form could not send. Use the email options below to reach info@clarimeld.com.';
+        showFallback(href);
       });
   });
 })();
