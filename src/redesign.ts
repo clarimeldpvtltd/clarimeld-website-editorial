@@ -402,8 +402,9 @@ function clarimeldCopy(text, btn, doneLabel){
     try{ history.pushState(null, '', hash); }catch(err){}
   });
 
-  if(finePointer && !reduced){
-    var glow = document.getElementById('cursorGlow'), gx = -600, gy = -600, tx = gx, ty = gy, running = false;
+  var glowEl = document.getElementById('cursorGlow');
+  if(finePointer && !reduced && glowEl){
+    var glow = glowEl, gx = -600, gy = -600, tx = gx, ty = gy, running = false;
     function loop(){
       gx += (tx - gx) * .08; gy += (ty - gy) * .08;
       glow.style.transform = 'translate(' + gx.toFixed(1) + 'px,' + gy.toFixed(1) + 'px)';
