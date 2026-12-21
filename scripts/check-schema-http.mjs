@@ -5,10 +5,10 @@ const base = process.argv[2];
 assert.ok(base, 'Usage: node scripts/check-schema-http.mjs http://127.0.0.1:PORT');
 
 const products = new Map([
-  ['/pm-os.html', ['PM OS', /in development/i]],
-  ['/writer-os.html', ['Writer OS', /vision/i]],
-  ['/public-os.html', ['Public OS', /vision/i]],
-  ['/suite.html', ['Suite', /vision/i]],
+  ['/pm-os', ['PM OS', /available now/i]],
+  ['/writer-os', ['Writer OS', /coming soon/i]],
+  ['/public-os', ['Public OS', /coming soon/i]],
+  ['/suite', ['Suite', /coming soon/i]],
 ]);
 for (const route of ['/', '/about.html', '/whats-next', '/privacy', '/terms', ...products.keys()]) {
   const html = execFileSync('curl', ['-fsS', new URL(route, base).href], { encoding: 'utf8' });

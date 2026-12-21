@@ -62,7 +62,7 @@ assert.equal(notification.status, 202);
 assert.equal(notification.body, '');
 const list = rpc('resources/list', {}, 2, protocol).json();
 assert.deepEqual(list.result.resources.map(resource => resource.uri), ['clarimeld://products', 'clarimeld://contact', 'clarimeld://docs']);
-const required = [/PM OS is in development/, /info@clarimeld\.com/, /https:\/\/clarimeld\.com\/privacy/];
+const required = [/PM OS \(Available now\)/, /info@clarimeld\.com/, /https:\/\/clarimeld\.com\/privacy/];
 for (const [index, entry] of list.result.resources.entries()) {
   const read = rpc('resources/read', { uri: entry.uri }, index + 3, protocol).json();
   assert.equal(read.id, index + 3);

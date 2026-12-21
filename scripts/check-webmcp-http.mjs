@@ -55,7 +55,7 @@ try {
       assert.equal(contact[2].email, 'info@clarimeld.com');
       if (mode !== 'document rejects') {
         const products = registered.results.find(([name]) => name === 'get_products')[2].products;
-        assert.deepEqual(products.map(product => product.status), ['In development', 'Vision', 'Vision', 'Vision']);
+        assert.deepEqual(products.map(product => product.status), ['Available now', 'Coming soon', 'Coming soon', 'Coming soon']);
       }
     }
     assert.deepEqual(posts, []);
