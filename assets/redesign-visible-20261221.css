@@ -52,3 +52,74 @@ html.js-anim .pricing-shell .engage li{
 html{scroll-behavior:smooth}
 body{overflow-x:hidden}
 img{max-width:100%;height:auto}
+
+/* Sound familiar — restored one-by-one scroll fade (2026-12-21, owner
+   correction: the pinned fade sequence was good, timing needed refinement;
+   NOT static cards). Only active when JS adds html.pain-fade after a
+   successful first render. No JS / reduced motion / controller failure =>
+   the force-visible static layout above remains, all lines readable.
+   Heading is always fully visible, so the pinned screen is never blank. */
+html.pain-fade .pain{height:260vh!important;min-height:0!important;padding:0!important;position:relative!important}
+html.pain-fade .pain-pin{position:sticky!important;top:0!important;height:100svh!important;min-height:0!important;overflow:hidden!important}
+html.pain-fade .pain-center{position:absolute!important;inset:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;padding:0 24px!important}
+html.pain-fade .pain-center .eyebrow,html.pain-fade .pain-center h2{opacity:1!important;visibility:visible!important;filter:none!important}
+html.pain-fade .pain-resolve{opacity:0;filter:blur(8px);margin:30px auto 0!important;padding:0!important;text-align:center!important;max-width:520px!important;will-change:opacity,filter,transform}
+html.pain-fade .pain-lines-mobile,html.pain-fade #painLines{display:contents!important}
+html.pain-fade .pain-line{position:absolute!important;inset:auto!important;width:auto!important;max-width:320px!important;opacity:0;pointer-events:none!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;text-align:left!important;animation:none!important;will-change:opacity,filter,transform}
+html.pain-fade .pain-line:nth-child(1){top:12%!important;left:6%!important;right:auto!important;bottom:auto!important}
+html.pain-fade .pain-line:nth-child(2){top:15%!important;right:5%!important;left:auto!important;bottom:auto!important}
+html.pain-fade .pain-line:nth-child(3){top:43%!important;left:3.5%!important;right:auto!important;bottom:auto!important}
+html.pain-fade .pain-line:nth-child(4){bottom:14%!important;right:4.5%!important;left:auto!important;top:auto!important}
+html.pain-fade .pain-line:nth-child(5){bottom:10%!important;left:8%!important;right:auto!important;top:auto!important}
+html.pain-fade .pain-dots{display:flex!important;position:absolute!important;left:50%!important;bottom:40px!important;transform:translateX(-50%)!important;gap:9px!important;z-index:3!important}
+@media(max-width:900px){
+ html.pain-fade .pain{height:250vh!important}
+ html.pain-fade .pain-center{justify-content:flex-start!important;padding:13svh 20px 0!important}
+ html.pain-fade .pain h2{font-size:clamp(44px,13vw,64px)!important}
+ html.pain-fade .pain-resolve{margin-top:22px!important;font-size:15.5px!important;max-width:340px!important}
+ html.pain-fade .pain-line{left:50%!important;right:auto!important;top:46%!important;bottom:auto!important;width:min(86vw,480px)!important;max-width:480px!important;text-align:center!important}
+ html.pain-fade .pain-line p{font-size:clamp(20px,5.6vw,26px)!important;padding:24px 26px!important}
+ html.pain-fade .pain-dots{bottom:34px!important}
+}
+@media(max-height:620px) and (min-width:901px){
+ html.pain-fade .pain-line{max-width:270px!important}
+ html.pain-fade .pain-line p{font-size:19px!important;padding:18px 22px!important}
+ html.pain-fade .pain h2{font-size:clamp(44px,6vw,72px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html.pain-fade .pain{height:auto!important;padding:118px 0 84px!important}
+ html.pain-fade .pain-pin{position:static!important;height:auto!important;overflow:visible!important}
+ html.pain-fade .pain-center{position:static!important}
+ html.pain-fade .pain-lines-mobile,html.pain-fade #painLines{display:flex!important}
+ html.pain-fade .pain-line{position:static!important;opacity:1!important;filter:none!important;transform:none!important}
+ html.pain-fade .pain-resolve{opacity:1!important;filter:none!important}
+ html.pain-fade .pain-dots{display:none!important}
+}
+
+/* PM OS screenshots carousel (2026-12-21): one screenshot at a time with
+   a peek of the next, scroll-snap swipe native (works with no JS, first
+   slide always visible, never blank), arrows/dots/auto-advance added by
+   JS. Captions stay inside each slide. */
+.shots{display:flex!important;grid-template-columns:none!important;gap:20px!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;scroll-behavior:smooth!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:none!important;padding:4px 4px 18px!important;margin:0 -4px!important}
+.shots::-webkit-scrollbar{display:none!important}
+.shot{flex:0 0 min(88%,1020px)!important;scroll-snap-align:center!important;scroll-snap-stop:always!important;display:flex!important;flex-direction:column!important;opacity:1!important;visibility:visible!important}
+.shot.wide{grid-column:auto!important}
+.shot figcaption{flex:1!important}
+.shots-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:6px}
+.shots-dots{display:flex;gap:8px;align-items:center}
+.shots-dots button{width:28px;height:4px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.18);cursor:pointer;transition:background .35s,transform .35s}
+.shots-dots button.on{background:linear-gradient(90deg,var(--violet2,#8b7cff),var(--amber,#f5b544));transform:scaleX(1.35)}
+.shots-dots button:focus-visible,.shots-arrow:focus-visible{outline:2px solid var(--amber,#f5b544);outline-offset:3px}
+.shots-arrows{display:flex;gap:10px}
+.shots-arrow{width:46px;height:46px;border-radius:50%;border:1px solid rgba(196,181,253,.35);background:rgba(255,255,255,.05);color:#fff;font-size:19px;line-height:1;cursor:pointer;transition:border-color .3s,background .3s,transform .3s}
+.shots-arrow:hover{border-color:rgba(245,181,68,.65);background:rgba(255,255,255,.09);transform:translateY(-1px)}
+@media(max-width:700px){
+ .shots{gap:14px!important}
+ .shot{flex-basis:92%!important}
+ .shot figcaption{padding:18px 20px 22px!important}
+ .shots-arrow{width:42px;height:42px}
+}
+@media(prefers-reduced-motion:reduce){
+ .shots{scroll-behavior:auto!important}
+ .shots-dots button,.shots-arrow{transition:none!important}
+}

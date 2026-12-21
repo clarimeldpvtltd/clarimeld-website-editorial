@@ -96,3 +96,166 @@ Subject: `+Q+`
 `+ee;var X="mailto:info@clarimeld.com?subject="+c(Q)+"&body="+c(ee);if(a.href=X,n.hidden=!1,window.clarimeldTrack&&window.clarimeldTrack("contact_submit_via_email",{topic:A,team_size:D}),X.length>1950){t.textContent="Your message is long, and some email apps drop long pre-filled emails. Copy your message below and paste it into an email to info@clarimeld.com from your work address — or tap the address to try your email app anyway.";return}t.textContent="Sending…";var C=new FormData;C.append("name",T),C.append("email",Z),C.append("company",Y),C.append("role",V),C.append("team_size",D),C.append("interest",A),C.append("tools",G),C.append("message",z),C.append("website",""),C.append("consent","yes"),fetch("/api/contact.php",{method:"POST",body:C,headers:{Accept:"application/json"}}).then(function(E){return E.json().then(function(K){return{ok:E.ok,msg:K.message}})}).then(function(E){E.ok?(window.clarimeldTrack&&window.clarimeldTrack("contact_submit_success",{topic:A,team_size:D}),t.textContent=E.msg||"Thank you. Your message has been sent.",n.hidden=!0,e.reset()):t.textContent=(E.msg||"The form could not send.")+" You can also use the email options below."}).catch(function(){t.textContent="Opening your email app, addressed to info@clarimeld.com. Press send there to deliver it — if nothing opens, use the options below.";var E=document.createElement("a");E.href=X,document.body.appendChild(E),E.click(),E.remove()})})})();
 
 ;(function(){var id=window.CLARIMELD_ANALYTICS_ID,key="clarimeld-analytics-consent";function valid(){return typeof id==="string"&&/^G-[A-Z0-9]+$/.test(id)}function consent(){try{return localStorage.getItem(key)}catch(e){return null}}function load(){if(!valid()||consent()!=="granted"||window.__clarimeldAnalyticsLoaded)return;window.__clarimeldAnalyticsLoaded=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};window.gtag("js",new Date());window.gtag("config",id,{anonymize_ip:true,allow_google_signals:false,allow_ad_personalization_signals:false,send_page_view:true});var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(id);document.head.appendChild(s)}function show(){if(!valid()||consent()||document.getElementById("analyticsConsent"))return;var b=document.createElement("div");b.id="analyticsConsent";b.className="analytics-consent";b.setAttribute("role","region");b.setAttribute("aria-label","Analytics consent");var p=document.createElement("p");p.textContent="We use Google Analytics only if you accept, to understand visits and demo interest. We do not send your name, email, company or message. ";var a=document.createElement("a");a.href="/privacy";a.textContent="Privacy policy";p.appendChild(a);var actions=document.createElement("div");actions.className="analytics-consent-actions";function choose(v){try{localStorage.setItem(key,v)}catch(e){}b.remove();if(v==="granted")load()}var d=document.createElement("button");d.type="button";d.className="analytics-consent-btn";d.textContent="Decline";d.addEventListener("click",function(){choose("denied")});var ok=document.createElement("button");ok.type="button";ok.className="analytics-consent-btn analytics-consent-accept";ok.textContent="Accept analytics";ok.addEventListener("click",function(){choose("granted")});actions.appendChild(d);actions.appendChild(ok);b.appendChild(p);b.appendChild(actions);document.body.appendChild(b)}load();if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",show);else show()})();
+
+/* Sound familiar refined fade controller (2026-12-21). Runs after the
+   bundle, overwriting its pain timing on the same frame. Shorter pin
+   (260vh desktop / 250vh mobile vs original 330vh), each statement holds
+   on a plateau then crossfades to the next; first statement is already
+   visible when the section arrives and the heading never fades, so the
+   screen is never blank. Any failure removes html.pain-fade, restoring
+   the static force-visible layout with every line readable. */
+(function(){
+  try{
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var pain=document.getElementById('pain');
+    if(!pain) return;
+    var lines=Array.prototype.slice.call(pain.querySelectorAll('.pain-line'));
+    var dots=Array.prototype.slice.call(pain.querySelectorAll('#painDots i'));
+    var resolve=document.getElementById('painResolve');
+    if(lines.length<2) return;
+    function clamp(v){return Math.min(1,Math.max(0,v));}
+    function smooth(v){v=clamp(v);return v*v*(3-2*v);}
+    function render(){
+      var vh=window.innerHeight||800;
+      var r=pain.getBoundingClientRect();
+      var travel=Math.max(1,pain.offsetHeight-vh);
+      var progress=clamp(-r.top/travel);
+      /* phase 0.35 -> 5.35: line i centres at i+0.5, resolve closes */
+      var phase=0.35+progress*5.0;
+      var mobile=window.innerWidth<=900;
+      var best=0,bestOp=-1;
+      lines.forEach(function(line,i){
+        var d=phase-(i+0.5);
+        var op=smooth(1-Math.max(0,Math.abs(d)-0.30)/0.36);
+        if(op>bestOp){bestOp=op;best=i;}
+        line.style.opacity=op.toFixed(3);
+        line.style.filter='blur('+((1-op)*10).toFixed(1)+'px)';
+        var lift=(d*-26).toFixed(1), scale=(0.965+op*0.035).toFixed(3);
+        line.style.transform=(mobile?'translate(-50%,-50%) ':'')+
+          'translateY('+lift+'px) scale('+scale+')';
+        line.style.zIndex=op>0.5?'2':'1';
+      });
+      dots.forEach(function(dot,i){dot.classList.toggle('on',i===best&&phase<4.85);});
+      if(resolve){
+        var rp=smooth((phase-4.72)/0.55);
+        resolve.style.opacity=rp.toFixed(3);
+        resolve.style.filter='blur('+((1-rp)*8).toFixed(1)+'px)';
+        resolve.style.transform='translateY('+((1-rp)*14).toFixed(1)+'px)';
+      }
+      /* Never-blank watchdog: pinned screen in view must show a line
+         or the resolve at readable opacity, whatever else failed. */
+      if(r.top<vh*0.5&&r.bottom>vh*0.5&&bestOp<0.3&&(!resolve||parseFloat(resolve.style.opacity||'0')<0.3)){
+        lines[best].style.opacity='1';
+        lines[best].style.filter='none';
+      }
+    }
+    document.documentElement.classList.add('pain-fade');
+    render();
+    var queued=false;
+    function queue(){ if(queued) return; queued=true;
+      requestAnimationFrame(function(){queued=false;render();}); }
+    window.addEventListener('scroll',queue,{passive:true});
+    window.addEventListener('resize',queue);
+    window.addEventListener('load',queue);
+    setInterval(render,400);
+  }catch(e){
+    document.documentElement.classList.remove('pain-fade');
+  }
+})();
+
+/* PM OS screenshots carousel controls (2026-12-21): arrows, dots,
+   auto-advance every 5.5s only while the section is on screen, paused
+   on hover/focus/touch/manual interaction (resumes after 9s idle),
+   native scroll-snap swipe on mobile. No JS => swipeable snap track,
+   first screenshot visible; never blank. */
+(function(){
+  try{
+    var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('#pm-os-screens .shots').forEach(function(track){
+      var slides=Array.prototype.slice.call(track.querySelectorAll('.shot'));
+      if(slides.length<2) return;
+      track.setAttribute('role','region');
+      track.setAttribute('aria-roledescription','carousel');
+      track.setAttribute('aria-label','PM OS screenshots');
+      track.tabIndex=0;
+      slides.forEach(function(s,i){
+        s.setAttribute('role','group');
+        s.setAttribute('aria-roledescription','slide');
+        s.setAttribute('aria-label',(i+1)+' of '+slides.length);
+      });
+      var nav=document.createElement('div'); nav.className='shots-nav';
+      var dots=document.createElement('div'); dots.className='shots-dots';
+      var arrows=document.createElement('div'); arrows.className='shots-arrows';
+      var prev=document.createElement('button'); prev.className='shots-arrow';
+      prev.type='button'; prev.innerHTML='&#8592;'; prev.setAttribute('aria-label','Previous screenshot');
+      var next=document.createElement('button'); next.className='shots-arrow';
+      next.type='button'; next.innerHTML='&#8594;'; next.setAttribute('aria-label','Next screenshot');
+      arrows.appendChild(prev); arrows.appendChild(next);
+      nav.appendChild(dots); nav.appendChild(arrows);
+      track.parentNode.insertBefore(nav,track.nextSibling);
+      var index=0,paused=false,inView=false,idleTimer=null;
+      function slideLeft(i){ return slides[i].offsetLeft-(track.clientWidth-slides[i].clientWidth)/2; }
+      function go(i,manual){
+        index=(i+slides.length)%slides.length;
+        track.scrollTo({left:slideLeft(index),behavior:reduced?'auto':'smooth'});
+        paint();
+        if(manual) hold();
+      }
+      function paint(){
+        Array.prototype.forEach.call(dots.children,function(d,i){
+          d.classList.toggle('on',i===index);
+          d.setAttribute('aria-current',i===index?'true':'false');
+        });
+      }
+      slides.forEach(function(s,i){
+        var d=document.createElement('button'); d.type='button';
+        d.setAttribute('aria-label','Go to screenshot '+(i+1)+' of '+slides.length);
+        d.addEventListener('click',function(){go(i,true);});
+        dots.appendChild(d);
+      });
+      prev.addEventListener('click',function(){go(index-1,true);});
+      next.addEventListener('click',function(){go(index+1,true);});
+      track.addEventListener('keydown',function(e){
+        if(e.key==='ArrowRight'){e.preventDefault();go(index+1,true);}
+        if(e.key==='ArrowLeft'){e.preventDefault();go(index-1,true);}
+      });
+      var scrollQueued=false;
+      track.addEventListener('scroll',function(){
+        if(scrollQueued) return; scrollQueued=true;
+        requestAnimationFrame(function(){
+          scrollQueued=false;
+          var centre=track.scrollLeft+track.clientWidth/2,best=0,bestDist=1e12;
+          slides.forEach(function(s,i){
+            var dist=Math.abs(s.offsetLeft+s.clientWidth/2-centre);
+            if(dist<bestDist){bestDist=dist;best=i;}
+          });
+          if(best!==index){index=best;paint();}
+        });
+      },{passive:true});
+      function hold(){
+        paused=true;
+        clearTimeout(idleTimer);
+        idleTimer=setTimeout(function(){paused=false;},9000);
+      }
+      ['mouseenter','focusin','touchstart','pointerdown'].forEach(function(ev){
+        track.addEventListener(ev,hold,{passive:true});
+        nav.addEventListener(ev,hold,{passive:true});
+      });
+      track.addEventListener('mouseleave',function(){
+        clearTimeout(idleTimer);
+        idleTimer=setTimeout(function(){paused=false;},2500);
+      });
+      if('IntersectionObserver' in window){
+        new IntersectionObserver(function(entries){
+          inView=entries[0].isIntersecting;
+        },{threshold:0.35}).observe(track);
+      }else{ inView=true; }
+      if(!reduced){
+        setInterval(function(){
+          if(inView&&!paused&&!document.hidden) go(index+1,false);
+        },5500);
+      }
+      paint();
+    });
+  }catch(e){/* snap track remains usable without controls */}
+})();
