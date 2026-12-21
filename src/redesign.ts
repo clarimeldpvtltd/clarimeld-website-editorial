@@ -484,8 +484,8 @@ function clarimeldLoadAnalytics(){
   script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(window.CLARIMELD_ANALYTICS_ID);
   document.head.appendChild(script);
 }
-function clarimeldShowAnalyticsConsent(){
-  if(!clarimeldAnalyticsIdIsValid() || clarimeldAnalyticsConsent() || document.getElementById('analyticsConsent')) return;
+function clarimeldShowAnalyticsConsent(force){
+  if(!clarimeldAnalyticsIdIsValid() || (!force && clarimeldAnalyticsConsent()) || document.getElementById('analyticsConsent')) return;
   var banner = document.createElement('div');
   banner.id = 'analyticsConsent';
   banner.className = 'analytics-consent';
@@ -503,6 +503,17 @@ function clarimeldShowAnalyticsConsent(){
     try{ window.localStorage.setItem(clarimeldAnalyticsConsentKey, value); }catch(e){}
     banner.remove();
     if(value === 'granted') clarimeldLoadAnalytics();
+    else {
+      window['ga-disable-' + window.CLARIMELD_ANALYTICS_ID] = true;
+      document.cookie.split(';').forEach(function(c){
+        var name = c.split('=')[0].trim();
+        if(name === '_ga' || name.indexOf('_ga_') === 0){
+          document.cookie = name + '=; Max-Age=0; path=/; domain=' + location.hostname;
+          document.cookie = name + '=; Max-Age=0; path=/; domain=.' + location.hostname;
+          document.cookie = name + '=; Max-Age=0; path=/';
+        }
+      });
+    }
   }
   var decline = document.createElement('button');
   decline.type = 'button';
@@ -529,6 +540,10 @@ function clarimeldTrack(event, params){
   }
 }
 window.clarimeldTrack = clarimeldTrack;
+document.addEventListener('click', function(e){
+  var el = e.target.closest ? e.target.closest('.analytics-preferences') : null;
+  if(el){ e.preventDefault(); clarimeldShowAnalyticsConsent(true); }
+});
 clarimeldLoadAnalytics();
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', clarimeldShowAnalyticsConsent);
 else clarimeldShowAnalyticsConsent();
