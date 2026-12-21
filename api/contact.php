@@ -2,6 +2,8 @@
 declare(strict_types=1);
 ini_set('display_errors', '0');
 ini_set('log_errors', '0');
+ini_set('expose_php', '0');
+header_remove('X-Powered-By');
 require __DIR__ . '/contact-lib.php';
 $home = contact_home();
 $rateDir = $home !== '' ? $home . '/clarimeld-config/contact-rate' : '';
@@ -11,7 +13,16 @@ $config = is_file($configPath) ? (static function ($path) { try { return require
 $config = is_array($config) ? $config : null;
 if ($config !== null) $config = contact_apply_password($config, getenv('CLARIMELD_SMTP_APP_PASSWORD'));
 [$status, $message] = contact_handle($_SERVER['REQUEST_METHOD'] ?? '', $_SERVER, $_POST, $config,
-    static fn($ip) => $rateDir !== '' && contact_rate_limit($ip, $rateDir),
+    static function ($ip) use ($rateDir, $home) {
+        if ($rateDir === '') return false;
+        $secret = getenv('CLARIMELD_RATE_SECRET');
+        if (!is_string($secret) || strlen($secret) < 32) {
+            $secretFile = $home . '/clarimeld-config/.rate-secret';
+            $secret = is_file($secretFile) ? trim((string)@file_get_contents($secretFile)) : '';
+            if (strlen($secret) < 32) { $secret = bin2hex(random_bytes(32)); @file_put_contents($secretFile, $secret, LOCK_EX); @chmod($secretFile, 0600); }
+        }
+        return contact_rate_limit($ip, $rateDir, $secret);
+    },
     static function ($config, $v) {
         if (!contact_valid_smtp_config($config)) return false;
         require_once __DIR__ . '/vendor/phpmailer/src/Exception.php';
