@@ -30,7 +30,7 @@ ok('Internal links, anchors and images resolve on all pages', broken.length === 
 
 // Privacy page and contact link work without scripting.
 await page.goto(B + '/privacy.html#grievance-officer', { waitUntil: 'networkidle' });
-ok('Privacy: grievance officer details are visible', await page.locator('#grievance-officer').isVisible() && (await page.locator('main').innerText()).includes('Grievance Officer: KUMAR BHAVANA, Director, Clarimeld Private Limited'));
+ok('Privacy: grievance desk details are visible', await page.locator('#grievance-officer').isVisible() && (await page.locator('main').innerText()).includes('Privacy & Grievance Desk'));
 
 // Direct loads + Back/Forward
 await page.goto(B + '/writer-os.html'); ok('Direct load of /writer-os.html', (await page.title()).includes('Writer OS'));

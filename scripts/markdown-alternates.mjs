@@ -1,11 +1,11 @@
 import Turndown from 'turndown';
 
 const site = 'https://clarimeld.com';
-const cleanRoutes = new Set(['/privacy.html', '/terms.html', '/whats-next.html']);
+const cleanRoutes = new Set(['/index.html', '/about.html', '/pm-os.html', '/writer-os.html', '/public-os.html', '/suite.html', '/whats-next.html', '/privacy.html', '/terms.html', '/product-decision-tracking.html', '/prd-scope-template.html']);
 const groups = [
-  ['Products', ['/pm-os.html', '/writer-os.html', '/public-os.html', '/suite.html', '/whats-next']],
-  ['Resources', ['/product-decision-tracking.html', '/prd-scope-template.html']],
-  ['Company', ['/', '/about.html']],
+  ['Products', ['/pm-os', '/writer-os', '/public-os', '/suite', '/whats-next']],
+  ['Resources', ['/product-decision-tracking', '/prd-scope-template']],
+  ['Company', ['/', '/about']],
   ['Optional', ['/privacy', '/terms']],
 ];
 
@@ -26,7 +26,7 @@ function markdownConverter(base) {
     filter: node => node.nodeName === 'A' && node.hasAttribute('href'),
     replacement: (content, node) => {
       const url = new URL(node.getAttribute('href'), base);
-      if (url.origin === site && cleanRoutes.has(url.pathname)) url.pathname = url.pathname.slice(0, -5);
+      if (url.origin === site && cleanRoutes.has(url.pathname)) url.pathname = url.pathname === '/index.html' ? '/' : url.pathname.slice(0, -5);
       return content ? '[' + content + '](' + url.href.replaceAll('(', '%28').replaceAll(')', '%29') + ')' : '';
     },
   });
@@ -62,7 +62,7 @@ export function markdownAlternates() {
 
         const index = [
           '# Clarimeld', '',
-          '> Clarimeld builds product life-cycle software for SaaS companies. PM OS is available now. Writer OS, Public OS, and Suite are coming soon.', '',
+          '> Clarimeld builds product life-cycle software for SaaS companies. PM OS is available now. Writer OS, Public OS, Suite and Connector are coming soon.', '',
           'Contact: [info@clarimeld.com](mailto:info@clarimeld.com) or [use the contact form](https://clarimeld.com/#contact).',
         ];
         for (const [heading, routes] of groups) {
