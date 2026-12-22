@@ -4,14 +4,15 @@ import assert from 'node:assert/strict';
 import https from 'node:https';
 import http from 'node:http';
 
-const csp = "frame-ancestors 'none'; upgrade-insecure-requests";
+const csp = "default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests";
 const expected = {
   'x-frame-options': 'DENY',
   'referrer-policy': 'strict-origin-when-cross-origin',
   'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()',
   'x-content-type-options': 'nosniff',
+  'cross-origin-opener-policy': 'same-origin',
 };
-const allowed = new Set('date content-type content-length vary last-modified etag location platform panel server alt-svc age cache-control expires pragma accept-ranges content-encoding connection keep-alive transfer-encoding x-powered-by set-cookie link content-security-policy strict-transport-security x-frame-options referrer-policy permissions-policy x-content-type-options'.split(' '));
+const allowed = new Set('date content-type content-length vary last-modified etag location platform panel server alt-svc age cache-control expires pragma accept-ranges content-encoding connection keep-alive transfer-encoding set-cookie link content-security-policy strict-transport-security x-frame-options referrer-policy permissions-policy x-content-type-options cross-origin-opener-policy'.split(' '));
 function checkRaw(raw) {
   const errors = [];
   const names = [];
@@ -41,8 +42,8 @@ function check(headers) {
   }
   // Fetch Headers combines repeated CSP fields with commas. Each policy is independent.
   const policies = (headers.get('content-security-policy') ?? '').split(',');
-  if (!policies.some(policy => policy.split(';').some(directive => /^\s*frame-ancestors\s+'none'\s*$/i.test(directive)))) {
-    errors.push('content-security-policy: no policy contains frame-ancestors \'none\'');
+  if (!policies.some(policy => policy.trim() === csp)) {
+    errors.push(`content-security-policy: expected exact policy; got ${headers.get('content-security-policy') ?? 'MISSING'}`);
   }
   const hsts = headers.get('strict-transport-security');
   if (!hsts || !/^max-age=\d+$/i.test(hsts) || Number(hsts.split('=')[1]) < 31536000) errors.push(`strict-transport-security: expected max-age >= 31536000 without other directives; got ${hsts ?? 'MISSING'}`);
@@ -67,6 +68,7 @@ function checkProposal(file) {
         continue;
       }
       if (/^Header always merge Vary "Accept" env=(?:REDIRECT_)?MD_STEM$/.test(line)) continue;
+      if (/^Header\s+always\s+unset\s+X-Powered-By$/i.test(line)) continue;
       if (/^Header merge Link "<\/(?:llms\.txt|index\.md)>; [^"]+(?:\\"[^"]*)*" env=(?:REDIRECT_)?CLARIMELD_HOME$/.test(line)) continue;
       const match = /^Header\s+always\s+set\s+([^\s]+)\s+"([^"]+)"$/i.exec(line);
       if (!match) errors.push(`Invalid directive: ${line}`);
@@ -86,9 +88,9 @@ const missing = new Headers(good); missing.delete('x-frame-options');
 assert.ok(check(missing).some(e => e.startsWith('x-frame-options:')));
 const short = new Headers(good); short.set('strict-transport-security', 'max-age=300');
 assert.ok(check(short).some(e => e.startsWith('strict-transport-security:')));
-const combined = new Headers(good); combined.set('content-security-policy', "upgrade-insecure-requests, frame-ancestors 'none'");
+const combined = new Headers(good); combined.set('content-security-policy', `upgrade-insecure-requests, ${csp}`);
 assert.deepEqual(check(combined), []);
-const repeated = new Headers(good); repeated.set('content-security-policy', 'upgrade-insecure-requests'); repeated.append('content-security-policy', "frame-ancestors 'none'");
+const repeated = new Headers(good); repeated.set('content-security-policy', 'upgrade-insecure-requests'); repeated.append('content-security-policy', csp);
 assert.deepEqual(check(repeated), []);
 const noFrame = new Headers(good); noFrame.set('content-security-policy', 'upgrade-insecure-requests');
 assert.ok(check(noFrame).some(e => e.startsWith('content-security-policy:')));
