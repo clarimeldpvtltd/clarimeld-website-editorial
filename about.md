@@ -1,11 +1,12 @@
-\[ About \]
+[ About ]
 
-## Now, tell us  
-your story.
+# About Clarimeld
 
-Clarimeld Private Limited is a Bengaluru company building software for SaaS companies across the **complete product life cycle**. PM OS is where the thread starts today.
+Clarimeld Private Limited is a Bengaluru company building software for SaaS companies across the complete product life cycle. PM OS is available now; Writer OS and Public OS are coming soon.
 
-info@clarimeld.com [Book a demo](https://clarimeld.com/#contact)
+## Clarimeld Private Limited
+
+info@clarimeld.com [Book a demo](https://clarimeld.com/?intent=demo#contact)
 
 Company
 

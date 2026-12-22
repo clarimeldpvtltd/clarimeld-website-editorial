@@ -1,28 +1,28 @@
 # Clarimeld
 
-> Clarimeld builds product life-cycle software for SaaS companies. PM OS is available now. Writer OS, Public OS, and Suite are coming soon.
+> Clarimeld builds product life-cycle software for SaaS companies. PM OS is available now. Writer OS, Public OS, Suite and Connector are coming soon.
 
 Contact: [info@clarimeld.com](mailto:info@clarimeld.com) or [use the contact form](https://clarimeld.com/#contact).
 
 ## Products
 
-- [Clarimeld PM OS — Available Now | Product Decision Tracking](https://clarimeld.com/pm-os.md): [HTML page](https://clarimeld.com/pm-os.html)
-- [Clarimeld Writer OS — Coming Soon | Editorial Studio](https://clarimeld.com/writer-os.md): [HTML page](https://clarimeld.com/writer-os.html)
-- [Clarimeld Public OS — Coming Soon | Ideas, Roadmap & Changelog](https://clarimeld.com/public-os.md): [HTML page](https://clarimeld.com/public-os.html)
-- [Clarimeld Suite & Connector — Coming Soon](https://clarimeld.com/suite.md): [HTML page](https://clarimeld.com/suite.html)
-- [Clarimeld — What’s Next | Writer OS, Public OS & Suite](https://clarimeld.com/whats-next.md): [HTML page](https://clarimeld.com/whats-next)
+- [Clarimeld PM OS — Available Now | Product Decision Tracking](https://clarimeld.com/pm-os.md): [HTML page](https://clarimeld.com/pm-os)
+- [Clarimeld Writer OS — Coming Soon | Editorial Studio](https://clarimeld.com/writer-os.md): [HTML page](https://clarimeld.com/writer-os)
+- [Clarimeld Public OS — Coming Soon | Ideas, Roadmap & Changelog](https://clarimeld.com/public-os.md): [HTML page](https://clarimeld.com/public-os)
+- [Clarimeld Suite & Connector — Coming Soon](https://clarimeld.com/suite.md): [HTML page](https://clarimeld.com/suite)
+- [Clarimeld — What’s Next | Writer OS, Public OS, Suite & Connector](https://clarimeld.com/whats-next.md): [HTML page](https://clarimeld.com/whats-next)
 
 ## Resources
 
-- [Clarimeld — Product Decision Tracking & PRD Scope Management Guide](https://clarimeld.com/product-decision-tracking.md): [HTML page](https://clarimeld.com/product-decision-tracking.html)
-- [Clarimeld — Free PRD Scope Template | PRD Scope Management](https://clarimeld.com/prd-scope-template.md): [HTML page](https://clarimeld.com/prd-scope-template.html)
+- [Clarimeld — Product Decision Tracking & PRD Scope Management Guide](https://clarimeld.com/product-decision-tracking.md): [HTML page](https://clarimeld.com/product-decision-tracking)
+- [Clarimeld — Free PRD Scope Template | PRD Scope Management](https://clarimeld.com/prd-scope-template.md): [HTML page](https://clarimeld.com/prd-scope-template)
 
 ## Company
 
 - [Clarimeld — PM OS for Product Decision Tracking & PRD Scope](https://clarimeld.com/index.md): [HTML page](https://clarimeld.com/)
-- [Clarimeld — About Clarimeld Private Limited, Bengaluru](https://clarimeld.com/about.md): [HTML page](https://clarimeld.com/about.html)
+- [Clarimeld — About Clarimeld Private Limited, Bengaluru](https://clarimeld.com/about.md): [HTML page](https://clarimeld.com/about)
 
 ## Optional
 
-- [Clarimeld — Privacy Policy](https://clarimeld.com/privacy.md): [HTML page](https://clarimeld.com/privacy)
-- [Clarimeld — Terms](https://clarimeld.com/terms.md): [HTML page](https://clarimeld.com/terms)
+- [Privacy Policy — Clarimeld Private Limited](https://clarimeld.com/privacy.md): [HTML page](https://clarimeld.com/privacy)
+- [Terms of Use — Clarimeld Private Limited](https://clarimeld.com/terms.md): [HTML page](https://clarimeld.com/terms)
