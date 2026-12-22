@@ -37,6 +37,7 @@ if ($config !== null) $config = contact_apply_password($config, getenv('CLARIMEL
         return $mail->send();
     });
 http_response_code($status);
+if ($status === 405) header('Allow: POST');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 $wantsJson = str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json');

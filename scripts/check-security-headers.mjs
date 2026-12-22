@@ -11,8 +11,9 @@ const expected = {
   'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()',
   'x-content-type-options': 'nosniff',
   'cross-origin-opener-policy': 'same-origin',
+  'cross-origin-resource-policy': 'same-origin',
 };
-const allowed = new Set('date content-type content-length vary last-modified etag location platform panel server alt-svc age cache-control expires pragma accept-ranges content-encoding connection keep-alive transfer-encoding set-cookie link content-security-policy strict-transport-security x-frame-options referrer-policy permissions-policy x-content-type-options cross-origin-opener-policy'.split(' '));
+const allowed = new Set('date content-type content-length vary last-modified etag location platform panel server alt-svc age cache-control expires pragma accept-ranges content-encoding connection keep-alive transfer-encoding set-cookie link content-security-policy strict-transport-security x-frame-options referrer-policy permissions-policy x-content-type-options cross-origin-opener-policy cross-origin-resource-policy allow'.split(' '));
 function checkRaw(raw) {
   const errors = [];
   const names = [];
@@ -46,18 +47,18 @@ function check(headers) {
     errors.push(`content-security-policy: expected exact policy; got ${headers.get('content-security-policy') ?? 'MISSING'}`);
   }
   const hsts = headers.get('strict-transport-security');
-  if (!hsts || !/^max-age=\d+$/i.test(hsts) || Number(hsts.split('=')[1]) < 31536000) errors.push(`strict-transport-security: expected max-age >= 31536000 without other directives; got ${hsts ?? 'MISSING'}`);
+  if (!hsts || !/^max-age=\d+(?:; includeSubDomains)?$/i.test(hsts) || Number(hsts.split('=')[1]) < 31536000) errors.push(`strict-transport-security: expected max-age >= 31536000 with optional includeSubDomains (no preload); got ${hsts ?? 'MISSING'}`);
   return errors;
 }
 function checkProposal(file) {
   const errors = [];
   const blocks = [...file.matchAll(/<IfModule\s+mod_headers\.c\s*>\s*([\s\S]*?)<\/IfModule\s*>/gi)];
-  if (blocks.length !== 1) errors.push('Expected exactly one mod_headers block');
+  if (blocks.length < 1) errors.push('Expected at least one mod_headers block');
   const outside = file.replace(/<IfModule\s+mod_headers\.c\s*>\s*[\s\S]*?<\/IfModule\s*>/gi, '');
   if (/^\s*Header\b/im.test(outside)) errors.push('Header directive outside mod_headers block');
   const headers = new Headers();
-  if (blocks.length === 1) {
-    const lines = blocks[0][1].split(/\r?\n/).map(s => s.trim()).filter(s => s && !s.startsWith('#'));
+  if (blocks.length >= 1) {
+    const lines = blocks.map(b => b[1]).join('\n').split(/\r?\n/).map(s => s.trim()).filter(s => s && !s.startsWith('#'));
     let unsetCount = 0;
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i];
@@ -70,6 +71,8 @@ function checkProposal(file) {
       if (/^Header always merge Vary "Accept" env=(?:REDIRECT_)?MD_STEM$/.test(line)) continue;
       if (/^Header\s+always\s+unset\s+X-Powered-By$/i.test(line)) continue;
       if (/^Header merge Link "<\/(?:llms\.txt|index\.md)>; [^"]+(?:\\"[^"]*)*" env=(?:REDIRECT_)?CLARIMELD_HOME$/.test(line)) continue;
+      if (/^<\/?FilesMatch\b/i.test(line)) continue;
+      if (/^Header\s+set\s+Cache-Control\s+"[^"]+"$/i.test(line)) continue;
       const match = /^Header\s+always\s+set\s+([^\s]+)\s+"([^"]+)"$/i.exec(line);
       if (!match) errors.push(`Invalid directive: ${line}`);
       else if (headers.has(match[1])) errors.push(`Duplicate directive: ${match[1]}`);
@@ -79,10 +82,10 @@ function checkProposal(file) {
   }
   errors.push(...check(headers));
   if (headers.get('content-security-policy') !== csp) errors.push('Proposed CSP must match the requested value');
-  if (headers.get('strict-transport-security') !== 'max-age=31536000') errors.push('Proposed HSTS must equal max-age=31536000');
+  if (headers.get('strict-transport-security') !== 'max-age=31536000; includeSubDomains') errors.push('Proposed HSTS must equal max-age=31536000; includeSubDomains');
   return errors;
 }
-const good = new Headers({ ...expected, 'content-security-policy': csp, 'strict-transport-security': 'max-age=31536000' });
+const good = new Headers({ ...expected, 'content-security-policy': csp, 'strict-transport-security': 'max-age=31536000; includeSubDomains' });
 assert.deepEqual(check(good), []);
 const missing = new Headers(good); missing.delete('x-frame-options');
 assert.ok(check(missing).some(e => e.startsWith('x-frame-options:')));
@@ -94,7 +97,7 @@ const repeated = new Headers(good); repeated.set('content-security-policy', 'upg
 assert.deepEqual(check(repeated), []);
 const noFrame = new Headers(good); noFrame.set('content-security-policy', 'upgrade-insecure-requests');
 assert.ok(check(noFrame).some(e => e.startsWith('content-security-policy:')));
-const fixture = `<IfModule mod_headers.c>\n${Object.entries({...expected, 'content-security-policy': csp, 'strict-transport-security': 'max-age=31536000'}).map(([k,v]) => `${k === 'x-content-type-options' ? 'Header unset X-Content-Type-Options\n' : ''}Header always set ${k} "${v}"`).join('\n')}\n</IfModule>`;
+const fixture = `<IfModule mod_headers.c>\n${Object.entries({...expected, 'content-security-policy': csp, 'strict-transport-security': 'max-age=31536000; includeSubDomains'}).map(([k,v]) => `${k === 'x-content-type-options' ? 'Header unset X-Content-Type-Options\n' : ''}Header always set ${k} "${v}"`).join('\n')}\n</IfModule>`;
 assert.deepEqual(checkProposal(fixture), []);
 assert.ok(checkProposal(fixture.replace(/Header always set x-content-type-options "nosniff"\n/i, '')).length);
 assert.ok(checkProposal(fixture + '\nHeader always unset X-Frame-Options').some(e => e.includes('outside')));
