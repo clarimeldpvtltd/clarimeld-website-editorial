@@ -3,7 +3,7 @@
 Free template from Clarimeld (https://clarimeld.com/prd-scope-template).
 PRD scope management as one stage of the full product lifecycle: signals,
 options, decision rationale, scope agreement, delivery coordination and
-outcomes review. Clarimeld PM OS is available now; Writer OS and Public OS
+outcomes review. Clarimeld PM OS demos are now open; Writer OS and Public OS
 are coming soon. Questions: info@clarimeld.com
 
 ## 1. Decision this scope serves
