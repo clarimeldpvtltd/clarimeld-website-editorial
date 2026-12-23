@@ -602,7 +602,7 @@ document.querySelectorAll('[data-intent="writer"], [data-intent="public"], [data
 (function(){
   var intents = {
     demo:{topic:'Request a demo',
-      titleLead:'Book a ', titleGrad:'demo',
+      titleLead:'Request a ', titleGrad:'demo',
       sub:'Tell us about your team and we will reply by email to arrange your demo. Work email only.',
       msg:'Hi Clarimeld,\n\nWe would like a demo.\n\nWhat we are building: \nWhat we most want to see: '},
     pricing:{topic:'PM OS pricing',
