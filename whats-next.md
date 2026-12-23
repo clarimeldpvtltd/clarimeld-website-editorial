@@ -1,13 +1,21 @@
-[ What’s next · Coming soon · Scattered stories. One thread. ]
-
+[Home](/) / What’s next
+[ What’s next · Coming soon ]
 # What’s next — the full thread.
-
-Customers ask. Product decides. Content explains. Too often, each team keeps a different version. Clarimeld keeps **one thread** — product decisions, their rationale and agreed scope, together, so the customer hears back and the **reason survives** .
-
-[ What’s next ]
-
-## Coming soon
-
 Writer OS, Public OS, Suite and Connector are coming soon. PM OS demos are now open.
-
-[Writer OS](https://clarimeld.com/writer-os) [Public OS](https://clarimeld.com/public-os) [Suite & Connector](https://clarimeld.com/suite) [Join the waitlist](https://clarimeld.com/?intent=waitlist#contact)
+[Join the waitlist  ↗ ](/contact?intent=waitlist)[Explore PM OS](/pm-os)
+Demos now open
+### PM OS
+Decide what to build, and why.
+[Explore PM OS →](/pm-os)
+Coming soon
+### Writer OS
+Drafts with sources beside you.
+[Writer OS →](/writer-os)
+Coming soon
+### Public OS
+Hear customers, close the loop.
+[Public OS →](/public-os)
+Coming soon
+### Suite & Connector
+The thread travels; a person passes it.
+[Suite & Connector →](/suite)
