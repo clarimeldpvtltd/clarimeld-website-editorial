@@ -62,7 +62,7 @@ export function markdownAlternates() {
 
         const index = [
           '# Clarimeld', '',
-          '> Clarimeld builds product life-cycle software for SaaS companies. PM OS is available now. Writer OS, Public OS, Suite and Connector are coming soon.', '',
+          '> Clarimeld builds product life-cycle software for SaaS companies. PM OS demos are now open. Writer OS, Public OS, Suite and Connector are coming soon.', '',
           'Contact: [info@clarimeld.com](mailto:info@clarimeld.com) or [use the contact form](https://clarimeld.com/#contact).',
         ];
         for (const [heading, routes] of groups) {
