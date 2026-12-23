@@ -601,7 +601,7 @@ document.querySelectorAll('[data-intent="writer"], [data-intent="public"], [data
 /* conversion intents: demo / pricing CTAs prefill the contact flow */
 (function(){
   var intents = {
-    demo:{topic:'Book a demo',
+    demo:{topic:'Request a demo',
       titleLead:'Book a ', titleGrad:'demo',
       sub:'Tell us about your team and we will reply by email to arrange your demo. Work email only.',
       msg:'Hi Clarimeld,\n\nWe would like a demo.\n\nWhat we are building: \nWhat we most want to see: '},
@@ -745,7 +745,7 @@ document.querySelectorAll('[data-copy-email]').forEach(function(btn){
     if(consentBox.checked) consentBox.removeAttribute('aria-invalid');
   });
   /* subject topic + team size are allowlisted so no input can shape the mail headers */
-  var TOPICS = ['Book a demo','PM OS pricing','PM OS (available now)',
+  var TOPICS = ['Request a demo','PM OS pricing','PM OS (demos now open)',
     'Writer OS waitlist (coming soon)','Public OS waitlist (coming soon)',
     'Suite (coming soon)','Partnership','Other'];
   var TEAM_SIZES = ['1 PM','2 PMs','3–5 PMs','6–10 PMs','10+ PMs','No PMs yet / other team'];
@@ -830,7 +830,7 @@ document.querySelectorAll('[data-copy-email]').forEach(function(btn){
   function blockedMessage(topic){
     if(topic && topic.indexOf('waitlist') > -1)
       return 'Please use your work email — waitlist sign-ups need a company email address.';
-    return 'Please use your work email — demo bookings need a company email address.';
+    return 'Please use your work email — demo requests need a company email address.';
   }
   function showEmailError(msg){
     emailError.textContent = msg;
