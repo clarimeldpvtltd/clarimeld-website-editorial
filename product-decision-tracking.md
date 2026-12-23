@@ -8,7 +8,7 @@ A practical guide to product decision tracking and PRD scope management for SaaS
 
 A product manager’s day is not one document. It is signals from customers and support, options weighed with engineering and design, a call made with a lead or founder, scope agreed, delivery coordinated across teams, and — later — an honest look at whether it worked. **Product decision tracking** is the practice of keeping that whole thread in one place, so the reason behind a choice survives every handoff.
 
-Clarimeld PM OS is built for that entire working life of a product manager — not as a narrow PRD writer. The PRD is one artefact in a longer story: what customers asked for, what you considered, why you chose, what you agreed to build and not build, how delivery went, and what the outcome taught you. PM OS is **demos now open** for SaaS product teams. Writer OS and Public OS are coming soon.
+Clarimeld PM OS is built for that entire working life of a product manager — not as a narrow PRD writer. The PRD is one artefact in a longer story: what customers asked for, what you considered, why you chose, what you agreed to build and not build, how delivery went, and what the outcome taught you. PM OS demos are now open for SaaS product teams. Writer OS and Public OS are coming soon.
 
 ### Why decisions get lost
 

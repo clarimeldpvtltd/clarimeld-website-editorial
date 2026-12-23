@@ -70,7 +70,7 @@ What we learned, and what it changes next: _____________________________________
 
 Fill sections 1–4 before you write detailed requirements; agree section 5 with your lead and the teams who will build and support it; keep sections 6–7 attached to the same page so delivery and outcomes stay connected to the original decision. For the thinking behind each section, read our [product decision tracking guide](https://clarimeld.com/product-decision-tracking) .
 
-[Clarimeld PM OS](https://clarimeld.com/pm-os) — demos now open — keeps this whole thread together for SaaS product teams, from signals and options through decision rationale, agreed scope, delivery coordination and outcomes review. Writer OS and Public OS are coming soon.
+[Clarimeld PM OS](https://clarimeld.com/pm-os) — demos are now open — keeps this whole thread together for SaaS product teams, from signals and options through decision rationale, agreed scope, delivery coordination and outcomes review. Writer OS and Public OS are coming soon.
 
 [Request a demo ↗](https://clarimeld.com/?intent=demo#contact)
 
