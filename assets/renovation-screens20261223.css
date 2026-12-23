@@ -1,0 +1,29 @@
+/* Screen-size QA 2026-12-23: consent never blocks hero/CTA, privacy table reflows, short-height heroes */
+body.reno .analytics-consent{width:min(380px,calc(100vw - 24px));padding:12px 14px;font-size:.88rem;opacity:0;visibility:hidden;transform:translateY(16px);pointer-events:none;transition:opacity .35s ease,transform .35s ease,visibility .35s}
+body.reno .analytics-consent.consent-shown{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+body.reno .analytics-consent p{margin:0 0 8px;line-height:1.4}
+body.reno .analytics-consent a{padding-top:2px;padding-bottom:2px}
+body.reno:has(.analytics-consent.consent-shown){padding-bottom:150px}
+@media(max-width:640px){
+ body.reno .analytics-consent{left:12px;right:12px;bottom:12px;width:auto;padding:11px 13px}
+ body.reno:has(.analytics-consent.consent-shown){padding-bottom:160px}
+}
+@media(prefers-reduced-motion:reduce){body.reno .analytics-consent{transition:none}}
+/* Privacy/legal tables: remove 560px min-width that forced sideways scroll below 700px */
+@media(max-width:700px){
+ body.reno table{min-width:0!important;width:100%;table-layout:fixed;font-size:.86rem}
+ body.reno th,body.reno td{padding:8px 7px;overflow-wrap:anywhere;word-break:break-word;vertical-align:top}
+ body.reno .privacy-table-wrap{overflow-x:visible}
+}
+/* Short viewports (landscape phones, 200% zoom, small laptops): tighten hero so CTA is reachable */
+@media(max-height:700px){
+ body.reno .reno-hero,body.reno .reno-subhero{padding-top:26px;padding-bottom:24px}
+ body.reno .reno-hero h1,body.reno .reno-subhero h1{margin-top:.18em;margin-bottom:.28em}
+ body.reno .hero-ctas{margin-top:18px}
+}
+@media(max-height:480px){
+ body.reno .reno-hero h1,body.reno .reno-subhero h1{font-size:clamp(1.9rem,6vw,2.6rem)}
+ body.reno .reno-hero p,body.reno .reno-subhero p{line-height:1.45}
+}
+/* Gradient/italic H1 descenders: avoid any clipping at desktop widths */
+body.reno h1{overflow:visible;padding-right:.06em}
