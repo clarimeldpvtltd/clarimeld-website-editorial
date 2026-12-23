@@ -1,12 +1,12 @@
 # Clarimeld
 
-> Clarimeld builds product life-cycle software for SaaS companies. PM OS is available now. Writer OS, Public OS, Suite and Connector are coming soon.
+> Clarimeld builds product life-cycle software for SaaS companies. PM OS demos are now open. Writer OS, Public OS, Suite and Connector are coming soon.
 
 Contact: [info@clarimeld.com](mailto:info@clarimeld.com) or [use the contact form](https://clarimeld.com/#contact).
 
 ## Products
 
-- [Clarimeld PM OS — Available Now | Product Decision Tracking](https://clarimeld.com/pm-os.md): [HTML page](https://clarimeld.com/pm-os)
+- [Clarimeld PM OS — Demos Now Open | Product Decision Tracking](https://clarimeld.com/pm-os.md): [HTML page](https://clarimeld.com/pm-os)
 - [Clarimeld Writer OS — Coming Soon | Editorial Studio](https://clarimeld.com/writer-os.md): [HTML page](https://clarimeld.com/writer-os)
 - [Clarimeld Public OS — Coming Soon | Ideas, Roadmap & Changelog](https://clarimeld.com/public-os.md): [HTML page](https://clarimeld.com/public-os)
 - [Clarimeld Suite & Connector — Coming Soon](https://clarimeld.com/suite.md): [HTML page](https://clarimeld.com/suite)

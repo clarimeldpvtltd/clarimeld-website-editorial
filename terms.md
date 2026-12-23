@@ -2,7 +2,7 @@
 
 # Terms of Use
 
-The terms that govern this informational website. PM OS is available now; Writer OS, Public OS, Suite and Connector are coming soon.
+The terms that govern this informational website. PM OS demos are now open; Writer OS, Public OS, Suite and Connector are coming soon.
 
 ## Website Terms of Use
 
@@ -18,7 +18,7 @@ The site tells you about Clarimeld and our products. It is for general informati
 
 ## 3. Product availability
 
-**PM OS is available now.** **Writer OS, Public OS, Suite and Connector are coming soon.** Descriptions of coming-soon products may change before release, and no release date is promised. Any use of a product needs a separate written agreement with us.
+**PM OS demos are now open.** **Writer OS, Public OS, Suite and Connector are coming soon.** Descriptions of coming-soon products may change before release, and no release date is promised. Any use of a product needs a separate written agreement with us.
 
 ## 4. Illustrations and the fictional example
 

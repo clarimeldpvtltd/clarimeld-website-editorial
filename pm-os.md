@@ -1,4 +1,4 @@
-[ PM OS · Available now · Scattered stories. One thread. ]
+[ PM OS · Demos now open · Scattered stories. One thread. ]
 
 # PM OS — signals to outcomes, one thread.
 
@@ -50,9 +50,9 @@ A product manager judges the signals; the product lead decides options and scope
 
 Works from your own notes and tickets. It does not need Public OS — or anything else.
 
-[Book a demo ↗](https://clarimeld.com/?intent=demo#contact) [See how pricing works ↓](https://clarimeld.com/#pricing)
+[Request a demo ↗](https://clarimeld.com/?intent=demo#contact) [See how pricing works ↓](https://clarimeld.com/#pricing)
 
-[ PM OS · Available now ]
+[ PM OS · Demos now open ]
 
 ## One thread, seen end to end.
 

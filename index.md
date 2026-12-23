@@ -10,9 +10,9 @@ Customers ask. Product decides. Content explains. Too often, each team keeps a d
 
 Customers ask. Product decides. Content explains. Too often, each team keeps a different version. Clarimeld keeps **one thread** — product decisions, their rationale and agreed scope, together, so the customer hears back and the **reason survives** .
 
-[Book a demo ↗](https://clarimeld.com/#contact) [Follow one change](https://clarimeld.com/#story)
+[Request a demo ↗](https://clarimeld.com/#contact) [Follow one change](https://clarimeld.com/#story)
 
-**PM OS is available now.** Writer OS, Public OS and Suite are coming soon — [join the waitlist](https://clarimeld.com/#contact) and hear first.
+**PM OS demos are now open.** Writer OS, Public OS and Suite are coming soon — [join the waitlist](https://clarimeld.com/#contact) and hear first.
 
 Scroll
 
@@ -46,7 +46,7 @@ Signals→Options→Scope→ Delivery→Outcomes
 
 A product manager decides. Every time.
 
-[Book a demo ↗](https://clarimeld.com/#contact) [Explore PM OS in depth ↓](https://clarimeld.com/#pm-os)
+[Request a demo ↗](https://clarimeld.com/#contact) [Explore PM OS in depth ↓](https://clarimeld.com/#pm-os)
 
 DecisionReason recorded
 
@@ -126,7 +126,7 @@ A comms lead reviews, publishes, sends.
 
 [Join the Public OS waitlist ↗](https://clarimeld.com/#contact)
 
-[ PM OS · Available now ]
+[ PM OS · Demos now open ]
 
 ## One thread, seen end to end.
 
@@ -154,7 +154,7 @@ For product leads
 
 You own the call — and the record of it. When anyone asks **why** , months later, the answer is one link, not a search party.
 
-[Book a demo ↗](https://clarimeld.com/#contact) [See PM OS ↓](https://clarimeld.com/#pm-os)
+[Request a demo ↗](https://clarimeld.com/#contact) [See PM OS ↓](https://clarimeld.com/#pm-os)
 
 For teams with 3+ PMs
 
@@ -174,7 +174,7 @@ Know who asked, who follows, and who should hear — **three separate groups** ,
 
 [Join the Public OS waitlist ↗](https://clarimeld.com/#contact)
 
-[ PM OS · Available now ]
+[ PM OS · Demos now open ]
 
 ## PM OS, in depth.
 
@@ -226,13 +226,13 @@ A product manager judges the signals; the product lead decides options and scope
 
 Works from your own notes and tickets. It does not need Public OS — or anything else.
 
-[Book a demo ↗](https://clarimeld.com/#contact) [See how pricing works ↓](https://clarimeld.com/#pricing)
+[Request a demo ↗](https://clarimeld.com/#contact) [See how pricing works ↓](https://clarimeld.com/#pricing)
 
 [ Coming next · Coming soon ]
 
 ## Coming next — the full thread.
 
-PM OS is available now. These complete the thread later — no dates promised.
+PM OS demos are now open. These complete the thread later — no dates promised.
 
 Writer OS · Coming soon
 
@@ -482,7 +482,7 @@ Examples of tools teams use — the connections Connector is coming to. Names be
 
 No published tiers. Here is exactly how a quote happens.
 
-- [ 01 ]Book a demoSee PM OS against your own workflow, with your own decisions on the table.
+- [ 01 ]Request a demoSee PM OS against your own workflow, with your own decisions on the table.
 
 - [ 02 ]Agree fit & scopeWe talk through your team, which products you need, and how you would roll out — then quote for that, plainly.
 
@@ -492,7 +492,7 @@ No published tiers. Here is exactly how a quote happens.
 
 No number that quietly assumes a team unlike yours. Your quote reflects three things:
 
-[Book a demo ↗](https://clarimeld.com/#contact) [Talk to us for pricing](https://clarimeld.com/#contact)
+[Request a demo ↗](https://clarimeld.com/#contact) [Talk to us for pricing](https://clarimeld.com/#contact)
 
 Coming soon: Writer OS, Public OS, Suite and Connector — [join the waitlist](https://clarimeld.com/#contact) to hear first. No dates promised.
 
@@ -508,7 +508,7 @@ Coming soon: Writer OS, Public OS, Suite and Connector — [join the waitlist](h
 
 Short answers, with pointers to the detail.
 
-**PM OS is available now.** Writer OS, Public OS, Suite and Connector are **coming soon** — [book a demo](https://clarimeld.com/#contact) to start.
+**PM OS demos are now open.** Writer OS, Public OS, Suite and Connector are **coming soon** — [request a demo](https://clarimeld.com/#contact) to start.
 
 No. Each product **stands on its own** ; Suite links are optional additions, never a required bundle. [See each product in depth](https://clarimeld.com/#chapters) .
 
@@ -528,7 +528,7 @@ Use any **Join the waitlist** button — a short form, **work email only** . We 
 
 Clarimeld Private Limited is a Bengaluru company building software for SaaS companies across the **complete product life cycle** . PM OS is where the thread starts today.
 
-info@clarimeld.com [Book a demo](https://clarimeld.com/#contact)
+info@clarimeld.com [Request a demo](https://clarimeld.com/#contact)
 
 Company
 

@@ -8,6 +8,6 @@ Customers ask. Product decides. Content explains. Too often, each team keeps a d
 
 ## Coming soon
 
-Writer OS, Public OS, Suite and Connector are coming soon. PM OS is available now.
+Writer OS, Public OS, Suite and Connector are coming soon. PM OS demos are now open.
 
 [Writer OS](https://clarimeld.com/writer-os) [Public OS](https://clarimeld.com/public-os) [Suite & Connector](https://clarimeld.com/suite) [Join the waitlist](https://clarimeld.com/?intent=waitlist#contact)

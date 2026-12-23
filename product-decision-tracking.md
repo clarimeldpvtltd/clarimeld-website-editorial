@@ -8,7 +8,7 @@ A practical guide to product decision tracking and PRD scope management for SaaS
 
 A product manager’s day is not one document. It is signals from customers and support, options weighed with engineering and design, a call made with a lead or founder, scope agreed, delivery coordinated across teams, and — later — an honest look at whether it worked. **Product decision tracking** is the practice of keeping that whole thread in one place, so the reason behind a choice survives every handoff.
 
-Clarimeld PM OS is built for that entire working life of a product manager — not as a narrow PRD writer. The PRD is one artefact in a longer story: what customers asked for, what you considered, why you chose, what you agreed to build and not build, how delivery went, and what the outcome taught you. PM OS is **available now** for SaaS product teams. Writer OS and Public OS are coming soon.
+Clarimeld PM OS is built for that entire working life of a product manager — not as a narrow PRD writer. The PRD is one artefact in a longer story: what customers asked for, what you considered, why you chose, what you agreed to build and not build, how delivery went, and what the outcome taught you. PM OS is **demos now open** for SaaS product teams. Writer OS and Public OS are coming soon.
 
 ### Why decisions get lost
 
@@ -56,8 +56,8 @@ Consider a fictional illustration: a SaaS workspace team hears repeated requests
 
 ### Where Clarimeld fits
 
-[Clarimeld PM OS](https://clarimeld.com/pm-os) covers this lifecycle end to end for SaaS product teams: gather signals, compare options, record decision rationale, agree and lock PRD scope, coordinate delivery, and review outcomes. A person decides at every step — nothing publishes, sends or commits itself, and Clarimeld does not build or deploy your product. Writer OS (editorial studio) and Public OS (ideas, roadmap and changelog) are coming soon; PM OS is available now.
+[Clarimeld PM OS](https://clarimeld.com/pm-os) covers this lifecycle end to end for SaaS product teams: gather signals, compare options, record decision rationale, agree and lock PRD scope, coordinate delivery, and review outcomes. A person decides at every step — nothing publishes, sends or commits itself, and Clarimeld does not build or deploy your product. Writer OS (editorial studio) and Public OS (ideas, roadmap and changelog) are coming soon; PM OS demos are now open.
 
-[Book a demo ↗](https://clarimeld.com/?intent=demo#contact) [Get the free PRD scope template ↓](https://clarimeld.com/prd-scope-template)
+[Request a demo ↗](https://clarimeld.com/?intent=demo#contact) [Get the free PRD scope template ↓](https://clarimeld.com/prd-scope-template)
 
 Questions: [info@clarimeld.com](mailto:info@clarimeld.com) · Clarimeld Private Limited, Bengaluru
