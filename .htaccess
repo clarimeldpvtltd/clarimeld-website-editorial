@@ -56,14 +56,23 @@ RewriteCond %{THE_REQUEST} "\s/+product-decision-tracking\.html[\s?]" [NC]
 RewriteRule ^product-decision-tracking\.html$ /product-decision-tracking [R=301,L]
 RewriteCond %{THE_REQUEST} "\s/+prd-scope-template\.html[\s?]" [NC]
 RewriteRule ^prd-scope-template\.html$ /prd-scope-template [R=301,L]
+RewriteCond %{THE_REQUEST} "\s/+solutions\.html[\s?]" [NC]
+RewriteRule ^solutions\.html$ /solutions [R=301,L]
+RewriteCond %{THE_REQUEST} "\s/+how-it-works\.html[\s?]" [NC]
+RewriteRule ^how-it-works\.html$ /how-it-works [R=301,L]
+RewriteCond %{THE_REQUEST} "\s/+pricing\.html[\s?]" [NC]
+RewriteRule ^pricing\.html$ /pricing [R=301,L]
+RewriteCond %{THE_REQUEST} "\s/+contact\.html[\s?]" [NC]
+RewriteRule ^contact\.html$ /contact [R=301,L]
+
 
 # Trailing slash on a clean page URL 301s to the clean URL.
-RewriteCond %{THE_REQUEST} "\s/+(about|pm-os|writer-os|public-os|suite|whats-next|privacy|terms|product-decision-tracking|prd-scope-template)/[\s?]" [NC]
-RewriteRule ^(about|pm-os|writer-os|public-os|suite|whats-next|privacy|terms|product-decision-tracking|prd-scope-template)/$ /$1 [R=301,L]
+RewriteCond %{THE_REQUEST} "\s/+(about|pm-os|writer-os|public-os|suite|whats-next|privacy|terms|product-decision-tracking|prd-scope-template|solutions|how-it-works|pricing|contact)/[\s?]" [NC]
+RewriteRule ^(about|pm-os|writer-os|public-os|suite|whats-next|privacy|terms|product-decision-tracking|prd-scope-template|solutions|how-it-works|pricing|contact)/$ /$1 [R=301,L]
 
 # Select explicit Markdown with a non-zero weight. A matching UTF-8 range takes precedence.
 RewriteRule ^(?:index\.html)?$ - [E=MD_STEM:index,E=CLARIMELD_HOME:1]
-RewriteRule ^(?:(privacy|terms|whats-next|about|pm-os|writer-os|public-os|suite|product-decision-tracking|prd-scope-template)(?:\.html)?)$ - [E=MD_STEM:$1]
+RewriteRule ^(?:(privacy|terms|whats-next|about|pm-os|writer-os|public-os|suite|product-decision-tracking|prd-scope-template|solutions|how-it-works|pricing|contact)(?:\.html)?)$ - [E=MD_STEM:$1]
 RewriteCond %{ENV:MD_STEM} !^$
 RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
 RewriteCond %{HTTP:Accept} "\x22(?:[^\x22\x5c]++|\x5c.)*+(?:\x22|$)(*SKIP)(*F)|(?:^|,)[[:blank:]]*text/markdown[[:blank:]]*(?:;[[:blank:]]*charset[[:blank:]]*=[[:blank:]]*(?:utf-8|\x22utf-8\x22)[[:blank:]]*)?(?:;[[:blank:]]*q[[:blank:]]*=[[:blank:]]*(?:1(?:\.0{0,3})?|0\.(?:[1-9][0-9]{0,2}|0[1-9][0-9]?|00[1-9]))[[:blank:]]*(?:;[[:blank:]]*charset[[:blank:]]*=[[:blank:]]*(?:utf-8|\x22utf-8\x22)[[:blank:]]*)?)?(?:,|$)" [NC,NV]
@@ -82,6 +91,10 @@ RewriteRule ^privacy$ /privacy.html [L]
 RewriteRule ^terms$ /terms.html [L]
 RewriteRule ^product-decision-tracking$ /product-decision-tracking.html [L]
 RewriteRule ^prd-scope-template$ /prd-scope-template.html [L]
+RewriteRule ^solutions$ /solutions.html [L]
+RewriteRule ^how-it-works$ /how-it-works.html [L]
+RewriteRule ^pricing$ /pricing.html [L]
+RewriteRule ^contact$ /contact.html [L]
 </IfModule>
 
 # Cache: HTML/XML/manifest always revalidate so deploys show immediately (CDN + browser);
