@@ -1,0 +1,6 @@
+/* Bounded LCP 2026-12-24: hero copy is the LCP element; heroIn backwards
+   fill kept it at opacity 0 through delay+duration. Same motion, settles
+   sooner. Reduced-motion rules elsewhere still win. */
+.hero .sub{animation-delay:.05s;animation-duration:.7s}
+.hero-ctas{animation-delay:.12s;animation-duration:.7s}
+.hero-note{animation-delay:.2s;animation-duration:.7s}
