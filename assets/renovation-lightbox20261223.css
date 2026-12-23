@@ -1,0 +1,10 @@
+/* Clari QA 2026-12-23: center screenshot lightbox on desktop.
+   Root cause: global *{margin:0} in redesign-clari css removed the UA
+   dialog margin:auto centering, pinning the modal to top-left. */
+dialog.shot-lightbox{margin:auto;inset:0;width:min(calc(100vw - 48px),1280px);max-width:calc(100vw - 48px);max-height:calc(100dvh - 48px)}
+dialog.shot-lightbox .lb-scroll{max-height:calc(100dvh - 198px)}
+@media(max-width:640px){
+ dialog.shot-lightbox{margin:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh}
+ dialog.shot-lightbox .lb-scroll{max-height:calc(100dvh - 185px)}
+}
+dialog.shot-lightbox .lb-cap{letter-spacing:normal;word-spacing:normal}
