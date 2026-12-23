@@ -602,7 +602,7 @@ document.querySelectorAll('[data-intent="writer"], [data-intent="public"], [data
 (function(){
   var intents = {
     demo:{topic:'Request a demo',
-      titleLead:'Request a ', titleGrad:'demo',
+      titleLead:'Book a ', titleGrad:'demo',
       sub:'Tell us about your team and we will reply by email to arrange your demo. Work email only.',
       msg:'Hi Clarimeld,\n\nWe would like a demo.\n\nWhat we are building: \nWhat we most want to see: '},
     pricing:{topic:'PM OS pricing',
@@ -717,7 +717,7 @@ document.querySelectorAll('[data-copy-email]').forEach(function(btn){
    filtering (CAPTCHA, rate limiting) belongs to the deployed backend/form service. */
 (function(){
   var form = document.getElementById('contact');
-  if(!form) return;
+  if(!form || form.tagName!=='FORM') return;
   var status = document.getElementById('formStatus');
   var fallback = document.getElementById('formFallback');
   function showFallback(href){
