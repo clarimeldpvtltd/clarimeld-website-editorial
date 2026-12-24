@@ -2,6 +2,23 @@
 declare(strict_types=1);
 
 function contact_response(int $status, string $message): array { return [$status, $message]; }
+/**
+ * Documented frontend/server agreement (staging):
+ * - Trim only this explicit set at both ends: U+0009–U+000D, U+0020, U+00A0, U+1680,
+ *   U+2000–U+200A, U+2028, U+2029, U+202F, U+205F, U+3000, U+FEFF (the JS trim set).
+ * - Length means Unicode code points after trimming, not UTF-16 units, bytes, or grapheme clusters.
+ *   Combining marks and each ZWJ/emoji component therefore count separately.
+ * - Invalid UTF-8 is rejected; there is deliberately no strlen()/byte-count fallback.
+ */
+function contact_trim_unicode(string $value): ?string {
+    $ws = '\x{0009}-\x{000D}\x{0020}\x{00A0}\x{1680}\x{2000}-\x{200A}\x{2028}\x{2029}\x{202F}\x{205F}\x{3000}\x{FEFF}';
+    $trimmed = preg_replace('/^[' . $ws . ']+|[' . $ws . ']+$/u', '', $value);
+    return is_string($trimmed) ? $trimmed : null;
+}
+function contact_codepoint_length(string $value): ?int {
+    $count = preg_match_all('/./us', $value);
+    return is_int($count) ? $count : null;
+}
 function contact_handle(string $method, array $server, array $data, #[\SensitiveParameter] ?array $config, callable $rateLimit, callable $send): array {
     if ($method !== 'POST') return contact_response(405, 'Please use the contact form.');
     $contentLength = $server['CONTENT_LENGTH'] ?? null;
@@ -21,14 +38,20 @@ function contact_handle(string $method, array $server, array $data, #[\Sensitive
     if (isset($data['message']) && is_string($data['message']) && preg_match('/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/', $data['message'])) return contact_response(400, 'Please check your details.');
     $values = [];
     foreach (['name'=>120, 'email'=>254, 'company'=>160, 'role'=>120, 'team_size'=>40, 'interest'=>60, 'tools'=>240, 'message'=>4000] as $field=>$limit) {
-        $values[$field] = trim($data[$field] ?? '');
+        $trimmed = contact_trim_unicode($data[$field] ?? '');
+        if ($trimmed === null) return contact_response(400, 'Please check your details.');
+        $values[$field] = $trimmed;
         if (strlen($values[$field]) > $limit) return contact_response(400, 'Please shorten your details and try again.');
     }
     // Legacy: 'Pilot' was removed from the form (Sensei's no-outreach hold); old cached pages may still send it, so it's accepted as a blank interest. Remove after 30 Dec 2026 (cleanup card).
     if ($values['interest'] === 'Pilot') $values['interest'] = '';
     $isWaitlist = str_contains($values['interest'], 'waitlist') || str_starts_with($values['interest'], 'Suite');
     if ($isWaitlist) { if ($values['name'] === '') $values['name'] = 'Waitlist sign-up'; if ($values['message'] === '') $values['message'] = 'Please add me to the waitlist.'; }
-    if ($values['name'] === '' || $values['message'] === '' || !filter_var($values['email'], FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n\x00-\x1f\x7f]/', $values['email']) || preg_match('/[\r\n\x00-\x1f\x7f]/', $values['name']) || !in_array($values['interest'], ['', 'Request a demo', 'Book a demo', 'PM OS pricing', 'PM OS (demos now open)', 'PM OS (available now)', 'Writer OS waitlist (coming soon)', 'Public OS waitlist (coming soon)', 'Suite (coming soon)', 'Connector waitlist (coming soon)', 'PM OS', 'Partnership', 'Other'], true) || !in_array($values['team_size'], ['', '1 PM', '2 PMs', '3–5 PMs', '6–10 PMs', '10+ PMs', 'No PMs yet / other team'], true) || contact_personal_email($values['email'])) return contact_response(400, 'Please check your name, email and message.');
+    // STAGING (legal v2, not deployed): interest always required; company required except waitlist short form.
+    // Align with frontend: non-waitlist message >=10 Unicode code points after the documented trim; waitlist unchanged.
+    $messageLength = contact_codepoint_length($values['message']);
+    if ($messageLength === null) return contact_response(400, 'Please check your details.');
+    if ($values['interest'] === '' || (!$isWaitlist && $values['company'] === '') || (!$isWaitlist && $messageLength < 10) || $values['name'] === '' || $values['message'] === '' || !filter_var($values['email'], FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n\x00-\x1f\x7f]/', $values['email']) || preg_match('/[\r\n\x00-\x1f\x7f]/', $values['name']) || !in_array($values['interest'], ['', 'Request a demo', 'Book a demo', 'PM OS pricing', 'PM OS (demos now open)', 'PM OS (available now)', 'Writer OS waitlist (coming soon)', 'Public OS waitlist (coming soon)', 'Suite (coming soon)', 'Connector waitlist (coming soon)', 'PM OS', 'Partnership', 'Other'], true) || !in_array($values['team_size'], ['', '1 PM', '2 PMs', '3–5 PMs', '6–10 PMs', '10+ PMs', 'No PMs yet / other team'], true) || contact_personal_email($values['email'])) return contact_response(400, 'Please check your name, email and message.');
     if (!$config || empty($config['password'])) return contact_response(503, 'The form is unavailable. Please email info@clarimeld.com directly.');
     try { if (!$send($config, $values)) throw new RuntimeException(); }
     catch (Throwable $e) { return contact_response(503, 'The form could not send. Please email info@clarimeld.com directly.'); }

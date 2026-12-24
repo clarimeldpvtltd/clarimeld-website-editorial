@@ -783,11 +783,17 @@ document.querySelectorAll('[data-copy-email]').forEach(function(btn){
   BLOCKED_DOMAINS.forEach(function(d){ BLOCKED[d] = true; });
   /* catch-all patterns for temp/disposable services not listed above */
   var BLOCKED_PATTERNS = [/tempmail/,/temp-mail/,/throwaway/,/disposable/,/mailinator/,/guerrilla/,/10minute/,/yopmail/,/trashmail/,/fakeinbox/,/fake-email/,/spambox/,/burnermail/,/getnada/,/maildrop/,/inboxbear/,/mintemail/];
+  /* Documented frontend/server agreement: trim only U+0009–U+000D, U+0020, U+00A0,
+     U+1680, U+2000–U+200A, U+2028, U+2029, U+202F, U+205F, U+3000, U+FEFF;
+     length is Unicode code points (Array.from), not UTF-16 units or grapheme clusters. */
+  var UNICODE_TRIM_RE = /^[\u0009-\u000D\u0020\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000\uFEFF]+|[\u0009-\u000D\u0020\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000\uFEFF]+$/g;
+  function unicodeTrim(value){ return value.replace(UNICODE_TRIM_RE,''); }
+  function codePointLength(value){ return Array.from(value).length; }
   function cleanSingle(value){
-    return value.replace(/[\u0000-\u001F\u007F]/g,' ').replace(/\s+/g,' ').trim();
+    return unicodeTrim(value.replace(/[\u0000-\u001F\u007F]/g,' ').replace(/[\u0009-\u000D\u0020\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000\uFEFF]+/g,' '));
   }
   function cleanBody(value){
-    return value.replace(/\r\n?/g,'\n').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g,'').trim();
+    return unicodeTrim(value.replace(/\r\n?/g,'\n').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g,''));
   }
   function enc(value){
     /* encodeURIComponent throws on lone surrogates; replace them first (no lookbehind: older Safari) */
@@ -902,7 +908,7 @@ document.querySelectorAll('[data-copy-email]').forEach(function(btn){
          [companyEl,'Please add your company name.'],[topicEl,'Please select what you are interested in.'],
          [msgEl,'Please add a short message.']];
     for(var i=0;i<required.length;i++){
-      if(!required[i][0].value.trim()){
+      if(!unicodeTrim(required[i][0].value)){
         if(required[i][0] === emailEl) showEmailError(required[i][1]);
         return fail(required[i][0], required[i][1], 'missing_field');
       }
@@ -923,10 +929,10 @@ document.querySelectorAll('[data-copy-email]').forEach(function(btn){
     var role = cleanSingle(roleEl.value);
     var tools = cleanSingle(toolsEl.value);
     var message = cleanBody(msgEl.value);
-    if(!isWaitlist && (name.length < 2 || !/\p{L}/u.test(name) || /https?:|www\.|@/i.test(name))){
+    if(!isWaitlist && (codePointLength(name) < 2 || !/\p{L}/u.test(name) || /https?:|www\.|@/i.test(name))){
       return fail(nameEl, 'Please add your full name.', 'invalid_name');
     }
-    if(!isWaitlist && (company.length < 2 || /https?:|www\.|@/i.test(company))){
+    if(!isWaitlist && (codePointLength(company) < 2 || /https?:|www\.|@/i.test(company))){
       return fail(companyEl, 'Please add your company name.', 'invalid_company');
     }
     var team = teamEl.value;
@@ -935,7 +941,7 @@ document.querySelectorAll('[data-copy-email]').forEach(function(btn){
     }
     if(isWaitlist && !name) name = 'Waitlist sign-up';
     if(isWaitlist && !message) message = 'Please add me to the waitlist.';
-    if(!isWaitlist && message.length < 10){
+    if(!isWaitlist && codePointLength(message) < 10){
       return fail(msgEl, 'Please add a little more detail so we can reply usefully.', 'message_too_short');
     }
     if(linkCount(message) + linkCount(tools) > 2){
