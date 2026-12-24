@@ -1,0 +1,32 @@
+/* Blur recurrence fix 2026-12-24.
+   Root cause: main stylesheet html.js-anim .pain-line{opacity:0;filter:blur(14px)}
+   (pinned-pain design). Renovation layer reset position/opacity/transform on
+   body.reno .pain-line but never filter, and refine .rv{filter:none} only
+   covered the .pain-grid container, not its .pain-line children. Cards were
+   therefore permanently blur(14px) on desktop once js-anim was added.
+   Fix: card text is never blurred; reveal motion stays on the grid
+   (opacity/transform) plus a subtle staggered rise of the cards. */
+html.js-anim .pain-line,html.js-anim .pain-resolve,
+body.reno .pain-line,body.reno .pain-resolve{filter:none!important;opacity:1}
+.rv,.rv.in,.rv.settled{filter:none!important}
+.pain-grid .pain-line{transition:transform .55s cubic-bezier(.2,.7,.2,1),border-color .45s,box-shadow .45s}
+html.js-anim .pain-grid:not(.in) .pain-line{transform:translateY(12px)}
+html.js-anim .pain-grid.in .pain-line{transform:none}
+html.js-anim .pain-grid.in .pain-line:nth-child(2){transition-delay:.07s}
+html.js-anim .pain-grid.in .pain-line:nth-child(3){transition-delay:.14s}
+html.js-anim .pain-grid.in .pain-line:nth-child(4){transition-delay:.21s}
+html.js-anim .pain-grid.in .pain-line:nth-child(5){transition-delay:.28s}
+@media(prefers-reduced-motion:reduce){
+ .pain-grid .pain-line{transition:none}
+ html.js-anim .pain-grid:not(.in) .pain-line{transform:none}
+}
+html.motion-paused .pain-grid .pain-line{transition:none}
+html.motion-paused .pain-grid:not(.in) .pain-line{transform:none}
+/* Cookie banner: show on clean first visit without requiring scroll.
+   Earlier screen-size layer hid it until scrollY>180, so incognito/clean
+   first visits appeared to have no banner. Compact bottom card + body
+   padding reserve keeps hero CTAs unobscured. Analytics still loads only
+   after affirmative Accept. */
+body.reno .analytics-consent{opacity:1!important;visibility:visible!important;transform:none!important;pointer-events:auto!important}
+body.reno:has(.analytics-consent){padding-bottom:170px}
+@media(max-width:640px){body.reno:has(.analytics-consent){padding-bottom:210px}}
