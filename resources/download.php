@@ -12,7 +12,7 @@ $types = [
 ];
 $ext = strtolower(pathinfo($f, PATHINFO_EXTENSION));
 $path = __DIR__ . '/files/' . $f . '.b64';
-if (!preg_match('/^[A-Za-z0-9._-]+$/', $f) || !isset($types[$ext]) || !is_file($path)) {
+if (!preg_match('/^0[1-9]-[a-z0-9-]+\.(pdf|docx|md|xlsx)$/', $f) || !isset($types[$ext]) || !is_file($path)) {
   http_response_code(404);
   exit;
 }
