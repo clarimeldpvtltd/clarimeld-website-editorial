@@ -32,7 +32,7 @@ Header merge Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\"" env=R
 # Canonical host: 301 www.clarimeld.com -> https://clarimeld.com, keeping path and query.
 <IfModule mod_rewrite.c>
 RewriteEngine On
-RewriteRule ^resources/files/([A-Za-z0-9._-]+)$ api/download.php?f=$1 [L,QSA]
+RewriteRule ^resources/files/([A-Za-z0-9._-]+)$ resources/download.php?f=$1 [L,QSA]
 RewriteRule ^resources/([a-z-]+)$ resources/$1.html [L]
 RewriteCond %{HTTP_HOST} ^www\.clarimeld\.com$ [NC]
 RewriteRule ^(.*)$ https://clarimeld.com/$1 [R=301,L]
