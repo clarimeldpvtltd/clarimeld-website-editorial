@@ -493,7 +493,7 @@ function clarimeldShowAnalyticsConsent(force){
   banner.setAttribute('role', 'region');
   banner.setAttribute('aria-label', 'Analytics consent');
   var text = document.createElement('p');
-  text.textContent = 'We use Google Analytics only if you accept, to understand visits and demo interest. We do not send your name, email, company or message. ';
+  text.textContent = 'Essential security cookies keep this site working. Optional Google Analytics runs only if you accept, to understand visits and demo interest. We do not send your name, email, company or message. ';
   var privacy = document.createElement('a');
   privacy.href = '/privacy';
   privacy.textContent = 'Privacy policy';
