@@ -30,3 +30,5 @@ html.motion-paused .pain-grid:not(.in) .pain-line{transform:none}
 body.reno .analytics-consent{opacity:1!important;visibility:visible!important;transform:none!important;pointer-events:auto!important}
 body.reno:has(.analytics-consent){padding-bottom:170px}
 @media(max-width:640px){body.reno:has(.analytics-consent){padding-bottom:210px}}
+
+body.reno .analytics-consent a{padding-left:0!important;padding-right:0!important}
