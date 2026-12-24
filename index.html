@@ -53,7 +53,7 @@
 <link rel="stylesheet" href="/assets/refine5-20261224.css">
 <script src="/assets/refine-20261224.js" defer></script>
 <script src="/assets/refine4-20261224.js" defer></script>
-<link rel="stylesheet" href="/assets/renovation-blurfix20261224.css"><script src="/assets/renovation-blurfix20261224.js" defer></script></head>
+<link rel="stylesheet" href="/assets/renovation-blurfix20261224.css"><script src="/assets/renovation-blurfix20261224.js" defer></script><link rel="stylesheet" href="/assets/renovation-thread20261224.css"><script src="/assets/renovation-thread20261224.js" defer></script></head>
 <body class="reno">
 
 
@@ -278,13 +278,42 @@
 </div></header>
 
 <section class="sec" id="problem"><div class="wrap">
-  <div class="sec-head rv"><p class="eyebrow">[ The problem ]</p><h2>Sound familiar?<br><span class="grad">The thread breaks between teams.</span></h2></div>
-  <div class="pain-grid rv">
-    <div class="pain-line"><p><span class="who">Customers ask</span>“We requested this months ago — did anyone hear us?”</p></div>
-    <div class="pain-line"><p><span class="who">Product decides</span>“Why did we choose this? Nobody wrote the reason down.”</p></div>
-    <div class="pain-line"><p><span class="who">Scope drifts</span>“That was never in scope. Or was it? Check the doc. Which doc?”</p></div>
-    <div class="pain-line"><p><span class="who">Content explains</span>“The release note promises something we deliberately didn’t build.”</p></div>
-    <div class="pain-line"><p><span class="who">Customers hear</span>“Everyone got the email. The people who asked never saw it.”</p></div>
+  <div class="thread-stage">
+    <div class="thread-aside">
+      <p class="eyebrow">[ The problem ]</p>
+      <h2>Sound familiar?<br><span class="grad">The thread breaks between teams.</span></h2>
+      <p class="thread-context">One customer ask, five handoffs. Follow it from the first request to the final email &mdash; and watch where the reason falls out.</p>
+      <ol class="thread-progress" aria-hidden="true">
+        <li><i>01</i><span>Customers ask</span></li>
+        <li><i>02</i><span>Product decides</span></li>
+        <li><i>03</i><span>Scope drifts</span></li>
+        <li><i>04</i><span>Content explains</span></li>
+        <li><i>05</i><span>Customers hear</span></li>
+      </ol>
+    </div>
+    <div class="thread-scenes">
+      <div class="thread-scene"><span class="thread-node" aria-hidden="true"></span><span class="thread-break" aria-hidden="true"></span>
+        <article class="thread-card"><p class="thread-label"><b>01</b> &middot; Customers ask</p>
+        <blockquote class="thread-quote">&ldquo;We requested this months ago &mdash; did anyone hear us?&rdquo;</blockquote>
+        <p class="thread-note">The ask arrives with a source. Then it is copied into another tool, and the source stays behind.</p></article></div>
+      <div class="thread-scene"><span class="thread-node" aria-hidden="true"></span><span class="thread-break" aria-hidden="true"></span>
+        <article class="thread-card"><p class="thread-label"><b>02</b> &middot; Product decides</p>
+        <blockquote class="thread-quote">&ldquo;Why did we choose this? Nobody wrote the reason down.&rdquo;</blockquote>
+        <p class="thread-note">Options were weighed in a call. The decision survived; the reasoning did not.</p></article></div>
+      <div class="thread-scene"><span class="thread-node" aria-hidden="true"></span><span class="thread-break" aria-hidden="true"></span>
+        <article class="thread-card"><p class="thread-label"><b>03</b> &middot; Scope drifts</p>
+        <blockquote class="thread-quote">&ldquo;That was never in scope. Or was it? Check the doc. Which doc?&rdquo;</blockquote>
+        <p class="thread-note">Agreed scope lives in a document nobody can find, detached from the decision that set it.</p></article></div>
+      <div class="thread-scene"><span class="thread-node" aria-hidden="true"></span><span class="thread-break" aria-hidden="true"></span>
+        <article class="thread-card"><p class="thread-label"><b>04</b> &middot; Content explains</p>
+        <blockquote class="thread-quote">&ldquo;The release note promises something we deliberately didn&rsquo;t build.&rdquo;</blockquote>
+        <p class="thread-note">Explaining from memory, the note drifts from what was actually agreed and shipped.</p></article></div>
+      <div class="thread-scene"><span class="thread-node" aria-hidden="true"></span><span class="thread-break" aria-hidden="true"></span>
+        <article class="thread-card"><p class="thread-label"><b>05</b> &middot; Customers hear</p>
+        <blockquote class="thread-quote">&ldquo;Everyone got the email. The people who asked never saw it.&rdquo;</blockquote>
+        <p class="thread-note">The loop closes for the whole list &mdash; except the customers who started it.</p></article></div>
+      <p class="thread-resolve"><b>One thread, kept intact.</b> That is the record PM OS holds:</p>
+    </div>
   </div>
   <div class="before-after rv">
     <div><h3>Before</h3><p>Feedback in one tool, debate in chat, scope in a doc, release notes rewritten from memory. The reason gets lost at every handoff.</p></div>
