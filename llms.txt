@@ -15,7 +15,7 @@ Contact: [info@clarimeld.com](mailto:info@clarimeld.com) or [use the contact for
 - [How it works — Follow the work from the problem to the result | Clarimeld](https://clarimeld.com/how-it-works.md): [HTML page](https://clarimeld.com/how-it-works)
 - [Pricing — A proposal built around your team’s needs | Clarimeld](https://clarimeld.com/pricing.md): [HTML page](https://clarimeld.com/pricing)
 - [What’s next — Start with the workflow you can see today | Clarimeld](https://clarimeld.com/whats-next.md): [HTML page](https://clarimeld.com/whats-next)
-- [Field guides — Practical guides for the decisions your team makes every day | Clarimeld](https://clarimeld.com/index.md): [HTML page](https://clarimeld.com/resources)
+- [Field guides — Practical guides for the decisions your team makes every day | Clarimeld](https://clarimeld.com/index.md): [HTML page](https://clarimeld.com/resources/)
 - [Product Management field guide — Make product decisions that stand up to a hard question | Clarimeld](https://clarimeld.com/resources/product-management)
 - [Leadership & Portfolio field guide — Decide where investment belongs, and what needs your attention | Clarimeld](https://clarimeld.com/resources/leadership-portfolio)
 - [Technical Writing & Documentation field guide — Build documentation that helps people succeed at the task | Clarimeld](https://clarimeld.com/resources/technical-writing)

@@ -1,5 +1,6 @@
-# Canonical hub is /resources (no slash; canonical tag + sitemap).
-# Prevent mod_dir DirectorySlash 301 to /resources/ before rewrite.
+# Canonical hub is /resources/ (slash; canonical tag + sitemap).
+# DirectorySlash On: bare /resources 301s to /resources/ (matches live
+# host/CDN behaviour); root .htaccess alias rules also target /resources/.
 <IfModule mod_dir.c>
-  DirectorySlash Off
+  DirectorySlash On
 </IfModule>

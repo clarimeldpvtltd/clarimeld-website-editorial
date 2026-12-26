@@ -48,17 +48,20 @@ RewriteEngine On
 # relative alias redirect below could first bounce via http://www.
 RewriteCond %{HTTP_HOST} ^www\.clarimeld\.com$ [NC]
 RewriteRule ^(.*)$ https://clarimeld.com/$1 [R=301,L]
-# Legacy hub aliases -> canonical /resources. THE_REQUEST guard: only a
-# direct external request redirects; the internal ^resources$ rewrite to
-# resources/index.html below must not loop. Placed before generic mapping
-# (previously /resources/index.html 301'd to duplicate /resources/index).
+# Canonical hub is /resources/ (slash): the live host/CDN 301s the bare
+# directory path to /resources/ regardless of DirectorySlash, so the
+# former bare canonical looped. Serve the real index at /resources/;
+# every old alias 301s one hop to /resources/, query preserved (no
+# query in substitution). THE_REQUEST guards: only direct external
+# requests redirect, internal serving cannot loop. www rule above runs
+# first, preserving original path/query, then this canonical hop.
 RewriteCond %{THE_REQUEST} "\s/+resources/index(?:\.html)?/?[\s?]"
-RewriteRule ^resources/index(?:\.html)?/?$ /resources [R=301,L]
+RewriteRule ^resources/index(?:\.html)?/?$ /resources/ [R=301,L]
 RewriteRule ^resources/files/([A-Za-z0-9._-]+)$ resources/download.php?f=$1 [L,QSA]
-RewriteRule ^resources$ resources/index.html [L]
-RewriteRule ^resources/$ /resources [R=301,L]
+RewriteCond %{THE_REQUEST} "\s/+resources[\s?]"
+RewriteRule ^resources$ /resources/ [R=301,L]
 RewriteCond %{THE_REQUEST} "\s/+resources\.html[\s?]"
-RewriteRule ^resources\.html$ /resources [R=301,L]
+RewriteRule ^resources\.html$ /resources/ [R=301,L]
 RewriteCond %{THE_REQUEST} "\s/+resources/(product-management|leadership-portfolio|technical-writing|product-marketing-launch|integration-governance|cross-functional-operations|customer-success-support|design-quality|connected-product-workbook)\.html[\s?]"
 RewriteRule ^resources/(product-management|leadership-portfolio|technical-writing|product-marketing-launch|integration-governance|cross-functional-operations|customer-success-support|design-quality|connected-product-workbook)\.html$ /resources/$1 [R=301,L]
 RewriteRule ^resources/(product-management|leadership-portfolio|technical-writing|product-marketing-launch|integration-governance|cross-functional-operations|customer-success-support|design-quality|connected-product-workbook)/$ /resources/$1 [R=301,L]
