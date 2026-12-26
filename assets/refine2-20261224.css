@@ -1,6 +1,0 @@
-/* Reconciliation fixes: equal CTAs, compact heroes/legal/template */
-.hero-ctas .pill.big,.cta-row .pill.big{min-height:56px!important;height:56px;padding-block:0!important}
-@media(max-width:640px){.hero-ctas .pill.big{height:52px;min-height:52px!important}}
-.reno-subhero{padding-top:clamp(36px,5vw,64px)!important;padding-bottom:clamp(32px,4.5vw,56px)!important}
-main .section[aria-labelledby="privacy-heading"],main .section[aria-labelledby="terms-heading"]{padding-top:clamp(28px,4vw,48px)!important}
-main .section[aria-labelledby="privacy-heading"] .wrap,main .section[aria-labelledby="terms-heading"] .wrap{max-width:76ch;margin-inline:auto}

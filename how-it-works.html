@@ -2,87 +2,486 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<title>How Clarimeld Works — Signal to Outcome</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>How it works — Follow the work from the problem to the result | Clarimeld</title>
 <meta name="description" content="How Clarimeld connects customer signals, decisions, agreed scope, delivery and outcomes in one traceable record. PM OS demos now open.">
-<meta name="keywords" content="product decision tracking, PRD scope management, product decision records, SaaS product management, customer feedback, release notes, public roadmap, changelog">
-<meta name="author" content="Clarimeld Private Limited">
-<meta name="theme-color" content="#04040f">
-<meta name="format-detection" content="telephone=no">
-<meta name="robots" content="index,follow">
 <link rel="canonical" href="https://clarimeld.com/how-it-works">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
-
-
-
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Clarimeld">
-<meta property="og:title" content="How Clarimeld Works — Signal to Outcome">
+<meta property="og:title" content="How it works — Follow the work from the problem to the result | Clarimeld">
 <meta property="og:description" content="How Clarimeld connects customer signals, decisions, agreed scope, delivery and outcomes in one traceable record. PM OS demos now open.">
-<meta property="og:locale" content="en_IN">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://clarimeld.com/how-it-works">
 <meta property="og:image" content="https://clarimeld.com/brand/og-image-1200x630.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Clarimeld concentric C — scattered stories, one thread">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="How Clarimeld Works — Signal to Outcome">
-<meta name="twitter:description" content="How Clarimeld connects customer signals, decisions, agreed scope, delivery and outcomes in one traceable record. PM OS demos now open.">
-<meta name="twitter:image" content="https://clarimeld.com/brand/og-image-1200x630.png">
-
-
-
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/clarimeld-logo.png">
+<link rel="stylesheet" href="/assets/site.942466c101.css">
+<script src="/assets/consent-gate.856554fe5a.js"></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://clarimeld.com/#organization","name":"Clarimeld","alternateName":"Clarimeld Private Limited","legalName":"Clarimeld Private Limited","url":"https://clarimeld.com/","email":"info@clarimeld.com","logo":"https://clarimeld.com/brand/og-image-1200x630.png","slogan":"Scattered stories. One thread.","foundingDate":"2026-07-20","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressRegion":"Karnataka","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/company/clarimeld-pvt-ltd/","https://x.com/clarimeldpvtltd","https://www.producthunt.com/@super_admin8"]},{"@type":"WebSite","@id":"https://clarimeld.com/#website","url":"https://clarimeld.com/","name":"Clarimeld","alternateName":"Clarimeld Private Limited","publisher":{"@id":"https://clarimeld.com/#organization"},"inLanguage":"en"},{"@type":"SoftwareApplication","@id":"https://clarimeld.com/pm-os#application","name":"Clarimeld PM OS","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://clarimeld.com/pm-os","publisher":{"@id":"https://clarimeld.com/#organization"},"description":"Product decision tracking and PRD scope management for SaaS product teams. PM OS demos are now open; Writer OS and Public OS are coming soon."}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://clarimeld.com/#organization","name":"Clarimeld","alternateName":"Clarimeld Private Limited","legalName":"Clarimeld Private Limited","url":"https://clarimeld.com/","email":"info@clarimeld.com","logo":"https://clarimeld.com/assets/clarimeld-logo.png","slogan":"Scattered stories. One thread.","foundingDate":"2026-07-20","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressRegion":"Karnataka","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/company/clarimeld-pvt-ltd/","https://x.com/clarimeldpvtltd","https://www.producthunt.com/@super_admin8"]},{"@type":"WebSite","@id":"https://clarimeld.com/#website","url":"https://clarimeld.com/","name":"Clarimeld","alternateName":"Clarimeld Private Limited","publisher":{"@id":"https://clarimeld.com/#organization"},"inLanguage":"en"},{"@type":"SoftwareApplication","@id":"https://clarimeld.com/pm-os#application","name":"Clarimeld PM OS","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://clarimeld.com/pm-os","publisher":{"@id":"https://clarimeld.com/#organization"},"description":"Product decision tracking and PRD scope management for SaaS product teams. PM OS demos are now open; Writer OS and Public OS are coming soon."}]}
 </script>
-  <script type="module" crossorigin src="/assets/redesign-cookie20261224.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/redesign-clari20261223.css">
-<link rel="stylesheet" href="/assets/renovation-iphone20261223.css">
-<link rel="stylesheet" href="/assets/renovation-screens20261223.css">
-<link rel="stylesheet" href="/assets/renovation-wcag20261223.css">
-<link rel="stylesheet" href="/assets/renovation-cookie20261224.css">
-<link rel="stylesheet" href="/assets/renovation-lightbox2-20261223.css">
-<script src="/assets/renovation-focus3-20261224.js" defer></script>
-<script src="/assets/renovation-screens20261223.js" defer></script>
-<link rel="stylesheet" href="/assets/refine-20261224.css"><link rel="stylesheet" href="/assets/refine2-20261224.css"><link rel="stylesheet" href="/assets/refine3-20261224.css">
-<link rel="stylesheet" href="/assets/refine4-20261224.css">
-<link rel="stylesheet" href="/assets/refine5-20261224.css">
-<script src="/assets/refine-20261224.js" defer></script>
-<script src="/assets/refine4-20261224.js" defer></script>
-<link rel="stylesheet" href="/assets/renovation-blurfix20261224.css"><script src="/assets/renovation-blurfix20261224.js" defer></script><link rel="stylesheet" href="/assets/renovation-audit20261224.css"><script src="/assets/renovation-audit20261224.js" defer></script></head>
-<body class="reno">
-
+<link rel="alternate" type="text/markdown" href="/how-it-works.md">
+</head>
+<body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-head"><nav class="reno-nav" aria-label="Main">
-  <div class="nav-in">
-    <a class="brand" href="/" aria-label="Clarimeld home"><img class="brand-logo" src="/favicon.svg" alt="" width="34" height="34">Clarimeld</a>
-    <div class="nav-links"><div class="nav-drop"><button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Products<span aria-hidden="true">▾</span></button><div class="nav-drop-menu"><a href="/pm-os">PM OS<small>Demos now open</small></a><a href="/writer-os">Writer OS<small>Coming soon</small></a><a href="/public-os">Public OS<small>Coming soon</small></a><a href="/suite">Suite<small>Coming soon</small></a><a href="/suite#connector">Connector<small>Coming soon</small></a></div></div><div class="nav-drop"><button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Solutions<span aria-hidden="true">▾</span></button><div class="nav-drop-menu"><a href="/solutions">Who it&rsquo;s for</a><a href="/how-it-works" aria-current="page">How it works</a></div></div><div class="nav-drop"><button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Resources<span aria-hidden="true">▾</span></button><div class="nav-drop-menu"><a href="/resources">Field guides & templates</a><a href="/product-decision-tracking">Product decision tracking guide</a><a href="/prd-scope-template">Free PRD scope template</a><a href="/whats-next">What&rsquo;s next<small>Coming soon</small></a></div></div><a href="/pricing">Pricing</a><a href="/about">About</a></div>
-    <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><i></i></button>
-    <a class="pill nav-cta" href="/contact?intent=demo" data-intent="demo">Request a demo</a>
+
+<header>
+  <div class="wrap header-in">
+    <a class="brand" href="/" aria-label="Clarimeld home">
+      <img src="/assets/clarimeld-logo.png" alt="" width="34" height="34">Clarimeld
+    </a>
+
+    <nav class="main" aria-label="Primary">
+      <div class="nav-item" data-menu>
+        <button class="nav-btn" type="button" aria-expanded="false">Platform
+          <svg class="chev" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="menu">
+          <a href="/pm-os"><span>PM OS<small>Decide what to build, with evidence</small></span><span class="tag live">Demos open</span></a>
+          <a href="/writer-os"><span>Writer OS<small>Reviewed documentation from product context</small></span><span class="tag">Coming soon</span></a>
+          <a href="/public-os"><span>Public OS<small>A clearer path for customer requests</small></span><span class="tag">Coming soon</span></a>
+          <a href="/suite"><span>Clarimeld Suite<small>The workflows, brought together</small></span><span class="tag">Coming soon</span></a>
+          <a href="/suite#connector"><span>Connector<small>Controlled handoffs between tools</small></span><span class="tag">Coming soon</span></a>
+        </div>
+      </div>
+
+      <div class="nav-item" data-menu>
+        <button class="nav-btn" type="button" aria-expanded="false">Solutions
+          <svg class="chev" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="menu">
+          <a href="/solutions"><span>Product managers<small>Make the case for a priority</small></span></a>
+          <a href="/solutions"><span>Business &amp; product leaders<small>Understand why a bet matters</small></span></a>
+          <a href="/solutions"><span>Engineering &amp; design<small>Work from an agreed scope</small></span></a>
+          <a href="/solutions"><span>Documentation &amp; customer teams<small>Use reliable release context</small></span></a>
+        </div>
+      </div>
+
+      <div class="nav-item" data-menu>
+        <button class="nav-btn" type="button" aria-expanded="false">Resources
+          <svg class="chev" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="menu">
+          <a href="/resources"><span>Field guides<small>Practical tools for product work</small></span></a>
+          <a href="/product-decision-tracking"><span>Decision tracking<small>Keep the reasoning behind the work</small></span></a>
+          <a href="/prd-scope-template"><span>PRD template<small>Agree the commitment before delivery</small></span></a>
+        </div>
+      </div>
+
+      <a class="nav-link" href="/pricing">Pricing</a>
+      <a class="nav-link" href="/about">Company</a>
+    </nav>
+
+    <a class="btn btn-primary header-cta" href="/contact?intent=demo">Request a demo</a>
+
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobilePanel" aria-label="Open menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
   </div>
-  <div class="mobile-menu" id="mobileMenu" hidden><span class="menu-group">Products</span><a class="menu-sub" href="/pm-os">PM OS <small>Demos now open</small></a><a class="menu-sub" href="/writer-os">Writer OS <small>Coming soon</small></a><a class="menu-sub" href="/public-os">Public OS <small>Coming soon</small></a><a class="menu-sub" href="/suite">Suite &amp; Connector <small>Coming soon</small></a><span class="menu-group">Solutions</span><a class="menu-sub" href="/solutions">Who it&rsquo;s for</a><a class="menu-sub" href="/how-it-works">How it works</a><span class="menu-group">Resources</span><a class="menu-sub" href="/product-decision-tracking">Product decision tracking guide</a><a class="menu-sub" href="/prd-scope-template">Free PRD scope template</a><a class="menu-sub" href="/whats-next">What&rsquo;s next <small>Coming soon</small></a><a href="/pricing">Pricing</a><a href="/about">About</a><a href="/contact?intent=demo" data-intent="demo">Request a demo</a></div>
-</nav></header>
-<main id="main" tabindex="-1">
-<header class="hero reno-hero reno-subhero"><div class="wrap"><div class="hero-copy">
-<div class="crumb" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">How it works</span></div><p class="eyebrow">[ How it works ]</p><h1>Follow one ask<br><span class="grad">all the way home.</span></h1>
-<p class="sub">One traceable record from customer signal to outcome. A person decides at every handoff; nothing publishes, sends or commits itself.</p>
-<div class="hero-ctas"><a class="pill big orb" href="/contact?intent=demo" data-intent="demo">Request a demo&nbsp;<span class="arr">↗</span></a><a class="pill big ghost" href="/product-decision-tracking">Read the guide</a></div>
-</div></div></header>
-<section class="sec"><div class="wrap"><div class="sec-head rv"><h2>The connected<br><span class="grad">life cycle.</span></h2></div><ol class="step-list rv"><li><span>01</span><div><h3>Customers ask</h3><p>Ideas, feedback and support signals arrive with their source kept as evidence.</p></div></li><li><span>02</span><div><h3>Decide</h3><p>Options compared on one decision — chosen and not chosen, each with its reason recorded.</p></div></li><li><span>03</span><div><h3>Agree scope</h3><p>PRD scope in, out and why, linked to the decision and locked when agreed.</p></div></li><li><span>04</span><div><h3>Deliver</h3><p>Work coordinated toward a release beside Jira, Linear or Notion. Clarimeld does not build or deploy your product.</p></div></li><li><span>05</span><div><h3>Explain</h3><p>Release notes and help content written from agreed scope. Writer OS is coming soon.</p></div></li><li><span>06</span><div><h3>Share &amp; close</h3><p>Deliberate sends to the people who asked; replies close the loop. Public OS is coming soon.</p></div></li></ol></div></section>
-<section class="sec" id="guardrails"><div class="wrap">
- <div class="sec-head rv"><p class="eyebrow">[ Guardrails ]</p><h2>Trust is<br><span class="grad">the rulebook.</span></h2></div>
- <div class="persona-grid rv">
-  <div><h3>A vote is a signal, not a promise</h3><p>Votes inform discovery. They never commit your roadmap.</p></div>
-  <div><h3>A roadmap shows intention</h3><p>Intent, shared openly — not a launch date.</p></div>
-  <div><h3>Publishing never emails anyone</h3><p>Publish and send are separate acts. You review, then send.</p></div>
-  <div><h3>Connector is coming soon</h3><p>Planned integrations are not live today; PM OS works from your own notes and tickets now.</p></div>
- </div>
- <p class="cta-note"><a class="pill big orb" href="/contact?intent=demo" data-intent="demo">Request a demo</a> <a class="pill big ghost" href="/prd-scope-template">Free PRD scope template</a></p>
-</div></section>
+
+  <div class="mobile-panel" id="mobilePanel">
+    <h2>Platform</h2>
+    <a class="row" href="/pm-os">PM OS <span class="tag live">Demos open</span></a>
+    <a class="row" href="/writer-os">Writer OS <span class="tag">Coming soon</span></a>
+    <a class="row" href="/public-os">Public OS <span class="tag">Coming soon</span></a>
+    <a class="row" href="/suite">Clarimeld Suite <span class="tag">Coming soon</span></a>
+    <a class="row" href="/suite#connector">Connector <span class="tag">Coming soon</span></a>
+    <h2>Explore</h2>
+    <a class="row" href="/solutions">Solutions</a>
+    <a class="row" href="/resources">Resources</a>
+    <a class="row" href="/pricing">Pricing</a>
+    <a class="row" href="/about">Company</a>
+    <a class="btn btn-primary" href="/contact?intent=demo">Request a demo</a>
+  </div>
+</header>
+
+<main id="howItWorksMain" tabindex="-1">
+  <section class="hiw1" aria-labelledby="hiw1-title">
+    <div class="wrap hiw1-in">
+      <div class="hiw1-grid">
+        <div class="hiw1-intro">
+          <p class="hiw1-label">How it works</p>
+          <h1 class="hiw1-title" id="hiw1-title">Follow the work from the <span class="accent">problem to the result</span>.</h1>
+          <p class="hiw1-lede">A product team should be able to explain the <strong>business need</strong>, the <strong>evidence behind its choice</strong>, what it <strong>committed to deliver</strong> and <strong>what happened afterward</strong>. PM&nbsp;OS provides a way to record that journey.</p>
+          <div class="hiw1-ctas">
+            <a class="btn btn-primary hiw1-btn" href="/pm-os">Explore PM OS <span class="arr" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-secondary hiw1-btn" href="/contact?intent=demo">Request a demo</a>
+          </div>
+        </div>
+        <figure class="hiw1-visual">
+          <figcaption>
+            <p class="hiw1-caption"><strong>PM OS &middot; Decision trace (detail)</strong> &mdash; Fictional Northstar Demo workspace</p>
+          </figcaption>
+          <div class="hiw1-frame">
+            <img src="/assets/04-decision-trace.png" width="3840" height="2160" loading="lazy"
+                 alt="Detail from the PM OS decision trace for the fictional Northstar Demo workspace: the accountability thread linking the customer evidence and idea through discovery and the PRD to the decision &ldquo;Choose an optional checklist, not a forced tour&rdquo; and its release note.">
+          </div>
+          <a class="hiw1-fullsize" href="/assets/04-decision-trace.png" target="_blank" rel="noopener"><span>View full-size screenshot</span> <span class="hiw1-fullsize-note">(opens in a new tab)</span> <span aria-hidden="true">&#8599;</span></a>
+        </figure>
+      </div>
+    </div>
+  </section>
+  
+  <section class="hiw2" aria-labelledby="hiw2-title">
+    <div class="wrap hiw2-in">
+      <div class="hiw2-head">
+        <div>
+          <p class="hiw2-label">The workflow</p>
+          <h2 class="hiw2-title" id="hiw2-title">The <span class="accent">six moments</span> that matter.</h2>
+        </div>
+        <p class="hiw2-hint">Select a moment to see the corresponding PM&nbsp;OS demo screen.</p>
+      </div>
+      <div class="hiw2-grid">
+        <ol class="hiw2-steps" id="hiw2Steps">
+          <li>
+            <a class="hiw2-step is-active" href="/assets/03-prioritized-signal.png" target="_blank" rel="noopener" aria-current="true" data-hiw2-step="1">
+              <span class="hiw2-num" aria-hidden="true">1</span>
+              <span>
+                <h3 class="hiw2-name">Identify the need.</h3>
+                <p class="hiw2-desc">Record a customer signal or a problem your team wants to investigate; clarify what outcome matters.</p>
+              </span>
+              <span class="hiw2-go" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a class="hiw2-step" href="/assets/02-customer-evidence.png" target="_blank" rel="noopener" data-hiw2-step="2">
+              <span class="hiw2-num" aria-hidden="true">2</span>
+              <span>
+                <h3 class="hiw2-name">Check the evidence.</h3>
+                <p class="hiw2-desc">Bring research and source context together. Separate assumptions from facts.</p>
+              </span>
+              <span class="hiw2-go" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a class="hiw2-step" href="/assets/04-decision-trace.png" target="_blank" rel="noopener" data-hiw2-step="3">
+              <span class="hiw2-num" aria-hidden="true">3</span>
+              <span>
+                <h3 class="hiw2-name">Decide.</h3>
+                <p class="hiw2-desc">Compare options, trade-offs and risks. Record the selected approach and why.</p>
+              </span>
+              <span class="hiw2-go" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a class="hiw2-step" href="/assets/05-scope-and-decision.png" target="_blank" rel="noopener" data-hiw2-step="4">
+              <span class="hiw2-num" aria-hidden="true">4</span>
+              <span>
+                <h3 class="hiw2-name">Agree scope.</h3>
+                <p class="hiw2-desc">Connect the decision to requirements, approvals and acceptance criteria. Revisit the commitment if circumstances change.</p>
+              </span>
+              <span class="hiw2-go" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a class="hiw2-step" href="/assets/06-release.png" target="_blank" rel="noopener" data-hiw2-step="5">
+              <span class="hiw2-num" aria-hidden="true">5</span>
+              <span>
+                <h3 class="hiw2-name">Deliver and explain.</h3>
+                <p class="hiw2-desc">Record the release and the need it addresses. Keep approved communication grounded in what was actually delivered.</p>
+              </span>
+              <span class="hiw2-go" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a class="hiw2-step" href="/assets/07-outcomes.png" target="_blank" rel="noopener" data-hiw2-step="6">
+              <span class="hiw2-num" aria-hidden="true">6</span>
+              <span>
+                <h3 class="hiw2-name">Review the outcome.</h3>
+                <p class="hiw2-desc">Record evidence of results, follow-up and unresolved questions. Decide whether to continue, adjust or stop.</p>
+              </span>
+              <span class="hiw2-go" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+        </ol>
+        <figure class="hiw2-visual" id="hiw2Visual">
+          <figcaption>
+            <p class="hiw2-caption" aria-live="polite"><strong id="hiw2CapTitle">Step 1 of 6 &middot; Signal (detail)</strong> &mdash; Fictional Northstar Demo workspace</p>
+          </figcaption>
+          <div class="hiw2-frame" id="hiw2Frame" data-step="1">
+            <img id="hiw2Img" src="/assets/03-prioritized-signal.png" width="3840" height="2160" loading="lazy"
+                 alt="Detail from the PM OS signal for the fictional Northstar Demo workspace: &ldquo;Help new customer teams reach first value in a day&rdquo;, recorded as converted to a PRD, with a RICE score of 96.">
+            <span class="hiw2-loading" id="hiw2Loading" hidden>Loading screen&hellip;</span>
+            <div class="hiw2-error" id="hiw2Error" role="alert" hidden>
+              <strong id="hiw2ErrorTitle">This screenshot could not load.</strong>
+              <span>Use &ldquo;View full-size screenshot&rdquo; below to open the original, or select the moment again to retry.</span>
+            </div>
+          </div>
+          <a class="hiw2-fullsize" id="hiw2Fullsize" href="/assets/03-prioritized-signal.png" target="_blank" rel="noopener"><span>View full-size screenshot</span> <span class="hiw2-fullsize-note">(opens in a new tab)</span> <span aria-hidden="true">&#8599;</span></a>
+        </figure>
+      </div>
+    </div>
+  </section>
+  
+  <section class="hiw3" aria-labelledby="hiw3-title">
+    <div class="wrap hiw3-in">
+      <div class="hiw3-head">
+        <div>
+          <p class="hiw3-label">Starting points</p>
+          <h2 class="hiw3-title" id="hiw3-title">Where it <span class="accent">starts</span></h2>
+        </div>
+        <p class="hiw3-body"><strong>A customer request is one starting point.</strong> A business priority or a dependency can also create a decision that a team needs to investigate.</p>
+      </div>
+      <ul class="hiw3-starts" aria-label="Three starting points">
+        <li>A customer request</li>
+        <li>A business priority</li>
+        <li>A dependency</li>
+      </ul>
+      <p class="hiw3-close">The workflow is <span class="accent">not an automatic sequence</span>; the people responsible decide how to proceed.</p>
+    </div>
+  </section>
+  
+  <section class="hiw4" aria-labelledby="hiw4-title">
+    <div class="wrap hiw4-in">
+      <div class="hiw4-top">
+        <p class="hiw4-label">The scenario</p>
+        <p class="hiw4-note">Hypothetical illustration &mdash; not customer evidence</p>
+      </div>
+      <div class="hiw4-head">
+        <h2 class="hiw4-title" id="hiw4-title">A launch is at risk. <span class="accent">What decision should the team make?</span></h2>
+        <p class="hiw4-body">Imagine a team preparing a new self-service experience. A shared design component affects the pricing flow; delayed pricing decisions may affect inventory planning and the intended launch. Rather than debating timelines alone, the team asks what the <strong>underlying business objective</strong> is and <strong>which specific decision could remove a blocker</strong>.</p>
+      </div>
+      <figure class="hiw4-figure" aria-labelledby="hiw4-figcap">
+        <figcaption>
+          <p class="hiw4-figcap" id="hiw4-figcap">Conceptual dependency example</p>
+          <p class="hiw4-figcap-note">&ldquo;May affect&rdquo; shows a possible effect, not a certainty.</p>
+        </figcaption>
+        <div class="hiw4-diagram">
+          <div class="hiw4-node">
+            <h3 class="hiw4-node-title">Shared design component</h3>
+            <p class="hiw4-node-desc">Part of the new self-service experience the team is preparing.</p>
+          </div>
+          <div class="hiw4-conn">
+            <span class="hiw4-rel">affects</span>
+            <svg class="hiw4-arrow" viewBox="0 0 104 12" fill="none" aria-hidden="true" focusable="false"><path d="M1 6h96M91 1l6 5-6 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="hiw4-node">
+            <h3 class="hiw4-node-title">Pricing flow</h3>
+            <p class="hiw4-node-desc">Affected by the shared design component.</p>
+          </div>
+          <div class="hiw4-conn hiw4-conn--split">
+            <span class="hiw4-rel">delayed pricing decisions may affect</span>
+            <svg class="hiw4-fork" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 36H80M80 7V65M80 7h17M91 3.5L98 7l-7 3.5M80 65h17M91 61.5L98 65l-7 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+            <svg class="hiw4-arrow hiw4-arrow--mobile" viewBox="0 0 104 12" fill="none" aria-hidden="true" focusable="false"><path d="M1 6h96M91 1l6 5-6 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="hiw4-branch">
+            <div class="hiw4-node">
+              <h3 class="hiw4-node-title">Inventory planning</h3>
+              <p class="hiw4-node-desc">May be affected by delayed pricing decisions.</p>
+            </div>
+            <div class="hiw4-node hiw4-node--launch">
+              <h3 class="hiw4-node-title">Intended launch</h3>
+              <p class="hiw4-node-desc">May also be affected by delayed pricing decisions.</p>
+            </div>
+          </div>
+        </div>
+      </figure>
+      <div class="hiw4-ask">
+        <p class="hiw4-ask-label">Rather than debating timelines alone, the team asks:</p>
+        <div class="hiw4-questions">
+          <p class="hiw4-question">What is the <span class="accent">underlying business objective</span>?</p>
+          <p class="hiw4-question">Which <span class="accent">specific decision</span> could remove a blocker?</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="hiw5" aria-labelledby="hiw5-title">
+    <div class="wrap hiw5-in">
+      <div class="hiw5-top">
+        <p class="hiw5-label">The record</p>
+        <p class="hiw5-note">Hypothetical continuation &mdash; not customer evidence</p>
+      </div>
+      <div class="hiw5-grid">
+        <div>
+          <h2 class="hiw5-title" id="hiw5-title">What the team would <span class="accent">record</span></h2>
+          <p class="hiw5-intro">For the hypothetical launch in the scenario above, the record the team would keep runs from the objective to the outcome.</p>
+        </div>
+        <div class="hiw5-record">
+          <div class="hiw5-record-cap">
+            <p class="hiw5-cap">Evidence and decision record</p>
+            <p class="hiw5-cap-note">Five entries to connect the objective to the outcome.</p>
+          </div>
+          <dl class="hiw5-entries">
+            <div class="hiw5-entry hiw5-entry--bookend">
+              <dt><span class="hiw5-num" aria-hidden="true">01</span>Objective</dt>
+              <dd>make the intended launch useful and ready for its audience.</dd>
+            </div>
+            <div class="hiw5-entry">
+              <dt><span class="hiw5-num" aria-hidden="true">02</span>Evidence</dt>
+              <dd>affected workflow, confirmed dependency, current constraints and owner.</dd>
+            </div>
+            <div class="hiw5-entry">
+              <dt><span class="hiw5-num" aria-hidden="true">03</span>Decision</dt>
+              <dd>compare phasing, reducing scope or delaying the launch.</dd>
+            </div>
+            <div class="hiw5-entry">
+              <dt><span class="hiw5-num" aria-hidden="true">04</span>Scope</dt>
+              <dd>agree what must work, who approves and what is out of scope.</dd>
+            </div>
+            <div class="hiw5-entry hiw5-entry--bookend">
+              <dt><span class="hiw5-num" aria-hidden="true">05</span>Release and outcome</dt>
+              <dd>record what was delivered, then assess the evidence against the original objective.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="hiw6" aria-labelledby="hiw6-title">
+    <div class="wrap hiw6-in">
+      <p class="hiw6-label">Demonstration boundary</p>
+      <div class="hiw6-head">
+        <h2 class="hiw6-title" id="hiw6-title">What can be <span class="accent">demonstrated today</span>?</h2>
+        <div class="hiw6-copy">
+          <p class="hiw6-body">The PM OS demo shows the <strong>supported signal-to-decision-to-release-to-outcome workflow</strong> using fictional data. The larger cross-business dependency scenario is an illustration of the direction we&rsquo;re exploring; it is <strong>not a claim</strong> that an automated critical-path dashboard or proactive leadership agent is available.</p>
+          <div class="hiw6-ctas">
+            <a class="btn btn-primary hiw6-btn" href="/contact?intent=demo">Request a guided PM OS demo <span class="arr" aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="hiw6-compare">
+        <div class="hiw6-col">
+          <h3 class="hiw6-col-title">Demonstrated in the PM OS demo</h3>
+          <p class="hiw6-col-lead">Signal &middot; Decision &middot; Release &middot; Outcome</p>
+          <p class="hiw6-col-body">The supported workflow, shown in the guided demo using <strong>fictional data</strong>.</p>
+        </div>
+        <div class="hiw6-col hiw6-col--hypothetical">
+          <h3 class="hiw6-col-title">Hypothetical direction</h3>
+          <p class="hiw6-col-lead">The cross-business dependency scenario</p>
+          <p class="hiw6-col-body">An illustration of the direction being explored. No automated critical-path dashboard or proactive leadership agent is <strong>claimed as available</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="hiw7" aria-labelledby="hiw7-title">
+    <div class="wrap hiw7-in">
+      <p class="hiw7-label">Resources</p>
+      <div class="hiw7-head">
+        <h2 class="hiw7-title" id="hiw7-title">Get started with <span class="accent">your own process</span></h2>
+        <p class="hiw7-body">Use the Decision Tracking Guide, PRD scope template or connected product workbook. These tools help teams establish a decision record and a clear ownership model before choosing software.</p>
+      </div>
+      <ul class="hiw7-choices">
+        <li>
+          <a class="hiw7-choice" href="/product-decision-tracking">
+            <span class="hiw7-num" aria-hidden="true">01</span>
+            <span class="hiw7-name">Decision tracking guide</span>
+            <span class="hiw7-arr" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a class="hiw7-choice" href="/prd-scope-template">
+            <span class="hiw7-num" aria-hidden="true">02</span>
+            <span class="hiw7-name">PRD template</span>
+            <span class="hiw7-arr" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a class="hiw7-choice" href="/resources/connected-product-workbook">
+            <span class="hiw7-num" aria-hidden="true">03</span>
+            <span class="hiw7-name">Workbook</span>
+            <span class="hiw7-arr" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
 </main>
-<footer class="reno-footer"><div class="wrap"><a class="brand" href="/"><img class="brand-logo" src="/favicon.svg" alt="" width="34" height="34">Clarimeld</a><nav class="foot-groups" aria-label="Footer"><div><h2>Products</h2><a href="/pm-os">PM OS</a><a href="/writer-os">Writer OS</a><a href="/public-os">Public OS</a><a href="/suite">Suite</a><a href="/suite#connector">Connector</a></div><div><h2>Solutions</h2><a href="/solutions">Who it’s for</a><a href="/how-it-works">How it works</a><a href="/pricing">Pricing</a></div><div><h2>Resources</h2><a href="/resources">Field guides</a><a href="/product-decision-tracking">Decision tracking guide</a><a href="/prd-scope-template">PRD scope template</a></div><div><h2>Company</h2><a href="/about">About</a><a href="/contact">Contact</a><a href="/whats-next">What’s next</a></div><div><h2>Legal & Trust</h2><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div></nav><div class="foot-prefs"><a class="social-icon" href="https://www.linkedin.com/company/clarimeld-pvt-ltd/" rel="noopener" aria-label="Clarimeld on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg></a><a class="social-icon" href="https://x.com/clarimeldpvtltd" rel="noopener" aria-label="Clarimeld on X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.2l7.3-8.3L2.8 2h6.4l4.4 5.9zm-1.1 18h1.7L7.1 3.9H5.3z"/></svg></a><a href="#" class="analytics-preferences">Analytics preferences</a><button type="button" class="motion-toggle">Pause motion</button></div><p class="foot-legal">Product life-cycle software · Clarimeld Private Limited, Bengaluru, Karnataka, IN · CIN U58201KA2026PTC224510 · info@clarimeld.com<br>PM OS screenshots show a fictional demo workspace with invented companies and figures; other screens and examples are illustrations. None show actual customers or results.</p></div><div class="giant grad" aria-hidden="true">CLARIMELD</div></footer><button type="button" id="backTop" aria-label="Back to top">↑</button></body></html>
+
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Clarimeld home">
+          <img src="/assets/clarimeld-logo.png" alt="" width="34" height="34">Clarimeld
+        </a>
+        <p>Product life-cycle software.<br>Bengaluru, Karnataka, India</p>
+        <div class="footer-social">
+          <a href="https://www.linkedin.com/company/clarimeld-pvt-ltd/" rel="noopener" aria-label="Clarimeld on LinkedIn">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.16h4.52V23H.24zM8.34 8.16h4.33v2.03h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.52v-7.1c0-1.7-.03-3.88-2.37-3.88-2.37 0-2.73 1.85-2.73 3.76V23H8.34z"/></svg>
+          </a>
+          <a href="https://x.com/clarimeldpvtltd" rel="noopener" aria-label="Clarimeld on X">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <nav class="footer-group" aria-labelledby="footer-platform">
+        <h2 id="footer-platform">Platform</h2>
+        <ul>
+          <li><a href="/pm-os">PM OS</a></li>
+          <li><a href="/writer-os">Writer OS</a></li>
+          <li><a href="/public-os">Public OS</a></li>
+          <li><a href="/suite">Clarimeld Suite</a></li>
+          <li><a href="/suite#connector">Connector</a></li>
+          <li><a href="/how-it-works">How it works</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-group" aria-labelledby="footer-solutions">
+        <h2 id="footer-solutions">Solutions</h2>
+        <ul>
+          <li><a href="/solutions">Solutions overview</a></li>
+          <li><a href="/solutions">Product managers</a></li>
+          <li><a href="/solutions">Business &amp; product leaders</a></li>
+          <li><a href="/solutions">Engineering &amp; design</a></li>
+          <li><a href="/solutions">Documentation &amp; customer teams</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-group" aria-labelledby="footer-resources">
+        <h2 id="footer-resources">Resources</h2>
+        <ul>
+          <li><a href="/resources">Field guides</a></li>
+          <li><a href="/product-decision-tracking">Decision tracking</a></li>
+          <li><a href="/prd-scope-template">PRD template</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-group" aria-labelledby="footer-company">
+        <h2 id="footer-company">Company</h2>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/whats-next">What&rsquo;s next</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/contact?intent=demo">Request a demo</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-group footer-group--legal" aria-labelledby="footer-legal">
+        <h2 id="footer-legal">Legal</h2>
+        <ul>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Use</a></li>
+          <li><button class="footer-pref" id="analyticsPrefs" type="button">Analytics preferences</button></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-base">
+      <p>Clarimeld Private Limited · Bengaluru, Karnataka, India · CIN U58201KA2026PTC224510</p>
+      <a class="footer-mail" href="mailto:info@clarimeld.com">info@clarimeld.com</a>
+    </div>
+  </div>
+</footer>
+
+
+<div class="consent" id="consent" role="dialog" aria-labelledby="consentTitle" aria-describedby="consentText">
+  <div class="consent-copy">
+    <h2 id="consentTitle">Cookies &amp; analytics</h2>
+    <p id="consentText">We use optional analytics cookies to understand how the site is used. Nothing is set before you choose. See the <a href="/privacy">Privacy Policy</a> for details.</p>
+    <div class="row">
+      <button class="btn btn-secondary" id="consentDecline" type="button">Decline</button>
+      <button class="btn btn-secondary" id="consentAccept" type="button">Accept</button>
+    </div>
+    <p class="consent-status" id="consentStatus" role="status" hidden></p>
+  </div>
+</div>
+
+
+<script src="/assets/shared.1aacc367fc.js" defer></script>
+<script src="/assets/how-it-works.479b5d7f27.js" defer></script>
+</body>
+</html>

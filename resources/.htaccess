@@ -1,0 +1,5 @@
+# Canonical hub is /resources (no slash; canonical tag + sitemap).
+# Prevent mod_dir DirectorySlash 301 to /resources/ before rewrite.
+<IfModule mod_dir.c>
+  DirectorySlash Off
+</IfModule>

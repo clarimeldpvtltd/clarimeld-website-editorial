@@ -1,20 +1,44 @@
-[Home](/) / Pricing
-[ Pricing ]
-# Quoted for your team, plainly.
-We quote by team size, scope and onboarding rather than publishing tiers that may not fit. No prices are published yet — tell us about your team and we will reply by email.
-[Ask for pricing  ↗ ](/contact?intent=pricing)[Request a demo](/contact?intent=demo)
+# Pricing — A proposal built around your team’s needs | Clarimeld
+
+Canonical: https://clarimeld.com/pricing
+
+Pricing
+
+# A proposal built around your team’s needs.
+
+Tell us what your team is trying to improve, who needs to use the product and what a successful rollout would look like. We’ll discuss which currently available workflow fits and provide pricing information directly.
+Request pricing → (/contact?intent=pricing)Explore PM OS (/pm-os)
+
+## What to bring to the discussion
+
+### Team and responsibilities
+Who makes product decisions, who reviews them, and who needs the context.
+
+### Desired outcome
+The problem you need to solve, your current process and the first workflow you want to evaluate.
+
+### Rollout
+The intended users, governance requirements and any relevant integration questions.
+
+## How we will proceed
 01
-### Request a demo
-See PM OS on your workflow first; demos are arranged by email.
+Understand your use case.
 02
-### Agree fit & scope
-Team size, products, and what success looks like — agreed before any quote.
+Demonstrate the relevant PM OS workflow and clarify current versus planned capabilities.
 03
-### Roll out to your team
-Onboarding scoped to your team; connecting teams read the same record.
-### Team size
-How many PMs, leads and connecting teams will use it.
-### Scope
-Which products, and how much of the life cycle you run through Clarimeld.
-### Onboarding
-Rollout and setup your team needs to start cleanly.
+Discuss requirements, commercial terms and a tailored proposal if there is a fit.
+
+## Common questions
+
+### Can I see PM OS before deciding?
+Request a guided demo. (/contact?intent=demo)
+
+### Can I buy other products now?
+Writer OS, Public OS, Suite and Connector are coming soon.
+
+### Are there advertised prices?
+Pricing is provided on enquiry.
+
+### Is the guide library part of a software subscription?
+Guides are free downloads, separate from software pricing.
+Request pricing → (/contact?intent=pricing)Request a guided demo (/contact?intent=demo)

@@ -1,3 +1,11 @@
+# Clarimeld RELEASE candidate .htaccess.
+# Base: current production .htaccess (deploy-push snapshot 2026-12-24)
+# preserved (HSTS, CSP incl. GA hosts, www->apex, clean routes,
+# markdown negotiation, ErrorDocument 404). Adaptations vs production:
+#  - Options -Indexes; direct .b64 and api/contact-lib.php denied
+#  - resources hub/guide clean routes + legacy /resources.html 301
+#  - immutable cache only for fingerprinted css/js + media;
+#    unfingerprinted css/js revalidate
 # Hostinger (LiteSpeed/Apache) — serve AVIF with its correct media type (the host default is text/plain).
 AddType image/avif .avif
 AddType image/webp .webp
@@ -8,6 +16,7 @@ AddType application/manifest+json .webmanifest
 AddType text/markdown .md
 AddCharset UTF-8 .md .html .txt
 AddDefaultCharset UTF-8
+Options -Indexes
 
 # One-year HSTS with includeSubDomains; no preload yet.
 <IfModule mod_headers.c>
@@ -32,10 +41,28 @@ Header merge Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\"" env=R
 # Canonical host: 301 www.clarimeld.com -> https://clarimeld.com, keeping path and query.
 <IfModule mod_rewrite.c>
 RewriteEngine On
-RewriteRule ^resources/files/([A-Za-z0-9._-]+)$ resources/download.php?f=$1 [L,QSA]
-RewriteRule ^resources/([a-z-]+)$ resources/$1.html [L]
+# Canonical host FIRST, before any internal rewrite: www -> apex in one
+# hop, preserving the original public path and query. Placed after the
+# resource rewrites it redirected to internal paths instead
+# (/resources/index.html, guide .html, download.php?f=...) and the
+# relative alias redirect below could first bounce via http://www.
 RewriteCond %{HTTP_HOST} ^www\.clarimeld\.com$ [NC]
 RewriteRule ^(.*)$ https://clarimeld.com/$1 [R=301,L]
+# Legacy hub aliases -> canonical /resources. THE_REQUEST guard: only a
+# direct external request redirects; the internal ^resources$ rewrite to
+# resources/index.html below must not loop. Placed before generic mapping
+# (previously /resources/index.html 301'd to duplicate /resources/index).
+RewriteCond %{THE_REQUEST} "\s/+resources/index(?:\.html)?/?[\s?]"
+RewriteRule ^resources/index(?:\.html)?/?$ /resources [R=301,L]
+RewriteRule ^resources/files/([A-Za-z0-9._-]+)$ resources/download.php?f=$1 [L,QSA]
+RewriteRule ^resources$ resources/index.html [L]
+RewriteRule ^resources/$ /resources [R=301,L]
+RewriteCond %{THE_REQUEST} "\s/+resources\.html[\s?]"
+RewriteRule ^resources\.html$ /resources [R=301,L]
+RewriteCond %{THE_REQUEST} "\s/+resources/(product-management|leadership-portfolio|technical-writing|product-marketing-launch|integration-governance|cross-functional-operations|customer-success-support|design-quality|connected-product-workbook)\.html[\s?]"
+RewriteRule ^resources/(product-management|leadership-portfolio|technical-writing|product-marketing-launch|integration-governance|cross-functional-operations|customer-success-support|design-quality|connected-product-workbook)\.html$ /resources/$1 [R=301,L]
+RewriteRule ^resources/(product-management|leadership-portfolio|technical-writing|product-marketing-launch|integration-governance|cross-functional-operations|customer-success-support|design-quality|connected-product-workbook)/$ /resources/$1 [R=301,L]
+RewriteRule ^resources/(product-management|leadership-portfolio|technical-writing|product-marketing-launch|integration-governance|cross-functional-operations|customer-success-support|design-quality|connected-product-workbook)$ resources/$1.html [L]
 RewriteCond %{THE_REQUEST} "\s/+index(?:\.html)?[\s?]" [NC]
 RewriteRule ^index(?:\.html)?$ / [R=301,L]
 RewriteCond %{THE_REQUEST} "\s/+about\.html[\s?]" [NC]
@@ -108,8 +135,24 @@ RewriteRule ^contact$ /contact.html [L]
   <FilesMatch "^(mcp|contact)\.php$">
     Header set Cache-Control "no-store"
   </FilesMatch>
-  <FilesMatch "\.(css|js|png|jpg|jpeg|webp|avif|svg|ico|woff2)$">
+  # Generic rule first and mutually exclusive: the negative lookahead
+  # excludes fingerprinted names, and the fingerprinted rule after it
+  # wins regardless. Previously generic came last and overrode
+  # immutable with no-cache on all fingerprinted css/js.
+  <FilesMatch "^(?![^/]*\.[0-9a-f]{10}\.(?:css|js)$).*\.(?:css|js)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.[0-9a-f]{10}\.(css|js)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(png|jpg|jpeg|webp|avif|svg|ico|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.b64$">
+    Require all denied
+  </FilesMatch>
+  <FilesMatch "^contact-lib\.php$">
+    Require all denied
   </FilesMatch>
   <FilesMatch "^favicon\.(svg|png|ico)$">
     Header set Cache-Control "public, max-age=86400"

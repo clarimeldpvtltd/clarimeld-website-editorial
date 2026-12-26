@@ -2,110 +2,331 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Clarimeld — Product Decision Tracking & PRD Scope Management Guide</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Product decision tracking — How to preserve the reasoning behind product decisions | Clarimeld</title>
 <meta name="description" content="A practical guide to product decision tracking and PRD scope management: signals, options, rationale, agreed scope, delivery and outcomes. Free, no sign-up.">
-<meta name="keywords" content="product decision tracking, PRD scope management, product decision records, SaaS product management, customer feedback, release notes, public roadmap, changelog">
-<meta name="author" content="Clarimeld Private Limited">
-<meta name="theme-color" content="#04040f">
-<meta name="format-detection" content="telephone=no">
-<meta name="robots" content="index,follow">
 <link rel="canonical" href="https://clarimeld.com/product-decision-tracking">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
-
-
-
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Clarimeld">
-<meta property="og:title" content="Clarimeld — Product Decision Tracking & PRD Scope Management Guide">
+<meta property="og:title" content="Product decision tracking — How to preserve the reasoning behind product decisions | Clarimeld">
 <meta property="og:description" content="A practical guide to product decision tracking and PRD scope management: signals, options, rationale, agreed scope, delivery and outcomes. Free, no sign-up.">
-<meta property="og:locale" content="en_IN">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://clarimeld.com/product-decision-tracking">
 <meta property="og:image" content="https://clarimeld.com/brand/og-image-1200x630.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Clarimeld concentric C — scattered stories, one thread">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Clarimeld — Product Decision Tracking & PRD Scope Management Guide">
-<meta name="twitter:description" content="A practical guide to product decision tracking and PRD scope management: signals, options, rationale, agreed scope, delivery and outcomes. Free, no sign-up.">
-<meta name="twitter:image" content="https://clarimeld.com/brand/og-image-1200x630.png">
-
-
-
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/clarimeld-logo.png">
+<link rel="stylesheet" href="/assets/site.942466c101.css">
+<script src="/assets/consent-gate.856554fe5a.js"></script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://clarimeld.com/#organization", "name": "Clarimeld", "alternateName": "Clarimeld Private Limited", "legalName": "Clarimeld Private Limited", "url": "https://clarimeld.com/", "email": "info@clarimeld.com", "logo": "https://clarimeld.com/brand/og-image-1200x630.png", "slogan": "Scattered stories. One thread.", "foundingDate": "2026-07-20", "address": {"@type": "PostalAddress", "addressLocality": "Bengaluru", "addressRegion": "Karnataka", "addressCountry": "IN"}, "sameAs": ["https://www.linkedin.com/company/clarimeld-pvt-ltd/", "https://x.com/clarimeldpvtltd", "https://www.producthunt.com/@super_admin8"]}, {"@type": "WebSite", "@id": "https://clarimeld.com/#website", "url": "https://clarimeld.com/", "name": "Clarimeld", "alternateName": "Clarimeld Private Limited", "publisher": {"@id": "https://clarimeld.com/#organization"}, "inLanguage": "en"}, {"@type": "WebPage", "@id": "https://clarimeld.com/product-decision-tracking#webpage", "url": "https://clarimeld.com/product-decision-tracking", "name": "Clarimeld — Product Decision Tracking & PRD Scope Management Guide", "description": "Clarimeld guide to product decision tracking and PRD scope management across the full PM lifecycle: signals, options, decision rationale, scope agreement, delivery coordination and outcomes review. PM OS demos are now open.", "publisher": {"@id": "https://clarimeld.com/#organization"}, "breadcrumb": {"@id": "https://clarimeld.com/product-decision-tracking#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://clarimeld.com/product-decision-tracking#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Clarimeld", "item": "https://clarimeld.com/"}, {"@type": "ListItem", "position": 2, "name": "Clarimeld — Product Decision Tracking & PRD Scope Management Guide", "item": "https://clarimeld.com/product-decision-tracking"}]}, {"@type": "Article", "@id": "https://clarimeld.com/product-decision-tracking#article", "headline": "Clarimeld — Product Decision Tracking & PRD Scope Management Guide", "description": "Clarimeld guide to product decision tracking and PRD scope management across the full PM lifecycle: signals, options, decision rationale, scope agreement, delivery coordination and outcomes review. PM OS demos are now open.", "url": "https://clarimeld.com/product-decision-tracking", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "author": {"@id": "https://clarimeld.com/#organization"}, "publisher": {"@id": "https://clarimeld.com/#organization"}, "mainEntityOfPage": {"@id": "https://clarimeld.com/product-decision-tracking#webpage"}, "image": "https://clarimeld.com/brand/og-image-1200x630.png", "about": ["product decision tracking", "PRD scope management", "product management"]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://clarimeld.com/#organization","name":"Clarimeld","alternateName":"Clarimeld Private Limited","legalName":"Clarimeld Private Limited","url":"https://clarimeld.com/","email":"info@clarimeld.com","logo":"https://clarimeld.com/assets/clarimeld-logo.png","slogan":"Scattered stories. One thread.","foundingDate":"2026-07-20","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressRegion":"Karnataka","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/company/clarimeld-pvt-ltd/","https://x.com/clarimeldpvtltd","https://www.producthunt.com/@super_admin8"]},{"@type":"WebSite","@id":"https://clarimeld.com/#website","url":"https://clarimeld.com/","name":"Clarimeld","alternateName":"Clarimeld Private Limited","publisher":{"@id":"https://clarimeld.com/#organization"},"inLanguage":"en"},{"@type":"SoftwareApplication","@id":"https://clarimeld.com/pm-os#application","name":"Clarimeld PM OS","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://clarimeld.com/pm-os","publisher":{"@id":"https://clarimeld.com/#organization"},"description":"Product decision tracking and PRD scope management for SaaS product teams. PM OS demos are now open; Writer OS and Public OS are coming soon."}]}
 </script>
-  <script type="module" crossorigin src="/assets/redesign-cookie20261224.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/redesign-clari20261223.css">
-<link rel="stylesheet" href="/assets/renovation-iphone20261223.css">
-<link rel="stylesheet" href="/assets/renovation-screens20261223.css">
-<link rel="stylesheet" href="/assets/renovation-wcag20261223.css">
-<link rel="stylesheet" href="/assets/renovation-cookie20261224.css">
-<link rel="stylesheet" href="/assets/renovation-lightbox2-20261223.css">
-<script src="/assets/renovation-focus3-20261224.js" defer></script>
-<script src="/assets/renovation-screens20261223.js" defer></script>
-<link rel="stylesheet" href="/assets/refine-20261224.css"><link rel="stylesheet" href="/assets/refine2-20261224.css"><link rel="stylesheet" href="/assets/refine3-20261224.css">
-<link rel="stylesheet" href="/assets/refine4-20261224.css">
-<link rel="stylesheet" href="/assets/refine5-20261224.css">
-<script src="/assets/refine-20261224.js" defer></script>
-<script src="/assets/refine4-20261224.js" defer></script>
-<link rel="stylesheet" href="/assets/renovation-blurfix20261224.css"><script src="/assets/renovation-blurfix20261224.js" defer></script><link rel="stylesheet" href="/assets/renovation-audit20261224.css"><script src="/assets/renovation-audit20261224.js" defer></script></head>
-<body class="reno">
-
+<link rel="alternate" type="text/markdown" href="/product-decision-tracking.md">
+</head>
+<body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-head"><nav class="reno-nav" aria-label="Main">
-  <div class="nav-in">
-    <a class="brand" href="/" aria-label="Clarimeld home"><img class="brand-logo" src="/favicon.svg" alt="" width="34" height="34">Clarimeld</a>
-    <div class="nav-links"><div class="nav-drop"><button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Products<span aria-hidden="true">▾</span></button><div class="nav-drop-menu"><a href="/pm-os">PM OS<small>Demos now open</small></a><a href="/writer-os">Writer OS<small>Coming soon</small></a><a href="/public-os">Public OS<small>Coming soon</small></a><a href="/suite">Suite<small>Coming soon</small></a><a href="/suite#connector">Connector<small>Coming soon</small></a></div></div><div class="nav-drop"><button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Solutions<span aria-hidden="true">▾</span></button><div class="nav-drop-menu"><a href="/solutions">Who it&rsquo;s for</a><a href="/how-it-works">How it works</a></div></div><div class="nav-drop"><button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Resources<span aria-hidden="true">▾</span></button><div class="nav-drop-menu"><a href="/product-decision-tracking" aria-current="page">Product decision tracking guide</a><a href="/prd-scope-template">Free PRD scope template</a><a href="/whats-next">What&rsquo;s next<small>Coming soon</small></a></div></div><a href="/pricing">Pricing</a><a href="/about">About</a></div>
-    <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><i></i></button>
-    <a class="pill nav-cta" href="/contact?intent=demo" data-intent="demo">Request a demo</a>
+
+<header>
+  <div class="wrap header-in">
+    <a class="brand" href="/" aria-label="Clarimeld home">
+      <img src="/assets/clarimeld-logo.png" alt="" width="34" height="34">Clarimeld
+    </a>
+
+    <nav class="main" aria-label="Primary">
+      <div class="nav-item" data-menu>
+        <button class="nav-btn" type="button" aria-expanded="false">Platform
+          <svg class="chev" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="menu">
+          <a href="/pm-os"><span>PM OS<small>Decide what to build, with evidence</small></span><span class="tag live">Demos open</span></a>
+          <a href="/writer-os"><span>Writer OS<small>Reviewed documentation from product context</small></span><span class="tag">Coming soon</span></a>
+          <a href="/public-os"><span>Public OS<small>A clearer path for customer requests</small></span><span class="tag">Coming soon</span></a>
+          <a href="/suite"><span>Clarimeld Suite<small>The workflows, brought together</small></span><span class="tag">Coming soon</span></a>
+          <a href="/suite#connector"><span>Connector<small>Controlled handoffs between tools</small></span><span class="tag">Coming soon</span></a>
+        </div>
+      </div>
+
+      <div class="nav-item" data-menu>
+        <button class="nav-btn" type="button" aria-expanded="false">Solutions
+          <svg class="chev" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="menu">
+          <a href="/solutions"><span>Product managers<small>Make the case for a priority</small></span></a>
+          <a href="/solutions"><span>Business &amp; product leaders<small>Understand why a bet matters</small></span></a>
+          <a href="/solutions"><span>Engineering &amp; design<small>Work from an agreed scope</small></span></a>
+          <a href="/solutions"><span>Documentation &amp; customer teams<small>Use reliable release context</small></span></a>
+        </div>
+      </div>
+
+      <div class="nav-item" data-menu>
+        <button class="nav-btn" type="button" aria-expanded="false">Resources
+          <svg class="chev" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="menu">
+          <a href="/resources"><span>Field guides<small>Practical tools for product work</small></span></a>
+          <a href="/product-decision-tracking"><span>Decision tracking<small>Keep the reasoning behind the work</small></span></a>
+          <a href="/prd-scope-template"><span>PRD template<small>Agree the commitment before delivery</small></span></a>
+        </div>
+      </div>
+
+      <a class="nav-link" href="/pricing">Pricing</a>
+      <a class="nav-link" href="/about">Company</a>
+    </nav>
+
+    <a class="btn btn-primary header-cta" href="/contact?intent=demo">Request a demo</a>
+
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobilePanel" aria-label="Open menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
   </div>
-  <div class="mobile-menu" id="mobileMenu" hidden><span class="menu-group">Products</span><a class="menu-sub" href="/pm-os">PM OS <small>Demos now open</small></a><a class="menu-sub" href="/writer-os">Writer OS <small>Coming soon</small></a><a class="menu-sub" href="/public-os">Public OS <small>Coming soon</small></a><a class="menu-sub" href="/suite">Suite &amp; Connector <small>Coming soon</small></a><span class="menu-group">Solutions</span><a class="menu-sub" href="/solutions">Who it&rsquo;s for</a><a class="menu-sub" href="/how-it-works">How it works</a><span class="menu-group">Resources</span><a class="menu-sub" href="/product-decision-tracking">Product decision tracking guide</a><a class="menu-sub" href="/prd-scope-template">Free PRD scope template</a><a class="menu-sub" href="/whats-next">What&rsquo;s next <small>Coming soon</small></a><a href="/pricing">Pricing</a><a href="/about">About</a><a href="/contact?intent=demo" data-intent="demo">Request a demo</a></div>
-</nav></header>
-<main id="main" tabindex="-1">
-<div class="wrap"><div class="crumb" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Guide</span></div></div><div class="wrap"><article class="chapter rv">
-<span class="tag dev">Guide · Clarimeld</span>
-<h1 class="qa-h1">Product decision tracking: keep the reason, not just the result</h1>
-<p class="lede">A product manager&rsquo;s day is not one document. It is signals from customers and support, options weighed with engineering and design, a call made with a lead or founder, scope agreed, delivery coordinated across teams, and — later — an honest look at whether it worked. <strong class="k">Product decision tracking</strong> is the practice of keeping that whole thread in one place, so the reason behind a choice survives every handoff.</p>
-<p class="lede">Clarimeld PM OS is built for that entire working life of a product manager — not as a narrow PRD writer. The PRD is one artefact in a longer story: what customers asked for, what you considered, why you chose, what you agreed to build and not build, how delivery went, and what the outcome taught you. PM OS demos are now open for SaaS product teams. Writer OS and Public OS are coming soon.</p>
 
-<nav aria-label="Guide contents"><p><strong>Contents:</strong> <a href="#why">Why decisions get lost</a> · <a href="/prd-scope-template">Free PRD scope template</a></p></nav><h2 class="qa-h3" id="why">Why decisions get lost</h2>
-<p class="lede">Most teams do not lose decisions because nobody cared. They lose them because each step lives somewhere else: feedback in a support tool, the debate in a meeting or chat thread, the scope in a document, delivery in a tracker, and the outcome review — if it happens — in someone&rsquo;s memory. Six months later a new PM, a lead, or a founder asks a simple question: <em>why did we build it this way, and what did we rule out?</em> Nobody can answer with confidence, so the team re-litigates the decision or, worse, quietly reverses it without knowing what it was protecting.</p>
-<p class="lede">That cost shows up everywhere in a PM&rsquo;s day-to-day work: re-explaining context to engineering, re-opening settled scope with stakeholders, onboarding teammates who inherit choices without reasons, and reporting upward to leads and founders without a clear line from customer signal to outcome.</p>
+  <div class="mobile-panel" id="mobilePanel">
+    <h2>Platform</h2>
+    <a class="row" href="/pm-os">PM OS <span class="tag live">Demos open</span></a>
+    <a class="row" href="/writer-os">Writer OS <span class="tag">Coming soon</span></a>
+    <a class="row" href="/public-os">Public OS <span class="tag">Coming soon</span></a>
+    <a class="row" href="/suite">Clarimeld Suite <span class="tag">Coming soon</span></a>
+    <a class="row" href="/suite#connector">Connector <span class="tag">Coming soon</span></a>
+    <h2>Explore</h2>
+    <a class="row" href="/solutions">Solutions</a>
+    <a class="row" href="/resources">Resources</a>
+    <a class="row" href="/pricing">Pricing</a>
+    <a class="row" href="/about">Company</a>
+    <a class="btn btn-primary" href="/contact?intent=demo">Request a demo</a>
+  </div>
+</header>
 
-<h2 class="qa-h3">The full lifecycle a PM actually lives</h2>
-<ol class="wf">
-<li><span class="wn">01</span><b>Signals</b><p>Customer feedback, support notes, sales requests and your own observations, gathered and judged by a person — not auto-prioritised.</p></li>
-<li><span class="wn">02</span><b>Options</b><p>Real alternatives compared side by side, including the option of doing nothing, each with trade-offs stated plainly.</p></li>
-<li><span class="wn">03</span><b>Decision &amp; rationale</b><p>The call, who made it, and why — plus why the other options were not chosen. This is the part teams usually lose.</p></li>
-<li><span class="wn">04</span><b>Scope agreement</b><p>PRD scope management: what is in, what is explicitly out, and what is deferred — agreed with the teams who will build and sell it, then locked to the decision.</p></li>
-<li><span class="wn">05</span><b>Delivery &amp; outcomes</b><p>Coordinate delivery across connected teams, then review what happened against what you expected, and feed that learning into the next decision.</p></li>
-</ol>
+<main id="decisionMain" tabindex="-1">
+  <section class="pdt1" id="decision-intro" aria-labelledby="pdt1-title">
+    <div class="wrap pdt1-in">
+      <nav class="pmg1-crumb" aria-label="Breadcrumb">
+        <a href="/resources"><span aria-hidden="true">&larr;</span>Back to resources</a>
+        <span class="pmg1-sep" aria-hidden="true">/</span>
+        <span aria-current="page">Product decision tracking</span>
+      </nav>
+      <div class="pdt1-grid">
+        <div class="pdt1-copy">
+          <p class="pmg1-label">Editorial resource &middot; Product decision tracking</p>
+          <h1 class="pmg1-title pdt1-title" id="pdt1-title" tabindex="-1">How to preserve the <span class="accent">reasoning behind product decisions.</span></h1>
+          <p class="pmg1-lede">A decision record isn&rsquo;t another status document. It is a place to explain which problem the team considered, what it knew at the time, what it decided and what it learned afterward.</p>
+          <p class="pdt1-question">For the team asking, <strong>&ldquo;How do I start without changing my entire process?&rdquo;</strong> &mdash; start with one decision, recorded well.</p>
+        </div>
+        <nav class="pdt-toc" aria-label="Contents">
+          <h2 class="pdt-toc-title">In this guide</h2>
+          <ol class="pdt-toc-list">
+            <li><a class="pdt-toc-link" href="#decision-intro"><span class="pdt-toc-num">01</span><span class="pdt-toc-name">Title and intro</span><span class="pdt-toc-arr" aria-hidden="true">&darr;</span></a></li>
+            <li><a class="pdt-toc-link" href="#decision-inputs"><span class="pdt-toc-num">02</span><span class="pdt-toc-name">Capture the right inputs</span><span class="pdt-toc-arr" aria-hidden="true">&darr;</span></a></li>
+            <li><a class="pdt-toc-link" href="#decision-alternatives"><span class="pdt-toc-num">03</span><span class="pdt-toc-name">Compare alternatives</span><span class="pdt-toc-arr" aria-hidden="true">&darr;</span></a></li>
+            <li><a class="pdt-toc-link" href="#decision-scope"><span class="pdt-toc-num">04</span><span class="pdt-toc-name">Agree scope, then review change</span><span class="pdt-toc-arr" aria-hidden="true">&darr;</span></a></li>
+            <li><a class="pdt-toc-link" href="#decision-release"><span class="pdt-toc-num">05</span><span class="pdt-toc-name">Record the release and review results</span><span class="pdt-toc-arr" aria-hidden="true">&darr;</span></a></li>
+            <li><a class="pdt-toc-link" href="#decision-practice"><span class="pdt-toc-num">06</span><span class="pdt-toc-name">Put it into practice</span><span class="pdt-toc-arr" aria-hidden="true">&darr;</span></a></li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </section>
+  
+  <section class="pdt-sec" id="decision-inputs" aria-labelledby="pdt2-title">
+    <div class="wrap pdt-sec-in">
+      <div class="pdt-grid">
+        <div class="pdt-head">
+          <span class="pdt-num">02</span>
+          <h2 class="pdt-title" id="pdt2-title" tabindex="-1">Capture the <span class="accent">right inputs</span></h2>
+        </div>
+        <div class="pdt-copy">
+          <p class="pdt-body">Record the problem and owner. Add the customer or business need, source evidence, constraints and intended outcome.</p>
+          <p class="pdt-close">Keep uncertainties explicit; <span class="accent">don&rsquo;t turn a request into a commitment</span> before evaluating it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="pdt-sec" id="decision-alternatives" aria-labelledby="pdt3-title">
+    <div class="wrap pdt-sec-in">
+      <div class="pdt-grid">
+        <div class="pdt-head">
+          <span class="pdt-num">03</span>
+          <h2 class="pdt-title" id="pdt3-title" tabindex="-1">Compare <span class="accent">alternatives</span></h2>
+        </div>
+        <div class="pdt-copy">
+          <p class="pdt-body">Describe realistic choices, the trade-offs and risks, including the option to do nothing. Identify the evidence that would change the decision.</p>
+          <p class="pdt-close">Record what was chosen and why, <span class="accent">rather than removing rejected options from history.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="pdt-sec" id="decision-scope" aria-labelledby="pdt4-title">
+    <div class="wrap pdt-sec-in">
+      <div class="pdt-grid">
+        <div class="pdt-head">
+          <span class="pdt-num">04</span>
+          <h2 class="pdt-title" id="pdt4-title" tabindex="-1">Agree scope, then <span class="accent">review change</span></h2>
+        </div>
+        <div class="pdt-copy">
+          <p class="pdt-body">Document the work included, excluded and expected acceptance criteria.</p>
+          <p class="pdt-close">If facts or dependencies change, reopen the relevant decision and <span class="accent">record who agreed to the adjustment.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="pdt-sec" id="decision-release" aria-labelledby="pdt5-title">
+    <div class="wrap pdt-sec-in">
+      <div class="pdt-grid">
+        <div class="pdt-head">
+          <span class="pdt-num">05</span>
+          <h2 class="pdt-title" id="pdt5-title" tabindex="-1">Record the release and <span class="accent">review results</span></h2>
+        </div>
+        <div class="pdt-copy">
+          <p class="pdt-body">Capture what actually shipped, which need it addresses, and the observed outcome when evidence exists. If measurement is missing, name the gap and review owner.</p>
+          <p class="pdt-close">A release is <span class="accent">not proof of impact.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="pdt-sec" id="decision-practice" aria-labelledby="pdt6-title">
+    <div class="wrap pdt-sec-in">
+      <div class="pdt-grid">
+        <div class="pdt-head">
+          <span class="pdt-num">06</span>
+          <h2 class="pdt-title" id="pdt6-title" tabindex="-1">Put it into <span class="accent">practice</span></h2>
+        </div>
+        <div class="pdt-copy">
+          <p class="pdt-body">Bring one unresolved product decision to a team review. Write a short decision record first; then agree what should be measured. Connect the record to a PRD scope agreement.</p>
+        </div>
+      </div>
+      <div class="pdt-next">
+        <div class="pdt-next-copy">
+          <h3 class="pdt-next-title">Connect the record to a <span class="accent">PRD scope agreement.</span></h3>
+          <p class="pdt-status">PM OS demos are now open for SaaS product teams. Writer OS and Public OS are coming soon.</p>
+        </div>
+        <div class="pdt-actions">
+          <a class="pdt-cta pdt-cta-primary" href="/prd-scope-template">Get the PRD template<span aria-hidden="true">&rarr;</span></a>
+          <a class="pdt-cta pdt-cta-secondary" href="/pm-os">Explore PM OS<span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+      <div class="pdt-related">
+        <h3 class="pdt-related-title">Related <span class="accent">resources</span></h3>
+        <ul class="pmg5-list">
+          <li>
+            <a class="pmg5-link" href="/resources/product-management">
+              <span class="pmg5-name">Product Management</span>
+              <span class="pmg5-kind">Field guide &middot; 27 pages</span>
+              <span class="pmg5-arr" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a class="pmg5-link" href="/resources/connected-product-workbook">
+              <span class="pmg5-name">Connected Product Workbook</span>
+              <span class="pmg5-kind">Excel workbook &middot; 14 working tabs</span>
+              <span class="pmg5-arr" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a class="pmg5-link" href="/resources">
+              <span class="pmg5-name">Field guide library</span>
+              <span class="pmg5-kind">9 free resources</span>
+              <span class="pmg5-arr" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
 
-<h2 class="qa-h3">PRD scope management is one stage, not the whole job</h2>
-<p class="lede">A PRD that only lists requirements forces every reader to guess the reasoning. Good <strong class="k">PRD scope management</strong> answers four questions before delivery starts: what problem are we solving, for whom, what is in scope, and — just as important — what is out of scope and why. When scope is linked to the decision record, a scope change is no longer a quiet edit; it is a visible new decision with its own rationale. That protects engineering from creep, protects the PM from re-opened debates, and gives leads and founders a clean view of what was agreed.</p>
-<p class="lede">Our free <a href="/prd-scope-template">PRD scope template</a> puts this into a one-page format you can use today, whether or not you use Clarimeld.</p>
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Clarimeld home">
+          <img src="/assets/clarimeld-logo.png" alt="" width="34" height="34">Clarimeld
+        </a>
+        <p>Product life-cycle software.<br>Bengaluru, Karnataka, India</p>
+        <div class="footer-social">
+          <a href="https://www.linkedin.com/company/clarimeld-pvt-ltd/" rel="noopener" aria-label="Clarimeld on LinkedIn">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.16h4.52V23H.24zM8.34 8.16h4.33v2.03h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.52v-7.1c0-1.7-.03-3.88-2.37-3.88-2.37 0-2.73 1.85-2.73 3.76V23H8.34z"/></svg>
+          </a>
+          <a href="https://x.com/clarimeldpvtltd" rel="noopener" aria-label="Clarimeld on X">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41z"/></svg>
+          </a>
+        </div>
+      </div>
 
-<h2 class="qa-h3">Connecting the teams around the PM</h2>
-<div class="ch-meta">
-<div><h3 class="qa-h4like">For PMs</h3><p>One thread from signal to outcome, so your day is spent deciding and coordinating — not reconstructing context.</p></div>
-<div><h3 class="qa-h4like">For leads &amp; founders</h3><p>See the options, the rationale and the agreed scope behind a call, without sitting in every meeting.</p></div>
-<div><h3 class="qa-h4like">For connected teams</h3><p>Engineering, design, support and go-to-market read the same decision and the same scope — one version of the story.</p></div>
+      <nav class="footer-group" aria-labelledby="footer-platform">
+        <h2 id="footer-platform">Platform</h2>
+        <ul>
+          <li><a href="/pm-os">PM OS</a></li>
+          <li><a href="/writer-os">Writer OS</a></li>
+          <li><a href="/public-os">Public OS</a></li>
+          <li><a href="/suite">Clarimeld Suite</a></li>
+          <li><a href="/suite#connector">Connector</a></li>
+          <li><a href="/how-it-works">How it works</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-group" aria-labelledby="footer-solutions">
+        <h2 id="footer-solutions">Solutions</h2>
+        <ul>
+          <li><a href="/solutions">Solutions overview</a></li>
+          <li><a href="/solutions">Product managers</a></li>
+          <li><a href="/solutions">Business &amp; product leaders</a></li>
+          <li><a href="/solutions">Engineering &amp; design</a></li>
+          <li><a href="/solutions">Documentation &amp; customer teams</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-group" aria-labelledby="footer-resources">
+        <h2 id="footer-resources">Resources</h2>
+        <ul>
+          <li><a href="/resources">Field guides</a></li>
+          <li><a href="/product-decision-tracking">Decision tracking</a></li>
+          <li><a href="/prd-scope-template">PRD template</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-group" aria-labelledby="footer-company">
+        <h2 id="footer-company">Company</h2>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/whats-next">What&rsquo;s next</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/contact?intent=demo">Request a demo</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-group footer-group--legal" aria-labelledby="footer-legal">
+        <h2 id="footer-legal">Legal</h2>
+        <ul>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Use</a></li>
+          <li><button class="footer-pref" id="analyticsPrefs" type="button">Analytics preferences</button></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-base">
+      <p>Clarimeld Private Limited · Bengaluru, Karnataka, India · CIN U58201KA2026PTC224510</p>
+      <a class="footer-mail" href="mailto:info@clarimeld.com">info@clarimeld.com</a>
+    </div>
+  </div>
+</footer>
+
+
+<div class="consent" id="consent" role="dialog" aria-labelledby="consentTitle" aria-describedby="consentText">
+  <div class="consent-copy">
+    <h2 id="consentTitle">Cookies &amp; analytics</h2>
+    <p id="consentText">We use optional analytics cookies to understand how the site is used. Nothing is set before you choose. See the <a href="/privacy">Privacy Policy</a> for details.</p>
+    <div class="row">
+      <button class="btn btn-secondary" id="consentDecline" type="button">Decline</button>
+      <button class="btn btn-secondary" id="consentAccept" type="button">Accept</button>
+    </div>
+    <p class="consent-status" id="consentStatus" role="status" hidden></p>
+  </div>
 </div>
 
-<h2 class="qa-h3">A simple decision record you can start with</h2>
-<p class="lede">Whatever tool you use, record these six things for every meaningful product decision: the signals that prompted it; the options considered; the decision and who owns it; the rationale, including what you rejected and why; the agreed scope, in and out; and the date you will review the outcome. If any one of those is missing, the thread will break at exactly that point later.</p>
-<p class="lede">Consider a fictional illustration: a SaaS workspace team hears repeated requests to delegate administration. Options: predefined admin/editor/viewer roles, or a fully custom permission builder. The team chooses predefined roles — faster to ship, easier to explain, safer defaults — and records that the custom builder was deferred, not dismissed. Scope is agreed and locked to that decision. Delivery is coordinated, and the outcome review later checks whether delegation requests actually fell. The value is not the document; it is that anyone joining later can follow the whole story in minutes. <em>Fictional illustration, not a customer.</em></p>
 
-<h2 class="qa-h3">Where Clarimeld fits</h2>
-<p class="lede"><a href="/pm-os">Clarimeld PM OS</a> covers this lifecycle end to end for SaaS product teams: gather signals, compare options, record decision rationale, agree and lock PRD scope, coordinate delivery, and review outcomes. A person decides at every step — nothing publishes, sends or commits itself, and Clarimeld does not build or deploy your product. Writer OS (editorial studio) and Public OS (ideas, roadmap and changelog) are coming soon; PM OS demos are now open.</p>
-<div class="cta-row"><a class="pill big" href="/?intent=demo#contact" data-intent="demo" data-track="article_book_demo">Request a demo&nbsp;<span class="arr">↗</span></a><a class="explore" href="/prd-scope-template">Get the free PRD scope template <span>↓</span></a></div>
-<p class="fine">Questions: <a href="mailto:info@clarimeld.com">info@clarimeld.com</a> · Clarimeld Private Limited, Bengaluru</p>
-</article></div>
-</main>
-<footer class="reno-footer"><div class="wrap"><a class="brand" href="/"><img class="brand-logo" src="/favicon.svg" alt="" width="34" height="34">Clarimeld</a><nav class="foot-groups" aria-label="Footer"><div><h2>Products</h2><a href="/pm-os">PM OS</a><a href="/writer-os">Writer OS</a><a href="/public-os">Public OS</a><a href="/suite">Suite</a><a href="/suite#connector">Connector</a></div><div><h2>Solutions</h2><a href="/solutions">Who it’s for</a><a href="/how-it-works">How it works</a><a href="/pricing">Pricing</a></div><div><h2>Resources</h2><a href="/resources">Field guides</a><a href="/product-decision-tracking">Decision tracking guide</a><a href="/prd-scope-template">PRD scope template</a></div><div><h2>Company</h2><a href="/about">About</a><a href="/contact">Contact</a><a href="/whats-next">What’s next</a></div><div><h2>Legal & Trust</h2><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div></nav><div class="foot-prefs"><a class="social-icon" href="https://www.linkedin.com/company/clarimeld-pvt-ltd/" rel="noopener" aria-label="Clarimeld on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg></a><a class="social-icon" href="https://x.com/clarimeldpvtltd" rel="noopener" aria-label="Clarimeld on X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.2l7.3-8.3L2.8 2h6.4l4.4 5.9zm-1.1 18h1.7L7.1 3.9H5.3z"/></svg></a><a href="#" class="analytics-preferences">Analytics preferences</a><button type="button" class="motion-toggle">Pause motion</button></div><p class="foot-legal">Product life-cycle software · Clarimeld Private Limited, Bengaluru, Karnataka, IN · CIN U58201KA2026PTC224510 · info@clarimeld.com<br>PM OS screenshots show a fictional demo workspace with invented companies and figures; other screens and examples are illustrations. None show actual customers or results.</p></div><div class="giant grad" aria-hidden="true">CLARIMELD</div></footer><button type="button" id="backTop" aria-label="Back to top">↑</button></body></html>
+<script src="/assets/shared.1aacc367fc.js" defer></script>
+</body>
+</html>

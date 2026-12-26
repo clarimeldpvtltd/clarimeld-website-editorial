@@ -1,37 +1,79 @@
-[Home](/) / Free template
-Free template · Clarimeld
-## PRD scope template: agree what’s in, what’s out, and why
-Use this free, printable template to run PRD scope management as one stage of the full product lifecycle — signals, options, decision rationale, scope agreement, delivery coordination and outcomes review. It is the scope page a PM, their lead, founders and connected teams can all point to. No sign-up: download it, print this page, or copy it into your own docs.
-[Download template (.md)  ↓ ](/prd-scope-template-download.md)[Read the decision-tracking guide → ](/product-decision-tracking)
-### 1 · Decision this scope serves
-Decision: ______________________   Owner (PM): __________   Decided with (lead / founder): __________   Date agreed: __________
-Signals behind it (customer feedback, support themes, requests): ________________________________________
-Options considered, and why the others were not chosen: ________________________________________
-### 2 · Problem and audience
-Problem in one sentence: ________________________________________
-Who it is for (segment / role): __________   Who it is explicitly not for yet: __________
-### 3 · In scope
-☐ Must-have: ________________________________________
-☐ Must-have: ________________________________________
-☐ Should-have (only if delivery allows): ________________________________________
-### 4 · Out of scope — and why
-☐ Not building: __________________ because __________________ (revisit when: __________)
-☐ Not building: __________________ because __________________ (revisit when: __________)
-Deferred, not dismissed: ________________________________________
-### 5 · Agreement
-Product PM + lead agree scope matches the decision rationale. Name / date: __________
-Delivery teams Engineering & design confirm it is buildable as scoped. Name / date: __________
-Connected teams Support / go-to-market know what customers will and will not get. Name / date: __________
-Scope is locked on agreement. Any change after this point is a new decision: record what changed, why, and who agreed — do not quietly edit this page.
-### 6 · Delivery coordination
-Milestones / checkpoints: ________________________________________   Dependencies & owners: ________________________________________
-Risks and open questions, with an owner for each: ________________________________________
-### 7 · Outcomes review
-We will know this worked if: ________________________________________
-Review date: __________   What actually happened: ________________________________________
-What we learned, and what it changes next: ________________________________________
-### How to use it
-Fill sections 1–4 before you write detailed requirements; agree section 5 with your lead and the teams who will build and support it; keep sections 6–7 attached to the same page so delivery and outcomes stay connected to the original decision. For the thinking behind each section, read our [product decision tracking guide](/product-decision-tracking).
-[Clarimeld PM OS](/pm-os) — demos are now open — keeps this whole thread together for SaaS product teams, from signals and options through decision rationale, agreed scope, delivery coordination and outcomes review. Writer OS and Public OS are coming soon.
-[Request a demo  ↗ ](/?intent=demo#contact)
-Questions: [info@clarimeld.com](mailto:info@clarimeld.com) · Clarimeld Private Limited, Bengaluru
+# PRD scope template — Agree what success looks like before the work begins | Clarimeld
+
+Canonical: https://clarimeld.com/prd-scope-template
+
+←Back to resources (/resources)/PRD scope template
+
+Editorial resource · PRD scope template
+
+# Agree what success looks like before the work begins.
+A practical scope worksheet that helps teams connect a customer or business problem, the evidence behind a decision, and the boundaries of the proposed work.
+
+FreeMarkdown worksheet7 sections
+↓Download the scope template (Markdown) (/prd-scope-template-download.md)Browse field guides→ (/resources)
+No signup required. Download the editable Markdown worksheet.
+
+## Inside the template
+prd-scope-template-download.md · seven sections, in order
+01
+
+### Decision this scope serves
+Decision · Owner (PM) · Decided with · Date agreed · Signals behind it · Options considered, and why the others were not chosen
+02
+
+### Problem and audience
+Problem in one sentence · Who it is for · Who it is explicitly not for yet
+03
+
+### In scope
+Two must-have entries · Should-have, only if delivery allows
+04
+
+### Out of scope — and why
+Two excluded items with reasons and revisit triggers · Deferred, not dismissed
+05
+
+### Agreement
+Product · Delivery teams · Connected teams — name and date each; scope is locked on agreement
+06
+
+### Delivery coordination
+Milestones / checkpoints · Dependencies & owners · Risks and open questions, with an owner for each
+07
+
+### Outcomes review
+We will know this worked if · Review date · What actually happened · What we learned, and what it changes next
+
+One scope agreement, before delivery starts.↓Download the worksheet (/prd-scope-template-download.md)
+
+## When to use it
+
+Use it before an implementation commitment or when a major change affects the original scope.
+Especially useful when the problem, constraints or decision rights are unclear.
+
+## What you’ll capture
+01
+Problem: what needs to change and for whom.
+02
+Evidence: what we know, sources and remaining assumptions.
+03
+Decision: selected option, alternatives and rationale.
+04
+In scope: what the team agrees to deliver.
+05
+Out of scope: what is deliberately excluded.
+06
+Acceptance criteria: what must be verified to call it complete.
+07
+Sign-off: approver, revision and how changes will be handled.
+
+## How to use the worksheet
+
+Start with a problem and the intended result. Complete the evidence and decision sections with the relevant people, then agree scope and proof before implementation.
+Revisit the document when a material decision changes.
+
+## Related resources
+
+Product Management Field GuideField guide · 27 pages→ (/resources/product-management)
+Design & Delivery QualityField guide · 9 pages→ (/resources/design-quality)
+Product decision tracking guideEditorial resource→ (/product-decision-tracking)
