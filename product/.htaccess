@@ -1,6 +1,0 @@
-# Unversioned media: cache one day (not immutable) so replacements propagate.
-<IfModule mod_headers.c>
-  <FilesMatch "\.(png|jpg|jpeg|webp|avif|svg|ico)$">
-    Header set Cache-Control "public, max-age=86400"
-  </FilesMatch>
-</IfModule>
