@@ -107,11 +107,10 @@ RewriteRule ^(?:index\.html)?$ - [E=MD_STEM:index,E=CLARIMELD_HOME:1]
 RewriteRule ^(?:(privacy|terms|whats-next|about|pm-os|writer-os|public-os|suite|product-decision-tracking|prd-scope-template|solutions|how-it-works|pricing|contact)(?:\.html)?)$ - [E=MD_STEM:$1]
 RewriteCond %{ENV:MD_STEM} !^$
 RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
-RewriteCond %{HTTP:Accept} "\x22(?:[^\x22\x5c]++|\x5c.)*+(?:\x22|$)(*SKIP)(*F)|(?:^|,)[[:blank:]]*text/markdown[[:blank:]]*(?:;[[:blank:]]*charset[[:blank:]]*=[[:blank:]]*(?:utf-8|\x22utf-8\x22)[[:blank:]]*)?(?:;[[:blank:]]*q[[:blank:]]*=[[:blank:]]*(?:1(?:\.0{0,3})?|0\.(?:[1-9][0-9]{0,2}|0[1-9][0-9]?|00[1-9]))[[:blank:]]*(?:;[[:blank:]]*charset[[:blank:]]*=[[:blank:]]*(?:utf-8|\x22utf-8\x22)[[:blank:]]*)?)?(?:,|$)" [NC,NV]
-RewriteCond %{HTTP:Accept} "!\x22(?:[^\x22\x5c]++|\x5c.)*+(?:\x22|$)(*SKIP)(*F)|(?:^|,)[[:blank:]]*text/markdown[[:blank:]]*(?:;[[:blank:]]*charset[[:blank:]]*=[[:blank:]]*(?:utf-8|\x22utf-8\x22)[[:blank:]]*;[[:blank:]]*q[[:blank:]]*=[[:blank:]]*0(?:\.0{0,3})?[[:blank:]]*|;[[:blank:]]*q[[:blank:]]*=[[:blank:]]*0(?:\.0{0,3})?[[:blank:]]*;[[:blank:]]*charset[[:blank:]]*=[[:blank:]]*(?:utf-8|\x22utf-8\x22)[[:blank:]]*)(?:,|$)" [NC,NV]
-RewriteCond %{HTTP:Accept} "!\x22(?:[^\x22\x5c]++|\x5c.)*+(?:\x22|$)(*SKIP)(*F)|(?:^|,)[[:blank:]]*text/markdown[[:blank:]]*;[[:blank:]]*q[[:blank:]]*=[[:blank:]]*0(?:\.0{0,3})?[[:blank:]]*(?:,|$)" [NC,NV,OR]
-RewriteCond %{HTTP:Accept} "\x22(?:[^\x22\x5c]++|\x5c.)*+(?:\x22|$)(*SKIP)(*F)|(?:^|,)[[:blank:]]*text/markdown[[:blank:]]*(?:;[[:blank:]]*charset[[:blank:]]*=[[:blank:]]*(?:utf-8|\x22utf-8\x22)[[:blank:]]*|(?:;[[:blank:]]*charset[[:blank:]]*=[[:blank:]]*(?:utf-8|\x22utf-8\x22)[[:blank:]]*;[[:blank:]]*q[[:blank:]]*=[[:blank:]]*(?:1(?:\.0{0,3})?|0\.(?:[1-9][0-9]{0,2}|0[1-9][0-9]?|00[1-9]))[[:blank:]]*|;[[:blank:]]*q[[:blank:]]*=[[:blank:]]*(?:1(?:\.0{0,3})?|0\.(?:[1-9][0-9]{0,2}|0[1-9][0-9]?|00[1-9]))[[:blank:]]*;[[:blank:]]*charset[[:blank:]]*=[[:blank:]]*(?:utf-8|\x22utf-8\x22)[[:blank:]]*))(?:,|$)" [NC,NV]
-RewriteCond %{DOCUMENT_ROOT}/%{ENV:MD_STEM}.md -f
+# Simple Accept check (the former PCRE-verb pattern did not match on the
+# live LiteSpeed host): explicit text/markdown, not weighted q=0.
+RewriteCond %{HTTP:Accept} text/markdown [NC]
+RewriteCond %{HTTP:Accept} !text/markdown[^,]*q=0(?:\.0+)?(?:,|$) [NC]
 RewriteRule ^(?:[^./]+(?:\.html)?)?$ /%{ENV:MD_STEM}.md [L]
 RewriteRule ^about$ /about.html [L]
 RewriteRule ^pm-os$ /pm-os.html [L]
